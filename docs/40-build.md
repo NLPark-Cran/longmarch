@@ -42,20 +42,21 @@ moon build --target js
 python -m http.server 8080 --directory .
 ```
 
-### 中文路径的两个坑
+### 中文路径
 
-工作区在 `D:\workspace\杭电英语\大学军事`，路径带中文。本机实测：
+工作区在 `D:\workspace\杭电英语\大学军事`，路径带中文。
 
-- **后台跑 `python -m http.server` 会失败。** cmd 在后台模式下处理不了带中文的 `cd`，带引号的绝对路径会被整段当成命令名，报「文件名、目录名或卷标语法不正确」或「不是内部或外部命令」。
-- **PowerShell 5.1 读 `.ps1` 里的中文路径会乱码。** 脚本文件按 GBK 解，中文路径变成 `鏉數鑻辫語`。
+**pwsh 7.7.1 读写中文路径没问题。** 写文件直接用中文路径，细节和 PowerShell 5.1 的区别见 [60-ops.md](60-ops.md)。
 
-两个坑同一个解法：建一个 ASCII 路径的目录联接。
+**起后台服务要绕一下。** cmd 后台模式下处理不了带中文的 `cd`，带引号的绝对路径会被整段当成命令名，报「文件名、目录名或卷标语法不正确」或「不是内部或外部命令」。
+
+解法是建一个 ASCII 路径的目录联接，然后写个 `.bat` 放进去：
 
 ```cmd
 mklink /J C:\lm "D:\workspace\杭电英语\大学军事"
 ```
 
-之后所有脚本、批处理、命令行都用 `C:\lm\...`，中文路径就不参与了。这条已经建好。
+已建好。`C:\lm\.serve.bat` 里 `cd /d C:\lm\.cache-three-mbt` 之后起 `python -m http.server`。前台起服务不需要绕。
 
 ## 工程结构
 
@@ -91,7 +92,7 @@ web/
 | 数组 ABI | 数值型 `FixedArray[T]` 未来可能改用 TypedArray | 只用 JS `Array` 和 `TypedArray` 共有的 API，别依赖 `push`/`pop` |
 | 异步 API | 用回调不用 Promise | 写代码时按回调来 |
 | toplevel 反向引用 | moonc 1.0.0-rc2 会拒绝 | 拆成显式函数 |
-| 中文路径 | 后台 http.server 起不来，ps1 乱码 | 用 `C:\lm` 目录联接 |
+| 中文路径起后台服务 | cmd 后台模式处理不了中文 `cd` | 用 `C:\lm` 目录联接 + `.bat` |
 
 ## 中文资料
 

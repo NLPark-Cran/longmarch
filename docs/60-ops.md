@@ -47,7 +47,7 @@
 | git | 2.56.1.windows.1 |
 | Python | 3.12（`C:\Users\david\AppData\Local\Programs\Python\Python312`），另有两个 python.exe |
 | paramiko | 5.1.0 |
-| pwsh | WindowsApps 里的占位，实际跑的是 PowerShell 5.1 |
+| pwsh | 7.7.1（Core），`C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe` |
 | Node / npm | 本机没有。服务器上有 |
 | moon | 0.1.20261207，`C:\Users\david\.moon\bin\moon.exe` |
 | ffmpeg | 没有，录屏剪辑要用 |
@@ -59,13 +59,29 @@
 
 ## 中文路径
 
-工作区在 `D:\workspace\杭电英语\大学军事`，路径带中文。已在 `C:\lm` 建目录联接指向它：
+工作区在 `D:\workspace\杭电英语\大学军事`，路径带中文。
+
+**PATH 里的 `pwsh.exe` 是应用执行别名，零字节占位文件。** 真正可执行文件在 `C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe`。用绝对路径调它，或者先 `Set-Alias pwsh "<那个路径>"`。
+
+**pwsh 7.7.1 没有中文路径问题。** 2026-12-10 实测：
+
+- 脚本里直接写 `D:\workspace\杭电英语\大学军事\longmarch`，递归读出 11 个 md 文件
+- `[System.Text.UTF8Encoding]::new($false)` 写无 BOM UTF-8，中文读回来不乱码
+
+**PowerShell 5.1 有。** 它按 GBK 解 `.ps1` 里的中文路径，变成 `鏉數鑻辫語` 这种乱码。所以写文件用 pwsh7，不用 5.1。
+
+### C:\lm 目录联接
 
 ```cmd
 mklink /J C:\lm "D:\workspace\杭电英语\大学军事"
 ```
 
-**所有命令行、批处理、PowerShell 脚本都用 `C:\lm\...`。** cmd 后台模式下处理不了带中文的 `cd`，PowerShell 5.1 读 `.ps1` 里的中文路径会按 GBK 解成乱码。细节见 [40-build.md](40-build.md)。
+已建好。它的用途收窄到两处，这两处 pwsh7 也解决不了：
+
+- **cmd 后台跑服务。** cmd 后台模式处理不了带中文的 `cd`，带引号的绝对路径会被整段当成命令名。用 `C:\lm\.serve.bat` 这种 ASCII 路径起进程。
+- **ego-browser 的输入重定向。** `ego-browser nodejs < "C:\lm\...\round-01.mjs"` 能跑，`cd` 到中文目录再 `< tools\ego\...` 报「系统找不到指定的路径」。
+
+其他场景直接用中文路径就行。
 
 ## 没找到的东西
 
