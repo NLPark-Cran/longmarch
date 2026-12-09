@@ -1,6 +1,3 @@
-<!--AIGC: {"Label":"1","ContentProducer":"Alice-Miyang","ProduceID":"alice-doc-20261209161744-a32555e4","ReservedCode1":"null","ContentPropagator":"Alice-Miyang","PropagateID":"alice-doc-20261209161744-a32555e4","ReservedCode2":"null"}-->
-（人工智能生成）
-
 # longmarch
 
 红军长征主题的 3D 交互网页，用 MoonBit 写。
