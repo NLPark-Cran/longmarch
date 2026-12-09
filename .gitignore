@@ -1,0 +1,12 @@
+node_modules/
+_build/
+.moon/
+target/
+dist/
+*.log
+.secrets/
+*.secrets*
+.env
+.env.*
+.DS_Store
+Thumbs.db
