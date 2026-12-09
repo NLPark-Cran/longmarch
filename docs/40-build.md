@@ -1,3 +1,7 @@
+> **读我之前**：[10-architecture.md](10-architecture.md)
+> **我管**：工具链安装、编译、本地预览、已知编译坑、工程结构
+> **相关的**：[60-ops.md](60-ops.md) 本机环境 · [50-deploy.md](50-deploy.md) 线上
+
 # 构建与本地预览
 
 ## 装 MoonBit

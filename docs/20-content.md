@@ -1,3 +1,7 @@
+> **读我之前**：[00-overview.md](00-overview.md)
+> **我管**：史实台账，每条带来源等级，口径冲突单独标出
+> **相关的**：[30-design.md](30-design.md) 哪些数字进画面 · [10-architecture.md](10-architecture.md) 地形坐标
+
 # 史实台账
 
 每条带来源。口径冲突的单独标出，作品里引用前必须先定哪一说。
