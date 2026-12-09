@@ -10,13 +10,14 @@
 - **技术路线已验证跑通。** clone 了 three.mbt 0.2.0，`examples/ocean` 用 `moon build --target js` 编译通过（0 error，5 个弃用警告），Ego 里用 WebGPU 渲染出画面，截图存 `docs/evidence/three-mbt-ocean-webgpu.png`。本机能出 3D。
 - 浙里办国防动员 H5 登录页抓到了，见下面「浙里办」一节
 - 服务器探查完毕，nginx 1.26.3 和 certbot 4.0 已在位，mil.tt2.li 已解析到 103.42.182.181，见 [50-deploy.md](50-deploy.md)
+- **地形数据源实测可用。** AWS Terrain Tiles 不要 key，z12 采样长征沿线 14 个点全部返回真实高程，泸定桥 1331 米对资料 1330 米。方向二（全程真实地形飞行）可行。细节和备选见 [10-architecture.md](10-architecture.md)
 
 ## 还没做
 
 - 创意方案没定，见 [30-design.md](30-design.md)
-- 地形数据没着落。备选是程序化生成，或找带经纬度的公开高程数据。调研中
-- 史实台账初稿在 [20-content.md](20-content.md)，全部标 [自]，等权威来源复核
+- 史实台账初稿在 [20-content.md](20-content.md)，全部标 [自]。调研子代理跑了 44 轮定位到权威页面，但没交出成文报告，结论要再核
 - 自己的 MoonBit 工程还没建，一行代码没写
+- 夹金山垭口坐标要重新定位
 
 ## 浙里办
 
