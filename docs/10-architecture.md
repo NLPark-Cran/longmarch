@@ -1,6 +1,3 @@
-<!--AIGC: {"Label":"1","ContentProducer":"Alice-Miyang","ProduceID":"alice-doc-20261209161818-905d5dd1","ReservedCode1":"null","ContentPropagator":"Alice-Miyang","PropagateID":"alice-doc-20261209161818-905d5dd1","ReservedCode2":"null"}-->
-（人工智能生成）
-
 # 架构与技术选型
 
 ## 结论

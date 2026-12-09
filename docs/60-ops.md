@@ -1,6 +1,3 @@
-<!--AIGC: {"Label":"1","ContentProducer":"Alice-Miyang","ProduceID":"alice-doc-20261209161854-aedf19b1","ReservedCode1":"null","ContentPropagator":"Alice-Miyang","PropagateID":"alice-doc-20261209161854-aedf19b1","ReservedCode2":"null"}-->
-（人工智能生成）
-
 # 运维与凭据
 
 ## 服务器上跑着什么
@@ -50,17 +47,38 @@
 | git | 2.56.1.windows.1 |
 | Python | 3.12（`C:\Users\david\AppData\Local\Programs\Python\Python312`），另有两个 python.exe |
 | paramiko | 5.1.0 |
-| pwsh | WindowsApps 里的占位 |
+| pwsh | WindowsApps 里的占位，实际跑的是 PowerShell 5.1 |
 | Node / npm | 本机没有。服务器上有 |
-| moon | 没有，要装 |
+| moon | 0.1.20261207，`C:\Users\david\.moon\bin\moon.exe` |
 | ffmpeg | 没有，录屏剪辑要用 |
-| ego-browser | `C:\Users\david\.local\share\ego\active_version_dir\ego-browser.exe` |
+| ego-browser | `C:\Users\david\.local\share\ego\active_version_dir\ego-browser.exe`，0.6.3.17 |
 | uv | `C:\Users\david\.local\bin\uv.exe` |
+| watcha-cli | `C:\Users\david\AppData\Roaming\npm\watcha.cmd`，观猹命令行 |
 
 `node` 和 `npm` 在本机找不到，`where` 返回 not recognized。MoonBit 的 JS 后端构建只需要 `moon`，Vite 那条路才需要 Node，本项目不走那条。
+
+## 中文路径
+
+工作区在 `D:\workspace\杭电英语\大学军事`，路径带中文。已在 `C:\lm` 建目录联接指向它：
+
+```cmd
+mklink /J C:\lm "D:\workspace\杭电英语\大学军事"
+```
+
+**所有命令行、批处理、PowerShell 脚本都用 `C:\lm\...`。** cmd 后台模式下处理不了带中文的 `cd`，PowerShell 5.1 读 `.ps1` 里的中文路径会按 GBK 解成乱码。细节见 [40-build.md](40-build.md)。
+
+## 没找到的东西
+
+小 crina 说装了 `zhihu-cli`，我在这些地方都没找到：PATH 全量、`C:\Users\david\.local\bin`、`AppData\Roaming\npm` 全局包、uv tools、pipx、cargo bin、C 盘五层深度递归。
+
+全局 npm 只装了 `watcha-cli`（观猹）和 `electronics-workbench-decoder`。可能装在别的地方，或者名字不叫这个，需要她给个路径或确认一下。
 
 ## 浏览器操作
 
 一律用 Ego，不用浏览器桥接工具。2026-12-09 小 crina 明确要求，并抄送了陈知远。
 
 用法：`ego-browser skill` 取官方指南，脚本用 cmd 输入重定向 `ego-browser nodejs < xxx.mjs`，每轮新写 `.mjs`，靠打印的 `spaceId` 复用 space。完整手册在账号技能 `ego-browser-playbook`。
+
+**输入重定向要用 ASCII 路径。** `ego-browser nodejs < "C:\lm\...\round-01.mjs"` 能跑，`cd` 到中文目录再 `< tools\ego\...` 会报「系统找不到指定的路径」。
+
+收尾的 `finish()` 单独放最后一轮，跑完同一个脚本里不能再碰 Page。
