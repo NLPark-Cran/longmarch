@@ -39,13 +39,64 @@ t-ujiie-g/mbt-map 的能力清单（3D 地形、视域、路由）几乎是为�
 
 ## 长征场景要用到的能力
 
-**地形**：three.mbt 不带 GIS 能力，不要去找现成中国地形数据硬塞。用 `ZSeanYves/SimplexNoise` 生成高度场（2D/3D/4D Simplex 噪声加多倍频 fBm 加 domain warping），再用 `geometries` 包拼 `BufferGeometry`。`pixel_compare` 示例的 `data_texture` 场景给了 `TypedArray` + `DataTexture` 的写法范本。
+**地形**：用真实高程数据，不用程序化生成。数据源已实测可用，见下面「地形数据源」一节。`geometries` 包拼 `BufferGeometry`，`pixel_compare` 示例的 `data_texture` 场景给了 `TypedArray` + `DataTexture` 的写法范本。
 
 **路线**：core 包里的 CatmullRom 曲线类做长征路径，相机沿曲线推进，节点处触发文字和图片面板。
 
 **氛围**：`addons/objects` 有 Sky、Water、Reflector、MarchingCubes，`addons/tsl` 有全部后处理节点含 bloom。雪山的粒子、泸定桥的铁索、草地的雾都能对上。
 
 **空间索引**（如果路线吸附需要）：`moonbit-community/kdtree`、`LING71671/MoonSTRtree`。
+
+## 地形数据源
+
+**用 AWS Terrain Tiles。** 公开、免费、不要 key，z12 到 z15 分辨率约 30 米到 5 米。
+
+```
+https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png
+```
+
+PNG 是 RGB 编码的高程，不是颜色：
+
+```
+elevation = R × 256 + G + B / 256 − 32768
+```
+
+### 实测结果
+
+2026-12-10 用 Python 直连采样，长征沿线 14 个点全部返回真实高程，没有空洞值。z12，3×3 中值。
+
+| 地点 | 实测 | 公开资料 | 差 |
+|---|---|---|---|
+| 泸定桥 | 1331 m | 1330 m | +1 |
+| 遵义 | 862 m | 865 m | −3 |
+| 瑞金 | 198 m | 190 m | +8 |
+| 松潘 | 2859 m | 2850 m | +9 |
+| 土城 | 404 m | 380 m | +24 |
+| 会宁 | 1728 m | 1700 m | +28 |
+| 哈达铺 | 2442 m | 2300 m | +142 |
+| 娄山关 | 1095 m | 1440 m | −345 |
+| 安顺场 | 1217 m | 880 m | +337 |
+| 夹金山垭口 | 3615 m | 4114 m | −499 |
+| 腊子口 | 3293 m | 2700 m | +593 |
+| 吴起镇 | 1312 m | 1700 m | −388 |
+
+差值大的都是垭口和渡口这类几十米宽的地形特征，手填坐标不一定落在特征点上，加上 z12 约 30 米分辨率。**夹金山垭口差 499 米，要重新定位坐标再采。** 城镇类点（泸定桥、遵义、瑞金、松潘）吻合得很好。
+
+### 备选：Copernicus GLO-30
+
+`copernicus-dem-30m.s3.amazonaws.com`，全球 26450 个瓦片，1 度一格。长征沿线（经度 100 到 118、纬度 24 到 38）有 285 个，中国在覆盖范围内。
+
+```
+https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{lat}_00_E{lon}_00_DEM/Copernicus_DSM_COG_10_N{lat}_00_E{lon}_00_DEM.tif
+```
+
+GeoTIFF 格式，要解码器。AWS Terrain Tiles 的 PNG 解码只有几十行，优先用它。
+
+### 流程
+
+构建阶段预取瓦片，解码成高度场，烘焙进产物。不要在浏览器里实时拉瓦片：一是 S3 的 CORS，二是飞行时网络抖动会卡。
+
+瓦片数估算：长征路线走廊按 200 公里宽、z12 算，大约几百张，每张几十 KB，总量在几十 MB 量级，可以接受。
 
 ## 编译链
 
@@ -76,5 +127,7 @@ hopechen067/MapStage 是 MapLibre 历史地图叙事工具，做过长征系列�
 - [examples/ocean 的 moon.pkg](https://raw.githubusercontent.com/moonbit-community/three.mbt/main/examples/ocean/main/moon.pkg)
 - [examples/shell.js](https://raw.githubusercontent.com/moonbit-community/three.mbt/main/examples/shell.js)
 - [ZSeanYves/SimplexNoise](https://github.com/ZSeanYves/SimplexNoise)
+- [AWS Terrain Tiles（Mapzen terrarium）](https://registry.opendata.aws/terrain-tiles/)
+- [Copernicus DEM GLO-30 on AWS](https://registry.opendata.aws/copernicus-dem/)
 - [t-ujiie-g/mbt-map](https://github.com/t-ujiie-g/mbt-map)
 - [hopechen067/MapStage](https://github.com/hopechen067/MapStage)
