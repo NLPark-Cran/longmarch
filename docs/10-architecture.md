@@ -1,0 +1,83 @@
+<!--AIGC: {"Label":"1","ContentProducer":"Alice-Miyang","ProduceID":"alice-doc-20261209161818-905d5dd1","ReservedCode1":"null","ContentPropagator":"Alice-Miyang","PropagateID":"alice-doc-20261209161818-905d5dd1","ReservedCode2":"null"}-->
+（人工智能生成）
+
+# 架构与技术选型
+
+## 结论
+
+全 MoonBit，编译到 JS 后端，3D 用 moonbit-community/three（three.js r187 的 MoonBit 移植）。页面只有一个 canvas 加一段启动壳。
+
+## 为什么是 JS 后端
+
+MoonBit 有五个后端：Wasm、Wasm GC、JavaScript、C、LLVM。生态里成型的 3D 方案全部落在 JS 后端。
+
+wasm 路线能跑，但只有自研引擎的孤例（asdshuaishuai/a3dfm、t-ujiie-g/mbt-map）。走 wasm 做 3D，WebGL 的每个 GL 调用都要自己声明成宿主导入，标准库的 `env` 包还得避开。周期内不划算。
+
+t-ujiie-g/mbt-map 的能力清单（3D 地形、视域、路由）几乎是为长征叙事量身定做的，但它是 wasm-gc 路线，要自己搭 MapLibre 风格的底图服务，代价明显更高。
+
+## 为什么是 three.mbt
+
+- three.js r187 的完整移植，`src/renderers/webgl/` 下 40 个 `.mbt` 文件，是真移植不是绑定
+- 自带 ocean、showroom、fluid、galaxy 四个示例和在线 gallery，出问题能对照
+- 1826 个移植单测，shader 1849 场景字节一致，44 个 WebGPU 场景加 21 个经典场景加 5 个 glTF 模型浏览器像素一致
+- 根 `moon.mod` 写着 `preferred_target = "js"`
+
+## 代价
+
+**API 名全是 snake_case。** `applyMatrix4` 变成 `apply_matrix4`，构造器带具名参数：`PerspectiveCamera::new(fov=45.0, aspect=..., near=0.25, far=20.0)`。网上所有 three.js 教程的驼峰写法都对不上，查阅时要反复对照 PORTING.md。
+
+**只能用 debug 构建。** README 原话：release JS 构建会撞上 MoonBit 编译器 ordering bug，加载时失败。仓库里有最小复现 `repro/release_hoist_cycle`。debug 产物更大、运行略慢，课程作业够用。
+
+**库是 0.2.0，个人维护，star 为 0。** 2026-12-09 才推送，真实项目的踩坑经验查不到。
+
+**示例的依赖版本没跟上。** 根模块是 0.2.0，但 `examples/ocean` 和 `examples/showroom` 的 moon.mod 还写 `three@0.1.0`。照抄示例前先本地 `moon check --target js` 验一次。
+
+## 备选方案
+
+| 方案 | 做法 | 没选的理由 |
+|---|---|---|
+| MoonBit 逻辑层 + JS/Three.js 渲染层 | tetetennis 架构，两套语言两套构建 | MoonBit 只占一半，「用 MoonBit 开发」说服力下降；FFI 边界要自己设计 |
+| mizchi/three typed bindings | 直接用 npm 上的 three.js 0.185.1 | 工具链最重：moon add、pnpm link、vite-plugin-moonbit；bindings 覆盖有限，版本 0.1.4 |
+| wasm 后端 + 自写 WebGL 绑定 | 全部 GL 调用手写宿主导入 | 工作量最大，只有孤例 |
+
+## 长征场景要用到的能力
+
+**地形**：three.mbt 不带 GIS 能力，不要去找现成中国地形数据硬塞。用 `ZSeanYves/SimplexNoise` 生成高度场（2D/3D/4D Simplex 噪声加多倍频 fBm 加 domain warping），再用 `geometries` 包拼 `BufferGeometry`。`pixel_compare` 示例的 `data_texture` 场景给了 `TypedArray` + `DataTexture` 的写法范本。
+
+**路线**：core 包里的 CatmullRom 曲线类做长征路径，相机沿曲线推进，节点处触发文字和图片面板。
+
+**氛围**：`addons/objects` 有 Sky、Water、Reflector、MarchingCubes，`addons/tsl` 有全部后处理节点含 bloom。雪山的粒子、泸定桥的铁索、草地的雾都能对上。
+
+**空间索引**（如果路线吸附需要）：`moonbit-community/kdtree`、`LING71671/MoonSTRtree`。
+
+## 编译链
+
+`moon build --target js` 产出在 `_build/js/debug/build/<模块>/<包>/main.js`，页面用 `<script type="module">` 动态 import。
+
+`examples/shell.js` 的 `boot(name)` 依次尝试 `./main.js`、`./_build/js/debug/build/...`、`./_build/js/release/build/...`，debug 在前。页面调 `module.start(canvas, w, h, pixel_ratio, on_ready)`。
+
+工程结构抄 `examples/ocean`：`moon.mod` + `main/moon.pkg` + `main/main.mbt` + `index.html`。
+
+## 工具链成熟度
+
+2026-11-26 发布 1.0 release candidate，官方声明编译器稳定，到正式版只修 bug。正式 1.0（含稳定 core 库）目标 2027-02-18。core 库除 `moonbitlang/core/async` 和 `moonbitlang/core/archive` 外已稳定。mooncakes 注册表近 36000 个包。
+
+升级时用 `moon fix` 自动套用编译器建议的修复。
+
+## 叙事参考
+
+hopechen067/MapStage 是 MapLibre 历史地图叙事工具，做过长征系列第 14 期《西路军》。不是 MoonBit 写的，但长征路线的分段、节点叙事、镜头节奏可以直接借鉴。它内置的地图合规规则也值得抄：不画省界国界、无雾无暗角、台湾海南南海完整、十段线只在全国镜头出现。
+
+## 来源
+
+- [MoonBit 1.0 RC 公告](https://www.moonbitlang.com/blog/moonbit-1-0-rc)
+- [MoonBit 全栈工作流](https://www.moonbitlang.com/blog/moonbit-multiple-targets)
+- [FFI 官方文档](https://raw.githubusercontent.com/moonbitlang/moonbit-docs/main/next/language/ffi.md)
+- [moonbit-community/three.mbt](https://github.com/moonbit-community/three.mbt)
+- [three.mbt PORTING.md](https://github.com/moonbit-community/three.mbt/blob/main/PORTING.md)
+- [three.mbt 在线 gallery](https://moonbit-community.github.io/three.mbt/)
+- [examples/ocean 的 moon.pkg](https://raw.githubusercontent.com/moonbit-community/three.mbt/main/examples/ocean/main/moon.pkg)
+- [examples/shell.js](https://raw.githubusercontent.com/moonbit-community/three.mbt/main/examples/shell.js)
+- [ZSeanYves/SimplexNoise](https://github.com/ZSeanYves/SimplexNoise)
+- [t-ujiie-g/mbt-map](https://github.com/t-ujiie-g/mbt-map)
+- [hopechen067/MapStage](https://github.com/hopechen067/MapStage)
