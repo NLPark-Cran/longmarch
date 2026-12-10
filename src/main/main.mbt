@@ -14,13 +14,15 @@ struct App {
 let app : Ref[App?] = { val: None }
 
 ///|
-/// Distance of the camera behind the current point, in kilometres.
-const CAMERA_BACK : Double = 30.0
+/// Distance of the camera behind the current point, in kilometres. Far enough
+/// that the plateau reads as terrain rather than as a wall of polygons: the
+/// grid cell is 0.9 km, so anything under ~15 km shows individual quads.
+const CAMERA_BACK : Double = 46.0
 
 ///|
 /// Clearance above the terrain under the camera, in kilometres. The camera
 /// sits on a smoothed ceiling so it never dives into a ridge or skims a peak.
-const CAMERA_UP : Double = 6.5
+const CAMERA_UP : Double = 17.0
 
 ///|
 pub fn start(
@@ -37,42 +39,33 @@ pub fn start(
   renderer.set_pixel_ratio(pixel_ratio)
   renderer.set_size(width, height, update_style=false)
   renderer.tone_mapping = @core.ACESFilmicToneMapping
-  renderer.tone_mapping_exposure = 1.25
+  renderer.tone_mapping_exposure = 1.15
   let scene = @core.Scene::new()
   let camera = @core.PerspectiveCamera::new(
-    fov=45.0,
+    fov=48.0,
     aspect=width / height,
     near=0.5,
-    far=4000.0,
+    far=24000.0,
   )
 
   let terrain = Terrain::parse(terrain_json, heights)
+  scene.add(build_sky()) |> ignore
   scene.add(build_terrain_mesh(terrain)) |> ignore
   scene.add(build_route(terrain)) |> ignore
 
   let scene_data = scene.as_scene()
-  scene_data.background = Some(@core.Color(@math.Color::from_hex(0xa9bdd4)))
+  // Exponential-away-from-camera fog, tuned so the far edge of the grid
+  // dissolves into the sky. Density 0.00010 keeps the first few ridges fully
+  // solid and only greys out what is more than ~40 km away; anything denser
+  // washes the foreground into flat white.
   scene_data.fog = Some(
-    @core.Fog(
-      @core.Fog::new(color=@math.Color::from_hex(0xa9bdd4), near=260.0, far=1600.0),
+    @core.FogExp2(
+      @core.FogExp2::new(color=@math.Color::from_hex(0x9fb8d0), density=0.00010),
     ),
   )
 
-  // Sun from the south-west at about 30 degrees: low enough that ridges cast
-  // long shadows across the valleys, which is what makes the relief read from
-  // altitude. A high sun flattens everything into a plain.
-  let sun = @core.DirectionalLight::new(
-    color=@math.Color::from_hex(0xfff2e0),
-    intensity=3.6,
-  )
-  sun.position.set(-500.0, 350.0, 400.0) |> ignore
-  scene.add(sun) |> ignore
-  let sky = @core.HemisphereLight::new(
-    sky_color=@math.Color::from_hex(0xc3d8f2),
-    ground_color=@math.Color::from_hex(0x3d3a30),
-    intensity=0.85,
-  )
-  scene.add(sky) |> ignore
+  // No lights in the scene: every surface here is MeshBasicMaterial with its
+  // shading baked into vertex colours, so a light rig would only cost frames.
 
   // Flight path. The vertical component is a smoothed ceiling: take the max
   // elevation in a window around each sample, then blur it, so the camera
@@ -282,7 +275,14 @@ fn place_camera(
     here.z - direction.z * CAMERA_BACK,
   )
   |> ignore
-  camera.look_at(ahead)
+  // Aim to the right of the path rather than straight down it, so the ribbon
+  // sweeps through the frame instead of bisecting it.
+  let side = @math.Vector3::new(direction.z, 0.0, -direction.x)
+  let look = ahead.clone()
+  look.x = look.x + side.x * 9.0
+  look.z = look.z + side.z * 9.0
+  look.y = look.y - 2.0
+  camera.look_at(look)
 }
 
 ///|

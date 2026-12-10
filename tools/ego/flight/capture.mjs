@@ -1,20 +1,18 @@
 // Drives the flight page and captures stills at several points along the route.
-// Run: ego-browser nodejs < tools/ego/flight/capture.mjs
+// Close extra tabs first with reset.mjs: Ego caps a space at 8.
+// Run: ego-browser nodejs < C:/lm/longmarch/tools/ego/flight/capture.mjs
 
 const task = await taskSpace("longmarch-flight");
-const page = await task.newPage();
+const page = await task.page("p8");
+if (!page) throw new Error("p8 not found; run reset.mjs then retry");
 console.log("spaceId", task.id);
 
-async function nav(p, url, timeout = 40000) {
-  try {
-    await p.goto(url, { timeout });
-  } catch (e) {
-    if (!/committed/.test(e.message)) throw e;
-    await p.waitForLoadState("domcontentloaded").catch(() => {});
-  }
+try {
+  await page.goto("http://127.0.0.1:8770/web/index.html", { timeout: 40000 });
+} catch (e) {
+  if (!/committed/.test(e.message)) throw e;
+  await page.waitForLoadState("domcontentloaded").catch(() => {});
 }
-
-await nav(page, "http://127.0.0.1:8770/web/index.html");
 await page.waitForTimeout(14000);
 
 const readout = () =>
