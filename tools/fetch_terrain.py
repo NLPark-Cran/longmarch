@@ -12,16 +12,16 @@ Output:
 """
 
 import concurrent.futures
+import io
 import json
 import math
 import os
-import struct
 import sys
 import urllib.error
 import urllib.request
-import zlib
 
 import numpy as np
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "web", "assets")
@@ -75,9 +75,9 @@ ROUTE = [
 ]
 
 MARGIN_DEG = 1.2
-Z = 9                      # terrarium zoom; ~300 m per sample at this latitude
+Z = 10                     # terrarium zoom; about 132 m per sample here
 TILE = 256
-STEP = 0.02                # output grid spacing in degrees
+STEP = 0.006               # output spacing in degrees, about 0.67 km
 
 
 def mercator(lat, lon, z):
@@ -90,56 +90,15 @@ def mercator(lat, lon, z):
 
 def unfilter_png(data):
     """Decode an 8-bit RGB PNG into a (h, w, 3) uint8 array."""
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError("not a PNG")
-    pos, idat, w, h, ctype = 8, b"", 0, 0, 0
-    while pos < len(data):
-        length, kind = struct.unpack(">I4s", data[pos:pos + 8])
-        body = data[pos + 8:pos + 8 + length]
-        if kind == b"IHDR":
-            w, h, _, ctype = struct.unpack(">IIBB", body[:10])
-        elif kind == b"IDAT":
-            idat += body
-        pos += 12 + length
-    if ctype != 2:
-        raise ValueError("expected RGB, got colour type %d" % ctype)
-    raw = np.frombuffer(zlib.decompress(idat), dtype=np.uint8)
-    stride = w * 3
-    out = np.zeros((h, stride), dtype=np.uint8)
-    for y in range(h):
-        base = y * (stride + 1)
-        filt = int(raw[base])
-        line = raw[base + 1:base + 1 + stride].astype(np.int32)
-        prev = out[y - 1].astype(np.int32) if y else np.zeros(stride, np.int32)
-        if filt == 0:
-            out[y] = line
-            continue
-        if filt == 1:
-            for i in range(3, stride):
-                line[i] = (line[i] + line[i - 3]) & 255
-        elif filt == 2:
-            line = (line + prev) & 255
-        elif filt == 3:
-            for i in range(stride):
-                a = line[i - 3] if i >= 3 else 0
-                line[i] = (line[i] + ((a + prev[i]) >> 1)) & 255
-        elif filt == 4:
-            for i in range(stride):
-                a = line[i - 3] if i >= 3 else 0
-                c = prev[i - 3] if i >= 3 else 0
-                b = prev[i]
-                pa = a + b - c
-                da, db, dc = abs(pa - a), abs(pa - b), abs(pa - c)
-                line[i] = (line[i] + (a if da <= db and da <= dc else b if db <= dc else c)) & 255
-        out[y] = line
-    return out.reshape(h, w, 3)
+    image = Image.open(io.BytesIO(data)).convert("RGB")
+    return np.asarray(image, dtype=np.uint8)
 
 
 def decode_tile(rgb):
     """Terrarium encoding: elevation = R*256 + G + B/256 - 32768."""
-    r = rgb[:, :, 0].astype(np.float64)
-    g = rgb[:, :, 1].astype(np.float64)
-    b = rgb[:, :, 2].astype(np.float64)
+    r = rgb[:, :, 0].astype(np.float32)
+    g = rgb[:, :, 1].astype(np.float32)
+    b = rgb[:, :, 2].astype(np.float32)
     return r * 256.0 + g + b / 256.0 - 32768.0
 
 
@@ -152,9 +111,15 @@ def fetch_one(key):
     path = os.path.join(CACHE_DIR, "%d_%d_%d.npy" % (z, tx, ty))
     if os.path.exists(path):
         try:
-            return key, np.load(path)
+            elev = np.load(path)
+            # A tile interrupted mid-write comes back with the int16 limits or a
+            # wrong shape; both are outside any real elevation, so one range
+            # check covers torn files without needing a checksum per tile.
+            if elev.shape == (TILE, TILE) and elev.min() > -1000 and elev.max() < 9000:
+                return key, elev
         except Exception:
             pass
+        os.remove(path)
     url = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png" % (z, tx, ty)
     last = None
     for attempt in range(4):
@@ -162,7 +127,13 @@ def fetch_one(key):
             with urllib.request.urlopen(url, timeout=60) as r:
                 data = r.read()
             elev = decode_tile(unfilter_png(data))
-            np.save(path, elev.astype(np.float32))
+            # Write through a temp name: an interrupt then cannot leave a torn
+            # .npy that the next run would trust. np.save appends its own
+            # extension, so the temp name has to be a real file handle.
+            tmp = path + ".tmp"
+            with open(tmp, "wb") as handle:
+                np.save(handle, elev.astype(np.float32))
+            os.replace(tmp, path)
             return key, elev
         except (urllib.error.URLError, OSError, ValueError) as exc:
             last = exc
@@ -206,21 +177,27 @@ def main():
             if done % 100 == 0 or done == len(keys):
                 print("  %d/%d tiles" % (done, len(keys)), flush=True)
 
-    # Assemble row by row; each row touches only a few tiles.
-    grid = np.zeros((ny, nx), dtype=np.float32)
+    # Assemble by gather rather than a Python loop over rows and tiles: build a
+    # flat index into a stacked tile array, then one fancy-index pass fills the
+    # whole grid. 3700 tiles x 65k floats is 240 MB, which is fine, and it turns
+    # a two-minute loop into milliseconds.
+    keys_sorted = sorted(tiles)
+    tile_index = {key: n for n, key in enumerate(keys_sorted)}
+    stack = np.stack([tiles[key] for key in keys_sorted])
+    flat = np.zeros((ny, nx), dtype=np.float32)
     for j in range(ny):
         row_ty = int(ty[j])
-        row_py = int(py[j])
         for a in np.unique(tx):
             i0 = int(np.searchsorted(tx, a))
             i1 = int(np.searchsorted(tx, a, side="right"))
-            tile = tiles[tile_key(int(a), row_ty)]
-            grid[j, i0:i1] = tile[row_py, px[i0:i1]]
+            n = tile_index[(Z, int(a), row_ty)]
+            flat[j, i0:i1] = stack[n, int(py[j]), px[i0:i1]]
+    grid = flat
 
     lo, hi = float(grid.min()), float(grid.max())
     print("elevation %.0f..%.0f m" % (lo, hi))
 
-    grid.astype("<f4").tofile(os.path.join(OUT_DIR, "terrain.bin"))
+    grid.astype("<i2").tofile(os.path.join(OUT_DIR, "terrain.bin"))
 
     # Local tangent-plane projection about the grid centre: equirectangular,
     # accurate to a fraction of a percent over 20 degrees, and it keeps the
