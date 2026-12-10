@@ -1,0 +1,18 @@
+import {
+  "moonbit-community/three/core",
+  "moonbit-community/three/math",
+  "moonbit-community/three/nodes",
+  "moonbit-community/three/renderers/webgpu",
+  "moonbitlang/core/json",
+  "moonbitlang/core/math" @cmath,
+}
+
+options(
+  "is-main": true,
+  link: {
+    "js": {
+      "exports": [ "start", "resize", "set_progress" ],
+      "format": "esm",
+    },
+  },
+)
