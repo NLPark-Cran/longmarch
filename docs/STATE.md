@@ -4,36 +4,43 @@
 
 # 当前状态
 
-更新：2026-12-10
+更新：2026-12-10 晚
 
 ## 做到哪了
 
-- 仓库建好，`main` 分支，docs 骨架在位
+- **上线了。** 仓库 github.com/NLPark-Cran/longmarch，站点 https://mil.tt2.li，Let's Encrypt 证书已签，自动续期已设。这一轮的取舍和两次失败记在 [log/2026-12-10-ship.md](log/2026-12-10-ship.md)
 - 技术选型定案：MoonBit JS 后端 + moonbit-community/three，见 [10-architecture.md](10-architecture.md)
-- MoonBit 工具链已装：`moon 0.1.20261207`，在 `C:\Users\david\.moon\bin\moon.exe`
-- 服务器探查完毕，nginx 1.26.3 和 certbot 4.0 已在位，mil.tt2.li 已解析到 103.42.182.181，见 [50-deploy.md](50-deploy.md)
-- **创意方向定案。** 方向二（全程飞行）做主干，方向一（赤水沙盘）和方向三（泸定桥）做成两处场景，见 [30-design.md](30-design.md)
-- **地形烘焙完成。** `tools/fetch_terrain.py` 拉 600 张 z9 瓦片，出 824×724 Float32 高度场（2.4 MB）和 43 个途经点坐标，产物在 `web/assets/`。高程已核：梦笔山 4329 m、毛尔盖 4047 m、夹金山 3604 m
-- **MoonBit 工程建好并跑通。** `src/main/` 四个文件，`moon build --target js` 0 error。Ego 里 WebGPU 渲染出真实地形，路线贴地，滚轮推进，地名联动到 7 个停靠点。截图 `docs/evidence/flight-01..06.png`
-- **文档体系建好。** 每级目录一个索引，每个文件开头三行写着「读我之前 / 我管 / 相关的」。从 [AGENTS.md](../AGENTS.md) 或 [INDEX.md](INDEX.md) 进
+- **地形**：z10 烘焙，670 m 一格，int16 米数，13.2 MB，gzip 后 9.8 MB。43 个途经点高程已核（瑞金 199，哈达铺 2508，吴起镇 1288），46 个单点尖刺用中值检测清掉
+- **画面**：天穹顶点色球壳，指数雾，地形顶点色带坡度项和曲率项，路线是 0.22 km 宽条带，相机 46 km 后方 17 km 上方、视线右偏 9 km
+- **HUD**：日期、兵力、地名、一句话。进度条一根线加 43 个刻度。滚轮推进，触屏同款
+- 创意方向定案：方向二（全程飞行）做主干，方向一（赤水）方向三（泸定桥）做成场景，见 [30-design.md](30-design.md)
 
-## 还没做
+## 还没做，按价值排
 
-- **兵力数字没上屏。** `#troop` 元素还空着。文字口径等史实复核
-- 史实台账初稿在 [20-content.md](20-content.md)，全部标 [自]。调研子代理跑了 44 轮定位到权威页面，但没交出成文报告，结论要再核
-- 配色和光照刚调过一轮，还没到能交付的观感。地形 z9 约 300 m 分辨率，四川段能看出网格
-- 赤水沙盘和泸定桥两处场景一行没写
-- 夹金山垭口坐标要重新定位
+1. **纹理没打通。** 画面现在有低多边形感，每个 670 m 格子一个色块。地形数据够用，缺的是表面细节。自定义 ShaderMaterial 和 DataTexture 两条路都渲染成黑屏，原因写在 log 里。下一步试 `onBeforeCompile` 改 MeshStandardMaterial，这是 three 官方留的口子
+2. **地形体积还可以再压。** 相邻高差中位数 33 m，改 8 位梯度编码能到 1/4 体积，13 MB 对手机流量不友好
+3. **赤水沙盘**一行没写。时间轴推演，四渡同一条河
+4. **泸定桥**一行没写。绕轨观察，13 根铁索
+5. 夹金山垭口坐标要重新定位。资料写 4114 m，现在采到 3615 m（z10 分辨率下的谷底，不是垭口）
 
 ## 怎么跑
 
 ```
 C:\lm\.moon-build.bat                 编译
-C:\lm\.serve-lm.bat                   起静态服务，8770 端口
+C:\lm\.serve.bat                      起静态服务，8770 端口
 ego-browser nodejs < C:\lm\longmarch\tools\ego\flight\capture.mjs
 ```
 
 页面在 `http://127.0.0.1:8770/web/index.html`。
+
+发布：
+
+```
+python tools/fetch_terrain.py       重烘地形（改了 ROUTE 或 STEP 才要跑）
+python tools/repair_terrain.py      清尖刺
+python tools/ship.py deploy         构建并上传
+python tools/prune_site.py          清理线上不再产出的旧文件
+```
 
 ## 浙里办
 
