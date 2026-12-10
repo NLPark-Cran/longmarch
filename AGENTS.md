@@ -4,7 +4,7 @@
 
 # longmarch
 
-红军长征主题的 3D 交互网页，用 MoonBit 写。相机沿行军路线在真实地形上飞一遍，屏幕上只有兵力数字，从 8.6 万掉到 7000。
+红军长征主题的 3D 交互网页，用 MoonBit 写。相机沿行军路线在真实地形上飞一遍。
 
 部署在 mil.tt2.li。
 
@@ -18,10 +18,20 @@
 
 ## 目录地图
 
-每一级都有索引，从任何一层进去都能找到下一层。
-
 ```
 AGENTS.md            你在这里
+src/main/            MoonBit 源码
+  main.mbt           启动、相机、飞行路线
+  terrain.mbt        高度场和途经点
+  mesh.mbt           地形网格与着色
+web/
+  index.html         页面壳
+  assets/            terrain.bin + terrain.json
+tools/
+  fetch_terrain.py   烘焙高度场
+  check_terrain.py   高度场体检
+  ego/flight/        Ego 验证脚本
+moon.work            把本地 three.mbt clone 作为 workspace member
 docs/
   INDEX.md           docs 层索引
   STATE.md           当前进度
@@ -35,8 +45,6 @@ docs/
   log/INDEX.md       过程记录索引
   evidence/INDEX.md  证据文件索引
 ```
-
-MoonBit 源码和页面壳还没建。建的时候在这里加一行，并在对应目录放索引。
 
 ## 写文件的规矩
 

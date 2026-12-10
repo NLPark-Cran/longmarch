@@ -10,3 +10,6 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+# 瓦片缓存只用于本地重新烘焙地形，产物已提交在 web/assets/
+.tile-cache/

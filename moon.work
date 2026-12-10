@@ -1,0 +1,7 @@
+// The three.mbt port is consumed from the local clone at ../.cache-three-mbt.
+// Fetching it from the mooncakes registry needs a full index clone, which this
+// network cannot finish; the clone is pinned at release 0.2.0 (commit 8c926aa).
+members = [
+  ".",
+  "../.cache-three-mbt",
+]

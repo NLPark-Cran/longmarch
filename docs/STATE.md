@@ -11,18 +11,29 @@
 - 仓库建好，`main` 分支，docs 骨架在位
 - 技术选型定案：MoonBit JS 后端 + moonbit-community/three，见 [10-architecture.md](10-architecture.md)
 - MoonBit 工具链已装：`moon 0.1.20261207`，在 `C:\Users\david\.moon\bin\moon.exe`
-- **技术路线已验证跑通。** clone 了 three.mbt 0.2.0，`examples/ocean` 用 `moon build --target js` 编译通过（0 error，5 个弃用警告），Ego 里用 WebGPU 渲染出画面，截图存 `docs/evidence/three-mbt-ocean-webgpu.png`。本机能出 3D。
-- 浙里办国防动员 H5 登录页抓到了，见下面「浙里办」一节
 - 服务器探查完毕，nginx 1.26.3 和 certbot 4.0 已在位，mil.tt2.li 已解析到 103.42.182.181，见 [50-deploy.md](50-deploy.md)
-- **地形数据源实测可用。** AWS Terrain Tiles 不要 key，z12 采样长征沿线 14 个点全部返回真实高程，泸定桥 1331 米对资料 1330 米。方向二可行。细节和备选见 [10-architecture.md](10-architecture.md)
-- **创意方向定案。** 方向二（全程飞行）做主干，方向一（赤水沙盘）和方向三（泸定桥）做成两处场景。小 crina 2026-12-10 拍板，见 [30-design.md](30-design.md)
+- **创意方向定案。** 方向二（全程飞行）做主干，方向一（赤水沙盘）和方向三（泸定桥）做成两处场景，见 [30-design.md](30-design.md)
+- **地形烘焙完成。** `tools/fetch_terrain.py` 拉 600 张 z9 瓦片，出 824×724 Float32 高度场（2.4 MB）和 43 个途经点坐标，产物在 `web/assets/`。高程已核：梦笔山 4329 m、毛尔盖 4047 m、夹金山 3604 m
+- **MoonBit 工程建好并跑通。** `src/main/` 四个文件，`moon build --target js` 0 error。Ego 里 WebGPU 渲染出真实地形，路线贴地，滚轮推进，地名联动到 7 个停靠点。截图 `docs/evidence/flight-01..06.png`
 - **文档体系建好。** 每级目录一个索引，每个文件开头三行写着「读我之前 / 我管 / 相关的」。从 [AGENTS.md](../AGENTS.md) 或 [INDEX.md](INDEX.md) 进
 
 ## 还没做
 
+- **兵力数字没上屏。** `#troop` 元素还空着。文字口径等史实复核
 - 史实台账初稿在 [20-content.md](20-content.md)，全部标 [自]。调研子代理跑了 44 轮定位到权威页面，但没交出成文报告，结论要再核
-- 自己的 MoonBit 工程还没建，一行代码没写
+- 配色和光照刚调过一轮，还没到能交付的观感。地形 z9 约 300 m 分辨率，四川段能看出网格
+- 赤水沙盘和泸定桥两处场景一行没写
 - 夹金山垭口坐标要重新定位
+
+## 怎么跑
+
+```
+C:\lm\.moon-build.bat                 编译
+C:\lm\.serve-lm.bat                   起静态服务，8770 端口
+ego-browser nodejs < C:\lm\longmarch\tools\ego\flight\capture.mjs
+```
+
+页面在 `http://127.0.0.1:8770/web/index.html`。
 
 ## 浙里办
 
@@ -48,4 +59,4 @@
 
 ## 阻塞项
 
-无。工具链安装和创意定案可以并行推进。
+无。
