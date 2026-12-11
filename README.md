@@ -1,29 +1,33 @@
 # 四渡赤水 · 一九三五
 
-一个跑在浏览器里的三维沙盘：真实地形上还原 1935 年 1 月至 4 月红军四渡赤水的行军过程，按天推进，可暂停、可回看。
+一个可以走进去的交互式历史作品：你扮演一名穿越者，在 1935 年的川黔滇边界跟着红军走一遍四渡赤水。
+
+不是自动播放的沙盘，是可以做选择的游戏。
 
 线上地址：<https://mil.tt2.li/>
 
 ## 它做的是什么
 
-时间从 1935 年 1 月 19 日遵义出发算起，到 4 月 8 日佯攻贵阳为止，一共 99 天。每一天都能停住，看那天部队在哪、印章盖在哪个渡口、敌军摆在什么位置。
+从 1935 年 1 月 19 日遵义出发，到 4 月 8 日佯攻贵阳，一共 99 天。每一天都能停住，看那天部队在哪、敌军摆在什么位置、你当时会怎么选。
 
-地形不是画出来的，是从公开高程数据烘焙的真山。范围 385 × 289 公里，覆盖川黔滇边，海拔 198 到 2796 米。
+地形不是画出来的，是从公开高程数据烘焙的真山。范围 464 × 333 公里，海拔 181 到 2997 米。
 
-## 怎么读这张图
+## 怎么玩
 
-- **朱红带状箭头**是主力行军路线，正在走的那段更亮，走过的是淡痕
-- **方形印章**是四个渡口，一渡到四渡，带引线连到实际位置
-- **菱形标记**是敌军，标注番号和主官
-- **蓝线**是赤水河与乌江
+- **读场景**：每一幕告诉你当时在什么地方、发生了什么
+- **做选择**：关键节点给两到三个方向，你选一条
+- **看历史**：选完才揭晓真实历史上红军怎么走的
+- **走一遍**：队伍在地图上真的从 A 走到 B，镜头跟着推
+- **切视角**：同一段历史，可以换成士兵、指挥官、地图三种讲法
+- **点地名**：随时点击地图上的地名，看它的背景资料
 
-拖动画面转视角，滚轮拉远近。空格暂停，左右方向键逐日走，拖底部时间轴跳到任意一天。
+走完九十八天之后，按剩余兵力和士气给一份评价。
 
 ## 技术路线
 
 WebGL2 逐帧渲染，不依赖任何框架。地形用一个网格加两张 RGBA8 贴图：一张存 16 位高程（高低字节分开），一张存法线（x 和 z，y 由片元还原）。标注走一层 2D 画布叠在上面，中文字形交给浏览器。
 
-关键取舍写在 [docs/10-architecture.md](docs/10-architecture.md)，踩过的坑在 [docs/40-build.md](docs/40-build.md)。
+剧本、行进、探索、资源、结局五层各自独立，通过回调和主循环通信。
 
 ## 史实来源
 
@@ -34,20 +38,40 @@ WebGL2 逐帧渲染，不依赖任何框架。地形用一个网格加两张 RGB
 ```
 web/
   index.html         页面
-  app/main.js        渲染主循环、相机、标注
-  app/shaders.js     GLSL 着色器
-  app/mat.js         4x4 矩阵
-  app/history.js     史实数据：行军路线、地名、敌军、渡口
-  data/              烘焙好的地形贴图 + 源高程
+  app/
+    main.js          渲染主循环、相机、标注
+    shaders.js       GLSL 着色器
+    mat.js           4x4 矩阵
+    history.js       史实数据：行军路线、地名、敌军、渡口
+    script.js        剧本：场景、选项、历史揭晓
+    play.js          剧本推进器
+    play.css         剧本面板样式
+    journey.js       行进层：队伍真的从 A 走到 B
+    explore.js       探索层：点击地名看背景
+    resources.js     资源层：兵力、补给、士气
+    perspectives.js  多视角：士兵、指挥官、地图
+    ending.js        结局层：走完给评价
+  data/              烘焙好的地形贴图 + relief.json
+  data/source/       源高程（不进 git，用 tools/fetch_terrain.py 重抓）
 tools/
-  fetch_terrain.py   从 AWS Terrain Tiles 抓源高程
-  bake_relief.py     把源高程烤成高程图和法线图
+  fetch_terrain.py   抓源高程
+  bake_relief.py     烤高程图和法线图
   serve.py           本地预览（禁缓存）
-  analyze_luma.py    量截图的亮度分布，判断是否欠曝
-  ego/               Ego 浏览器验证脚本
+  analyze_luma.py    量截图亮度，判断是否欠曝
+  ego/shot.mjs       截图验证
 deploy/
   mil.tt2.li.conf    nginx 站点配置
-docs/                工程文档，入口 docs/INDEX.md
+docs/
+  INDEX.md           文档分工表
+  STATE.md           当前进度和已知不足
+  10-architecture.md 技术选型
+  20-content.md      史实台账
+  30-design.md       视觉与交互
+  40-build.md        构建、已知坑
+  50-deploy.md       部署
+  60-ops.md          运维、凭据
+  evidence/          截图证据
+  log/               过程记录
 ```
 
 ## 本地跑起来
@@ -60,22 +84,7 @@ python tools/serve.py web 8780    # 起本地服务
 
 打开 <http://127.0.0.1:8780/>。
 
-`serve.py` 会发 no-store，改完代码刷新就是新的。注意 Ego 的 space 有自己的磁盘缓存，验证时要给模块 URL 带版本号。
-
-## 数据链条
-
-```
-AWS Terrain Tiles (terrarium PNG, zoom 10)
-        ↓  tools/fetch_terrain.py
-web/data/source/terrain.bin         int16 高程
-web/data/source/terrain.json        网格定义
-        ↓  tools/bake_relief.py
-web/data/relief-hi-height.png       1025×689，R 高字节 G 低字节
-web/data/relief-hi-normal.png       1025×689，R 法线 x，G 法线 z
-web/data/relief.json                范围、高程极值、垂直夸张
-```
-
-垂直夸张是 0.006。世界单位是公里、高程是米，真实比例 0.001，六倍既看得出起伏又不会把山拉成刀片。着色器用的是同一个数，改一边必须改另一边，否则山脊和阴影会错位。
+改完代码必须递增 `main.js` 里三处 import 的 `?v=` 和 `index.html` 里的 `main.js?v=`，否则 Ego 的 space 会给缓存，看起来像没生效。
 
 ## 许可
 
