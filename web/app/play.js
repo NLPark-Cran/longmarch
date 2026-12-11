@@ -134,6 +134,7 @@ function choose(i) {
   hint.textContent = '行军途中';
 
   const stepIndex = findMarchIndex(step.day);
+  console.log('CHOOSE', step.day, stepIndex, MARCH_LOOKUP.length);
   onJourney(stepIndex, () => reveal());
 }
 
