@@ -1,0 +1,50 @@
+// 结局层。
+//
+// 走完最后一幕之后，给玩家一份总结：
+// 走了多少天、剩多少兵、补给和士气如何、一个评价。
+// 这让九十八天的行进有了收束，而不是戛然而止。
+
+import { getResources, evaluate } from './resources.js?v=1';
+
+const panel = document.getElementById('ending');
+const gradeEl = document.getElementById('ending-grade');
+const textEl = document.getElementById('ending-text');
+const statsEl = document.getElementById('ending-stats');
+const restartBtn = document.getElementById('ending-restart');
+
+export function showEnding() {
+  const resources = getResources();
+  const result = evaluate();
+
+  gradeEl.textContent = result.grade;
+  textEl.textContent = result.text;
+
+  statsEl.innerHTML = `
+    <div class="stat">
+      <span class="stat-label">最终兵力</span>
+      <span class="stat-value">${formatTroops(resources.troops)}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">剩余补给</span>
+      <span class="stat-value">${Math.round(resources.supply)}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">最终士气</span>
+      <span class="stat-value">${Math.round(resources.morale)}</span>
+    </div>
+  `;
+
+  panel.classList.add('open');
+}
+
+function formatTroops(n) {
+  if (n >= 10000) return (n / 10000).toFixed(1) + '万';
+  return String(Math.round(n));
+}
+
+export function initEnding(onRestart) {
+  restartBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    onRestart();
+  });
+}

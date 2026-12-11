@@ -12,6 +12,8 @@ import {
 import { initPlay, setMarchLookup } from './play.js?v=1';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
+import { initEnding } from './ending.js?v=1';
+import { restart } from './play.js?v=1';
 import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
 
 const canvas = document.getElementById('gl');
@@ -1042,6 +1044,10 @@ initPlay(
 setMarchLookup(MARCH);
 initExplore();
 initResources();
+initEnding(() => {
+  initResources();
+  restart();
+});
 
 let last = performance.now();
 function frameLoop(now) {
