@@ -1,4 +1,4 @@
-<!--AIGC: {"Label":"1","ContentProducer":"Alice-Miyang","ProduceID":"alice-doc-20261211193608-a779ea57","ReservedCode1":"null","ContentPropagator":"Alice-Miyang","PropagateID":"alice-doc-20261211193608-a779ea57","ReservedCode2":"null"}-->
+<!--AIGC: {"Label":"1","ContentProducer":"Alice-Miyang","ProduceID":"alice-doc-20261211194348-4454808a","ReservedCode1":"null","ContentPropagator":"Alice-Miyang","PropagateID":"alice-doc-20261211194348-4454808a","ReservedCode2":"null"}-->
 （人工智能生成）
 
 > **读我之前**：无，要接手这个项目先读这份
@@ -21,7 +21,7 @@
 - 分支文本：选错时先显示「如果当时真这么选了」
 - 分支剧情：选错时先走支线，再回到真实历史
 - 时间压力：土城、二渡、三渡限时决策，超时自动选最差
-- 结局层：走完 99 天给评价
+- 结局层：走完 99 天按资源给四种不同评价
 - 自由探索：剧情之外自由浏览地图，模式切换正常
 - 地形：核心区亮度 114（均值），151（p90），不再欠曝
 
@@ -31,7 +31,7 @@
 
 原来的问题是：用户只能看着时间轴自己走，不能做任何事。现在每一幕都是一个决策点，玩家要替当时的红军判断一次，然后看真实历史。
 
-**九层结构**：
+**十层结构**：
 
 1. **剧本层**（script.js + play.js）：9 幕场景，每幕给情境和选项
 2. **行进层**（journey.js）：选完之后队伍真的在地图上走一遍
@@ -42,6 +42,7 @@
 7. **分支剧情**（branches.js）：选错时先走支线，再回到真实历史
 8. **时间压力**（pressure.js）：关键决策限时，超时自动选最差
 9. **自由探索**（free.js）：剧情之外自由浏览地图
+10. **多结局**（endings.js）：按资源给四种不同评价
 
 **结局层**（ending.js）：走完 99 天按剩余给评价。
 
