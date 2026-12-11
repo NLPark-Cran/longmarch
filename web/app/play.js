@@ -10,6 +10,7 @@
 
 import { SCRIPT } from './script.js?v=1';
 import { applyCost } from './resources.js?v=1';
+import { showEnding } from './ending.js?v=1';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');
@@ -158,6 +159,11 @@ function next() {
 }
 
 function finish() {
+  showEnding();
+}
+
+// 结局之后重新开始。
+export function restart() {
   index = 0;
   show();
 }
