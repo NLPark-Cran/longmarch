@@ -3,17 +3,17 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=56';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=56';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=57';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=57';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=56';
-import { initPlay, setMarchLookup } from './play.js?v=1';
+} from './history.js?v=57';
+import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
 import { initEnding } from './ending.js?v=1';
-import { restart } from './play.js?v=1';
+import { restart } from './play.js?v=2';
 import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
 
 const canvas = document.getElementById('gl');

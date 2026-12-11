@@ -83,33 +83,33 @@ void main() {
   // 让背光坡不是死黑，还能看出走向。
   float lambert = max(dot(n, uLight), 0.0);
   float sky = 0.5 + 0.5 * n.y;
-  float lit = pow(lambert, 1.08) * 1.88 + sky * 0.42;
+  float lit = pow(lambert, 1.06) * 2.60 + sky * 0.55;
 
   // 坡度：法线越偏向水平，坡越陡。
   float steep = 1.0 - n.y;
 
   // 底色。低处是河谷的灰青，中段是植被的暗绿，高处转成岩土的暖灰。
-  vec3 valley = vec3(0.098, 0.132, 0.126);
-  vec3 plant  = vec3(0.176, 0.238, 0.176);
-  vec3 rock   = vec3(0.352, 0.368, 0.330);
-  vec3 peak   = vec3(0.520, 0.545, 0.530);
+  vec3 valley = vec3(0.142, 0.168, 0.162);
+  vec3 plant  = vec3(0.236, 0.298, 0.218);
+  vec3 rock   = vec3(0.448, 0.462, 0.418);
+  vec3 peak   = vec3(0.640, 0.660, 0.640);
 
   vec3 tint = mix(valley, plant, smoothstep(0.01, 0.34, t));
   tint = mix(tint, rock, smoothstep(0.42, 0.80, t));
   tint = mix(tint, peak, smoothstep(0.82, 0.99, t));
 
   // 陡坡露岩：坡度大的地方往冷灰偏，这是航拍里最明显的一层。
-  tint = mix(tint, vec3(0.300, 0.322, 0.300), smoothstep(0.20, 0.68, steep) * 0.55);
+  tint = mix(tint, vec3(0.386, 0.404, 0.382), smoothstep(0.20, 0.68, steep) * 0.55);
 
   vec3 color = tint * lit;
 
   // 山脊：正对光源又接近水平面的地方挑一条窄边，山就有了骨头。
   float crest = smoothstep(0.86, 0.995, n.y) * smoothstep(0.18, 0.72, lambert);
-  color += vec3(0.062, 0.072, 0.062) * crest;
+  color += vec3(0.120, 0.128, 0.118) * crest;
 
   // 沟谷压暗：低处、凹陷处、背光处一起收，河道会自己显出来。
   float hollow = (1.0 - smoothstep(0.0, 0.26, t)) * (1.0 - smoothstep(0.0, 0.55, lambert));
-  color *= 1.0 - hollow * 0.34;
+  color *= 1.0 - hollow * 0.48;
 
   // 等高线。每 200 米一条，只在坡面显，细到几乎看不出但能定住体积。
   float band = vElev / 200.0;

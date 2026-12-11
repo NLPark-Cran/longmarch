@@ -8,7 +8,7 @@
 // 注意：不改 overlay 的 pointer-events，否则会把 WebGL 画布的拖动挡住。
 // 点击监听挂在 window 上，自己算命中。
 
-import { PLACES } from './history.js?v=56';
+import { PLACES } from './history.js?v=57';
 
 const card = document.getElementById('explore');
 const cardTitle = document.getElementById('explore-title');
