@@ -4,7 +4,8 @@
 // 走了多少天、剩多少兵、补给和士气如何、一个评价。
 // 这让九十八天的行进有了收束，而不是戛然而止。
 
-import { getResources, evaluate } from './resources.js?v=1';
+import { getResources } from './resources.js?v=1';
+import { getEnding } from './endings.js?v=1';
 
 const panel = document.getElementById('ending');
 const gradeEl = document.getElementById('ending-grade');
@@ -14,9 +15,9 @@ const restartBtn = document.getElementById('ending-restart');
 
 export function showEnding() {
   const resources = getResources();
-  const result = evaluate();
+  const result = getEnding();
 
-  gradeEl.textContent = result.grade;
+  gradeEl.textContent = result.title;
   textEl.textContent = result.text;
 
   statsEl.innerHTML = `
