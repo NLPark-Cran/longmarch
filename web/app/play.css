@@ -385,3 +385,15 @@
     padding: 6px 12px;
   }
 }
+
+
+/* 支线剧情标题。选错的时候，先走一段「如果当时真这么选了」。 */
+
+.branch-title {
+  text-align: center;
+  color: #c14a2c !important;
+  font-size: 12px !important;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin: 16px 0 !important;
+}

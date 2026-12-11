@@ -13,6 +13,7 @@ import { PERSPECTIVES, getViewText } from './perspectives.js?v=1';
 import { applyCost } from './resources.js?v=1';
 import { startPressure, stopPressure, hasTimeLimit } from './pressure.js?v=1';
 import { showEnding } from './ending.js?v=1';
+import { getBranch } from './branches.js?v=1';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');
@@ -174,9 +175,34 @@ function reveal() {
 
   body.innerHTML = '';
 
-  // 选错了的话，先给一段「如果当时真这么选了，会怎样」。
-  // 这让玩家理解为什么红军不这么选，而不只是被告知答案。
-  if (choice.correct === false && choice.alternative) {
+  // 选错了的话，先走一段支线剧情。
+  // 这让选择真正有重量：你的判断会影响接下来发生什么。
+  const branch = getBranch(step.day);
+  if (choice.correct === false && branch) {
+    // 先显示支线标题
+    const branchTitle = document.createElement('p');
+    branchTitle.className = 'branch-title';
+    branchTitle.textContent = '—— ' + branch.title + ' ——';
+    body.appendChild(branchTitle);
+
+    // 显示支线剧情
+    for (const line of branch.scene) {
+      const p = document.createElement('p');
+      p.textContent = line;
+      body.appendChild(p);
+    }
+
+    // 支线的代价
+    if (branch.cost) {
+      applyCost(branch.cost);
+    }
+
+    const divider = document.createElement('p');
+    divider.className = 'divider';
+    divider.textContent = '—— 真实历史上 ——';
+    body.appendChild(divider);
+  } else if (choice.correct === false && choice.alternative) {
+    // 没有支线的话，退回到 alternative 文本
     const alt = document.createElement('p');
     alt.className = 'alternative';
     alt.textContent = choice.alternative;
