@@ -11,6 +11,7 @@
 import { SCRIPT } from './script.js?v=1';
 import { PERSPECTIVES, getViewText } from './perspectives.js?v=1';
 import { applyCost } from './resources.js?v=1';
+import { startPressure, stopPressure, hasTimeLimit } from './pressure.js?v=1';
 import { showEnding } from './ending.js?v=1';
 
 const root = document.getElementById('play');
@@ -100,6 +101,17 @@ function show() {
     viewBar.appendChild(button);
   }
 
+  // 限时节点：启动倒计时，超时自动选最差的那个。
+  if (hasTimeLimit(step.day)) {
+    startPressure(step.day, () => {
+      // 找第一个标记为「不符合历史」的选项，那就是最差的选择。
+      const worstIndex = step.choices.findIndex(c => c.correct === false);
+      choose(worstIndex >= 0 ? worstIndex : 0);
+    });
+  } else {
+    stopPressure();
+  }
+
   // 让地图跟到这一段的位置。
   onAdvance(step.day, false);
 
@@ -123,6 +135,9 @@ function choose(i) {
       button.classList.add('dim');
     }
   });
+
+  // 选完了，停掉倒计时。
+  stopPressure();
 
   // 先结算这个选择的代价，再让队伍走。
   if (picked.cost) {
