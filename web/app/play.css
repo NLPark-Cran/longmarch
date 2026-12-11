@@ -350,3 +350,38 @@
   color: var(--faint);
   margin-top: 6px;
 }
+
+
+/* 模式切换。剧情模式和自由探索模式。 */
+
+#mode-toggle {
+  position: fixed;
+  top: 42px;
+  right: 56px;
+  z-index: 30;
+  padding: 8px 16px;
+  background: rgba(12, 16, 19, 0.72);
+  border: 1px solid rgba(214, 204, 186, 0.20);
+  border-radius: 2px;
+  color: #c4bcab;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.18s;
+}
+
+#mode-toggle:hover {
+  border-color: rgba(193, 74, 44, 0.6);
+  color: #f0d6b8;
+}
+
+@media (max-width: 900px) {
+  #mode-toggle {
+    top: 26px;
+    right: 22px;
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+}
