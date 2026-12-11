@@ -13,6 +13,7 @@ import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
 import { initPressure } from './pressure.js?v=1';
+import { initFreeMode } from './free.js?v=1';
 import { initEnding } from './ending.js?v=1';
 import { restart } from './play.js?v=2';
 import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
@@ -1046,6 +1047,9 @@ setMarchLookup(MARCH);
 initExplore();
 initResources();
 initPressure();
+initFreeMode((free) => {
+  document.getElementById('play').style.display = free ? 'none' : '';
+});
 initEnding(() => {
   initResources();
   restart();
