@@ -3,12 +3,12 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=53';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=53';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=54';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=54';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=53';
+} from './history.js?v=54';
 
 const canvas = document.getElementById('gl');
 const overlay = document.getElementById('overlay');
@@ -29,7 +29,7 @@ if (!gl) {
 
 // ------------------------------------------------------------ 数据
 
-const frame = await fetch('./data/relief.json').then((r) => r.json());
+const frame = await fetch('./data/relief.json?v=54').then((r) => r.json());
 
 const GW = frame.width;
 const GH = frame.height;
