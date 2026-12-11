@@ -1,0 +1,163 @@
+// 剧本推进器。
+//
+// 主循环只管画地形，这里管「走到哪一步、该让玩家看到什么」。
+// 玩家不按时间轴拖，而是读完一段就选一个方向，选完看真实历史。
+//
+// 选择不改变历史。它只是让玩家停在那一刻，替自己判断一次。
+//
+// 和上一版的区别：选完之后先让队伍在地图上真的走一遍，
+// 走完才揭晓历史。玩家因此有了「我的队伍在动」的感觉。
+
+import { SCRIPT } from './script.js?v=1';
+import { applyCost } from './resources.js?v=1';
+
+const root = document.getElementById('play');
+const eyebrow = document.getElementById('play-eyebrow');
+const title = document.getElementById('play-title');
+const body = document.getElementById('play-body');
+const choices = document.getElementById('play-choices');
+const progress = document.getElementById('play-progress');
+const hint = document.getElementById('play-hint');
+
+// 当前走到剧本第几段，以及这一段处于什么状态。
+let index = 0;
+let phase = 'scene';      // scene | marching | result
+let picked = null;
+let onAdvance = () => {};
+let onJourney = () => {};
+
+export function initPlay(advance, journey) {
+  onAdvance = advance;
+  onJourney = journey;
+  show();
+
+  // 空格：读完继续。有选项时不动，必须点选。
+  addEventListener('keydown', (event) => {
+    if (event.code !== 'Space') return;
+    event.preventDefault();
+    if (phase === 'result') {
+      next();
+    } else if (phase === 'scene' && SCRIPT[index].choices.length === 1) {
+      choose(0);
+    }
+  });
+}
+
+function show() {
+  const step = SCRIPT[index];
+  picked = null;
+  phase = 'scene';
+
+  eyebrow.textContent = `${step.place} · ${step.date}`;
+  title.textContent = step.title;
+
+  body.innerHTML = '';
+  for (const line of step.scene) {
+    const p = document.createElement('p');
+    p.textContent = line;
+    body.appendChild(p);
+  }
+
+  progress.textContent = `${index + 1} / ${SCRIPT.length}`;
+
+  choices.innerHTML = '';
+  hint.textContent = step.choices.length === 1 ? '按空格继续' : '选一条路';
+
+  step.choices.forEach((choice, i) => {
+    const button = document.createElement('button');
+    button.className = 'choice';
+    button.type = 'button';
+    button.textContent = choice.label;
+    button.addEventListener('click', () => choose(i));
+    choices.appendChild(button);
+  });
+
+  // 让地图跟到这一段的位置。
+  onAdvance(step.day, false);
+
+  root.classList.remove('fading');
+  void root.offsetWidth;
+  root.classList.add('fading');
+}
+
+function choose(i) {
+  if (phase !== 'scene') return;
+  const step = SCRIPT[index];
+  picked = step.choices[i];
+
+  // 选中的按钮高亮，其余置灰，不再给第二次选择。
+  const buttons = choices.querySelectorAll('.choice');
+  buttons.forEach((button, j) => {
+    button.disabled = true;
+    if (j === i) {
+      button.classList.add('picked');
+    } else {
+      button.classList.add('dim');
+    }
+  });
+
+  // 先结算这个选择的代价，再让队伍走。
+  if (picked.cost) {
+    applyCost(picked.cost);
+  }
+
+  // 先让队伍在地图上真的走一遍。
+  phase = 'marching';
+  hint.textContent = '行军途中';
+
+  const stepIndex = findMarchIndex(step.day);
+  onJourney(stepIndex, () => reveal());
+}
+
+// 把剧本日期对应到 MARCH 数组里的下标。
+function findMarchIndex(day) {
+  for (let i = MARCH_LOOKUP.length - 1; i >= 0; i--) {
+    if (MARCH_LOOKUP[i].day <= day) return i;
+  }
+  return 0;
+}
+
+// 由 main.js 注入，避免这里直接 import history。
+let MARCH_LOOKUP = [];
+export function setMarchLookup(march) {
+  MARCH_LOOKUP = march;
+}
+
+function reveal() {
+  const step = SCRIPT[index];
+  const choice = picked;
+  phase = 'result';
+
+  body.innerHTML = '';
+  for (const line of choice.result) {
+    const p = document.createElement('p');
+    p.textContent = line;
+    body.appendChild(p);
+  }
+
+  hint.textContent = '按空格继续';
+
+  const nextButton = document.createElement('button');
+  nextButton.className = 'choice next';
+  nextButton.type = 'button';
+  nextButton.textContent = index === SCRIPT.length - 1 ? '合上地图' : '继续';
+  nextButton.addEventListener('click', next);
+  choices.appendChild(nextButton);
+
+  // 揭晓的时候把相机推到这一段的关键位置。
+  onAdvance(step.day, true);
+}
+
+function next() {
+  if (index >= SCRIPT.length - 1) {
+    finish();
+    return;
+  }
+  index += 1;
+  show();
+}
+
+function finish() {
+  index = 0;
+  show();
+}

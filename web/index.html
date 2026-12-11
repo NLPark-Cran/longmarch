@@ -299,6 +299,63 @@
     #hud-play { right: 22px; bottom: 60px; }
   }
 </style>
+<link rel="stylesheet" href="./app/play.css">
+<style>
+#explore {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 8, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+#explore.open { display: flex; }
+
+#explore-card {
+  position: relative;
+  width: 480px;
+  max-width: calc(100vw - 48px);
+  padding: 32px 36px;
+  background: rgba(10, 14, 17, 0.94);
+  border: 1px solid rgba(214, 204, 186, 0.18);
+  border-radius: 3px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+#explore-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  color: #9a9284;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#explore-close:hover { color: #f2ece0; }
+
+#explore-title {
+  font-family: "Noto Serif SC", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f2ece0;
+  margin-bottom: 16px;
+}
+
+#explore-body {
+  font-size: 14px;
+  line-height: 2.0;
+  color: #b8b0a0;
+  font-weight: 300;
+}
+</style>
 </head>
 <body>
 
@@ -318,20 +375,44 @@
   </div>
 </div>
 
-<div id="brief">
-  <div id="hud-phase"></div>
-  <div id="hud-title"></div>
-  <div id="hud-note"></div>
+<div id="play">
+  <div id="play-eyebrow"></div>
+  <div id="play-title"></div>
+  <div id="play-body"></div>
+  <div id="play-choices"></div>
+  <div id="resources">
+  <div class="res-item">
+    <span class="res-label">兵力</span>
+    <span id="res-troops" class="res-value"></span>
+  </div>
+  <div class="res-item">
+    <span class="res-label">补给</span>
+    <span id="res-supply" class="res-value"></span>
+  </div>
+  <div class="res-item">
+    <span class="res-label">士气</span>
+    <span id="res-morale" class="res-value"></span>
+  </div>
+</div>
+<div id="res-log"></div>
+
+<div id="play-foot">
+    <div id="play-progress"></div>
+    <div id="play-hint"></div>
+  </div>
 </div>
 
 <div id="timeline">
-  <div class="row">
-    <button id="hud-play" aria-label="暂停">pause</button>
-    <div id="hud-date"></div>
-    <div id="hud-progress"></div>
-  </div>
   <div id="hud-marks">
     <div id="hud-fill"></div>
+  </div>
+</div>
+
+<div id="explore">
+  <div id="explore-card">
+    <button id="explore-close" aria-label="关闭">×</button>
+    <div id="explore-title"></div>
+    <div id="explore-body"></div>
   </div>
 </div>
 
@@ -349,6 +430,6 @@ addEventListener('unhandledrejection', (event) => {
   window.__errors.push((reason && (reason.stack || reason.message) || String(reason)).slice(0, 800));
 });
 </script>
-<script type="module" src="./app/main.js?v=54"></script>
+<script type="module" src="./app/main.js?v=56"></script>
 </body>
 </html>

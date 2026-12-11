@@ -3,12 +3,16 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=54';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=54';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=56';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=56';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=54';
+} from './history.js?v=56';
+import { initPlay, setMarchLookup } from './play.js?v=1';
+import { initExplore } from './explore.js?v=1';
+import { initResources } from './resources.js?v=1';
+import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
 
 const canvas = document.getElementById('gl');
 const overlay = document.getElementById('overlay');
@@ -214,7 +218,7 @@ function worldFromLonLat(lon, lat, lift = 0) {
 const state = {
   day: DAY_MIN,
   dayGoal: DAY_MIN,
-  playing: true,
+  playing: false,
   speed: 1.0,
 };
 
@@ -885,23 +889,67 @@ function drawOverlay() {
   drawPlaces();
   drawEnemy();
   drawCrossings();
+  drawParty();
+}
+
+// 队伍标记：一个带光晕的红点，位置由行进层给出。
+// 这是玩家在这张图上的「我」。
+function drawParty() {
+  const scale = overlay.width / 1800;
+  const pos = currentPosition();
+
+  // 没在走的话，用当前阶段的最后一个点。
+  const step = activeStep(state.day);
+  const lonLat = pos
+    ? [pos.lon, pos.lat]
+    : step.path[step.path.length - 1];
+
+  const p = project(lonLat[0], lonLat[1], 18);
+  if (!p) return;
+
+  // 外圈光晕
+  const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 26 * scale);
+  glow.addColorStop(0, 'rgba(255,120,70,0.42)');
+  glow.addColorStop(0.45, 'rgba(255,90,50,0.16)');
+  glow.addColorStop(1, 'rgba(255,80,40,0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 26 * scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 实心点
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 5.5 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffb08a';
+  ctx.fill();
+
+  // 白芯
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 2.4 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff4e6';
+  ctx.fill();
+
+  // 「你的队伍」小标签，只在行进时显示
+  if (isMoving()) {
+    ctx.font = `600 ${Math.round(13 * scale)}px "Noto Sans SC", "PingFang SC", sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 4 * scale;
+    ctx.strokeStyle = 'rgba(5,9,10,0.9)';
+    ctx.strokeText('你的队伍', p.x + 16 * scale, p.y - 16 * scale);
+    ctx.fillStyle = 'rgba(255,214,186,0.92)';
+    ctx.fillText('你的队伍', p.x + 16 * scale, p.y - 16 * scale);
+  }
 }
 
 // ------------------------------------------------------------ HUD
 
 const hud = {
-  date: document.getElementById('hud-date'),
-  phase: document.getElementById('hud-phase'),
-  title: document.getElementById('hud-title'),
-  note: document.getElementById('hud-note'),
   fill: document.getElementById('hud-fill'),
   marks: document.getElementById('hud-marks'),
-  progress: document.getElementById('hud-progress'),
-  play: document.getElementById('hud-play'),
 };
 
-// 时间轴刻度：每个阶段一条线，只有四次渡河带字。
-// 十二个阶段挤在 99 天里，全带字会叠住。
+// 时间轴刻度保留：它是这九十八天的地形图，让玩家知道现在走到哪了。
 {
   const LABELLED = new Set(['一渡', '二渡', '三渡', '四渡']);
   for (const step of MARCH) {
@@ -916,39 +964,22 @@ const hud = {
   }
 }
 
-function paintHud() {
-  const step = activeStep(state.day);
-  hud.date.textContent = dayToDate(state.day);
-  hud.phase.textContent = phaseName(state.day);
-  hud.title.textContent = step.title;
-  hud.note.textContent = step.note;
-
-  const ratio = (state.day - DAY_MIN) / (DAY_MAX - DAY_MIN);
+// 剧本决定现在显示哪一天，地形和行军带跟着走。
+function showDay(day) {
+  state.day = day;
+  const ratio = (day - DAY_MIN) / (DAY_MAX - DAY_MIN);
   hud.fill.style.width = (ratio * 100) + '%';
-  hud.progress.textContent = '第 ' + Math.round(state.day) + ' 天 / 共 ' + DAY_MAX + ' 天';
 }
 
 // ------------------------------------------------------------ 交互
 
-hud.play.addEventListener('click', () => {
-  state.playing = !state.playing;
-  hud.play.textContent = state.playing ? 'pause' : 'play';
-  hud.play.setAttribute('aria-label', state.playing ? '暂停' : '播放');
-});
-
+// 空格和左右键交给剧本层处理，这里不再接管。
+// 方向键在剧本节点之间跳，不按天微调。
 addEventListener('keydown', (event) => {
-  if (event.code === 'Space') {
-    event.preventDefault();
-    state.playing = !state.playing;
-    hud.play.textContent = state.playing ? 'pause' : 'play';
-  } else if (event.code === 'ArrowRight') {
-    state.playing = false;
-    hud.play.textContent = 'play';
-    state.day = Math.min(DAY_MAX, state.day + 0.6);
+  if (event.code === 'ArrowRight') {
+    showDay(Math.min(DAY_MAX, state.day + 3));
   } else if (event.code === 'ArrowLeft') {
-    state.playing = false;
-    hud.play.textContent = 'play';
-    state.day = Math.max(DAY_MIN, state.day - 0.6);
+    showDay(Math.max(DAY_MIN, state.day - 3));
   }
 });
 
@@ -957,9 +988,7 @@ let scrubbing = false;
 function scrubTo(event) {
   const rect = hud.marks.getBoundingClientRect();
   const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-  state.day = DAY_MIN + ratio * (DAY_MAX - DAY_MIN);
-  state.playing = false;
-  hud.play.textContent = 'play';
+  showDay(DAY_MIN + ratio * (DAY_MAX - DAY_MIN));
 }
 hud.marks.addEventListener('pointerdown', (event) => { scrubbing = true; scrubTo(event); });
 addEventListener('pointermove', (event) => { if (scrubbing) scrubTo(event); });
@@ -1004,28 +1033,26 @@ addEventListener('resize', resize);
 // ------------------------------------------------------------ 主循环
 
 resize();
-paintHud();
-cameraForDay(state.day);
+
+// 从剧本第一幕开始，而不是自动播放。
+initPlay(
+  (day) => showDay(day),
+  (stepIndex, callback) => startJourney(stepIndex, callback),
+);
+setMarchLookup(MARCH);
+initExplore();
+initResources();
 
 let last = performance.now();
 function frameLoop(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
 
-  if (state.playing) {
-    state.day += dt * 2.4 * state.speed;
-    if (state.day >= DAY_MAX) {
-      state.day = DAY_MAX;
-      state.playing = false;
-      hud.play.textContent = 'play';
-    }
-  }
-
+  updateJourney(dt);
   cameraForDay(state.day);
   updateCamera(dt);
   render();
   drawOverlay();
-  paintHud();
 
   requestAnimationFrame(frameLoop);
 }
@@ -1047,4 +1074,14 @@ setTimeout(() => document.getElementById('loader').remove(), 700);
 window.__sandbox = {
   state, camera, frame, heights, gl, heightTex,
   worldFromLonLat, elevationAt, EXAGGERATE,
+  startJourney,
+  project: (x, y, z) => {
+    const out = [0, 0, 0, 0];
+    transformPoint(out, viewProj, x, y, z);
+    if (out[3] <= 0) return null;
+    return {
+      x: (out[0] * 0.5 + 0.5) * overlay.width,
+      y: (0.5 - out[1] * 0.5) * overlay.height,
+    };
+  },
 };
