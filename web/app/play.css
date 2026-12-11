@@ -305,3 +305,20 @@
   color: #a89e8c !important;
   font-style: italic;
 }
+
+/* 分支文本。选错的时候，先给一段「如果当时真这么选了，会怎样」。 */
+
+.alternative {
+  color: #a89070 !important;
+  font-style: italic;
+  padding-left: 14px;
+  border-left: 2px solid rgba(168, 144, 112, 0.4);
+}
+
+.divider {
+  text-align: center;
+  color: var(--faint) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.2em;
+  margin: 16px 0 !important;
+}
