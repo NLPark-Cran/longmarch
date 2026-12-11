@@ -6,7 +6,7 @@
 //
 // 这是「可玩」和「看幻灯片」的区别：玩家能看到自己的队伍在地图上动。
 
-import { MARCH } from './history.js?v=56';
+import { MARCH } from './history.js?v=57';
 
 // 当前正在走的段落
 let active = null;
