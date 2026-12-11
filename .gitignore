@@ -11,5 +11,12 @@ dist/
 .DS_Store
 Thumbs.db
 
-# 瓦片缓存只用于本地重新烘焙地形，产物已提交在 web/assets/
+# 瓦片缓存只用于本地重新烘焙地形，约 600 MB，不进仓库。
 .tile-cache/
+
+# 源高程约 9 MB，需要时用 tools/fetch_terrain.py 重抓。
+# 烘焙产物在 web/data/，那个要提交，页面靠它跑。
+web/data/source/
+
+# 中间过程截图，只留几张关键证据。
+docs/evidence/*.tmp.png

@@ -1,0 +1,12 @@
+{
+ "lon0": 103.7,
+ "lon1": 108.4,
+ "lat0": 26.1,
+ "lat1": 29.1,
+ "width": 1100,
+ "height": 720,
+ "map_width": 220,
+ "map_height": 144,
+ "smooth_passes": 2,
+ "packed_stride": 7
+}
