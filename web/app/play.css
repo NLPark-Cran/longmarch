@@ -1,0 +1,194 @@
+/* 剧本面板。取代原来那条自动播放的时间轴。
+   玩家在这里读场景、做选择、看历史。 */
+
+#play {
+  position: fixed;
+  left: 56px;
+  bottom: 132px;
+  width: 460px;
+  max-width: calc(100vw - 112px);
+  z-index: 20;
+  pointer-events: auto;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#play.fading {
+  animation: playIn 0.55s ease-out;
+}
+
+@keyframes playIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#play-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.36em;
+  color: var(--blood);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+#play-title {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+
+#play-body p {
+  font-size: 14px;
+  line-height: 2.0;
+  color: #c4bcab;
+  font-weight: 300;
+  margin: 0 0 12px;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+}
+
+#play-body p:last-child { margin-bottom: 0; }
+
+#play-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.choice {
+  text-align: left;
+  padding: 13px 18px;
+  background: rgba(12, 16, 19, 0.72);
+  border: 1px solid rgba(214, 204, 186, 0.20);
+  border-radius: 2px;
+  color: #e6ddcb;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.75;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.18s, background 0.18s, color 0.18s, transform 0.18s;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: rgba(193, 74, 44, 0.72);
+  background: rgba(30, 18, 14, 0.82);
+  color: #fbf4e6;
+  transform: translateX(3px);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--blood);
+  outline-offset: 3px;
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.choice.picked {
+  border-color: rgba(193, 74, 44, 0.85);
+  background: rgba(40, 20, 14, 0.80);
+  color: #f8ede0;
+}
+
+.choice.dim {
+  opacity: 0.28;
+}
+
+.choice.next {
+  border-color: rgba(193, 74, 44, 0.55);
+  color: #f0d6b8;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.choice.next:hover:not(:disabled) {
+  background: rgba(52, 22, 14, 0.88);
+}
+
+#play-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(214, 204, 186, 0.12);
+}
+
+#play-progress {
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+#play-hint {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--faint);
+}
+
+@media (max-width: 900px) {
+  #play {
+    left: 22px;
+    right: 22px;
+    width: auto;
+    bottom: 96px;
+    max-width: none;
+  }
+
+  #play-title { font-size: 20px; }
+  #play-body p { font-size: 13px; line-height: 1.85; }
+  .choice { font-size: 12.5px; padding: 12px 14px; }
+}
+
+
+/* 资源条。兵力、补给、士气，让选择有代价。 */
+
+#resources {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(214, 204, 186, 0.12);
+}
+
+.res-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.res-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--faint);
+}
+
+.res-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #c4bcab;
+  font-variant-numeric: tabular-nums;
+}
+
+#res-log {
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+.res-log-line {
+  font-size: 10.5px;
+  color: #8a8274;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  animation: resLogIn 0.4s ease-out;
+}
+
+@keyframes resLogIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
