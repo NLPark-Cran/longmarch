@@ -7,8 +7,8 @@ browser never talks to S3.
     python tools/fetch_terrain.py
 
 Output:
-    web/assets/terrain.bin     Float32 heights, row-major, (nx * ny) values
-    web/assets/terrain.json    grid definition for the MoonBit side
+    web/data/source/terrain.bin    int16 heights, row-major, (nx * ny) values
+    web/data/source/terrain.json   grid definition consumed by bake_relief.py
 """
 
 import concurrent.futures
@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(ROOT, "web", "assets")
+OUT_DIR = os.path.join(ROOT, "web", "data", "source")
 CACHE_DIR = os.path.join(ROOT, ".tile-cache")
 
 # Route waypoints, in marching order.
@@ -77,7 +77,7 @@ ROUTE = [
 MARGIN_DEG = 1.2
 Z = 10                     # terrarium zoom; about 132 m per sample here
 TILE = 256
-STEP = 0.006               # output spacing in degrees, about 0.67 km
+STEP = 0.012               # output spacing in degrees, about 1.3 km
 
 
 def mercator(lat, lon, z):

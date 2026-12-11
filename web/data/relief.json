@@ -1,0 +1,15 @@
+{
+ "lon0": 103.7,
+ "lon1": 108.4,
+ "lat0": 26.1,
+ "lat1": 29.1,
+ "width": 1100,
+ "height": 720,
+ "mapWidth": 220,
+ "mapHeight": 144,
+ "minElev": 181.15513610839844,
+ "maxElev": 2997.19677734375,
+ "spanXKm": 463.6652574680887,
+ "spanZKm": 333.396,
+ "exaggerate": 0.006
+}
