@@ -322,3 +322,31 @@
   letter-spacing: 0.2em;
   margin: 16px 0 !important;
 }
+
+
+/* 时间压力。关键决策限时，超时自动选最差的那个。 */
+
+#pressure {
+  margin-bottom: 12px;
+}
+
+#pressure-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(214, 204, 186, 0.12);
+  overflow: hidden;
+}
+
+#pressure-bar {
+  height: 100%;
+  width: 100%;
+  background: #8a8274;
+  transition: width 1s linear, background 0.3s;
+}
+
+#pressure-text {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--faint);
+  margin-top: 6px;
+}

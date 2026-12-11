@@ -12,6 +12,7 @@ import {
 import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
+import { initPressure } from './pressure.js?v=1';
 import { initEnding } from './ending.js?v=1';
 import { restart } from './play.js?v=2';
 import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
@@ -1044,6 +1045,7 @@ initPlay(
 setMarchLookup(MARCH);
 initExplore();
 initResources();
+initPressure();
 initEnding(() => {
   initResources();
   restart();
