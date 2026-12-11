@@ -262,3 +262,46 @@
   font-weight: 700;
   color: #f2ece0;
 }
+
+
+/* 视角切换。士兵、指挥官、地图，三种方式讲同一段历史。 */
+
+#view-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(214, 204, 186, 0.10);
+}
+
+.view-btn {
+  padding: 5px 12px;
+  background: rgba(12, 16, 19, 0.5);
+  border: 1px solid rgba(214, 204, 186, 0.16);
+  border-radius: 2px;
+  color: #9a9284;
+  font-family: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.view-btn:hover {
+  border-color: rgba(193, 74, 44, 0.5);
+  color: #e6ddcb;
+}
+
+.view-btn.active {
+  border-color: rgba(193, 74, 44, 0.75);
+  background: rgba(40, 20, 14, 0.6);
+  color: #f0d6b8;
+}
+
+.view-extra {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+  color: #a89e8c !important;
+  font-style: italic;
+}

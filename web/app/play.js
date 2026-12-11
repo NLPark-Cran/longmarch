@@ -9,6 +9,7 @@
 // 走完才揭晓历史。玩家因此有了「我的队伍在动」的感觉。
 
 import { SCRIPT } from './script.js?v=1';
+import { PERSPECTIVES, getViewText } from './perspectives.js?v=1';
 import { applyCost } from './resources.js?v=1';
 import { showEnding } from './ending.js?v=1';
 
@@ -72,6 +73,32 @@ function show() {
     button.addEventListener('click', () => choose(i));
     choices.appendChild(button);
   });
+
+  // 视角切换：士兵、指挥官、地图，三种方式讲同一段历史。
+  const viewBar = document.getElementById('view-bar');
+  viewBar.innerHTML = '';
+  for (const [key, view] of Object.entries(PERSPECTIVES)) {
+    const text = getViewText(step.day, key);
+    if (!text) continue;
+
+    const button = document.createElement('button');
+    button.className = 'view-btn';
+    button.type = 'button';
+    button.textContent = view.label;
+    button.title = view.description;
+    button.addEventListener('click', () => {
+      // 在当前场景文字后面追加这个视角的补充叙述
+      const extra = document.createElement('p');
+      extra.className = 'view-extra';
+      extra.textContent = text;
+      body.appendChild(extra);
+
+      // 高亮当前选中的视角
+      viewBar.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+    });
+    viewBar.appendChild(button);
+  }
 
   // 让地图跟到这一段的位置。
   onAdvance(step.day, false);
