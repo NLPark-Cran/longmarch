@@ -158,6 +158,21 @@ function reveal() {
   phase = 'result';
 
   body.innerHTML = '';
+
+  // 选错了的话，先给一段「如果当时真这么选了，会怎样」。
+  // 这让玩家理解为什么红军不这么选，而不只是被告知答案。
+  if (choice.correct === false && choice.alternative) {
+    const alt = document.createElement('p');
+    alt.className = 'alternative';
+    alt.textContent = choice.alternative;
+    body.appendChild(alt);
+
+    const divider = document.createElement('p');
+    divider.className = 'divider';
+    divider.textContent = '—— 真实历史上 ——';
+    body.appendChild(divider);
+  }
+
   for (const line of choice.result) {
     const p = document.createElement('p');
     p.textContent = line;
