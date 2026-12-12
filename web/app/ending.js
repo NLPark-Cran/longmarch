@@ -6,6 +6,7 @@
 
 import { getResources } from './resources.js?v=1';
 import { getEnding } from './endings.js?v=1';
+import { getSummary } from './summary.js?v=1';
 import { playEnding } from './audio.js?v=1';
 
 const panel = document.getElementById('ending');
@@ -37,6 +38,15 @@ export function showEnding() {
   `;
 
   panel.classList.add('open');
+
+  // 显示历史总结
+  const summary = getSummary();
+  const summaryEl = document.createElement('div');
+  summaryEl.className = 'summary';
+  summaryEl.innerHTML = '<h3>' + summary.campaign.title + '</h3>' +
+    '<p>' + summary.campaign.summary + '</p>' +
+    '<p class="significance">' + summary.campaign.significance + '</p>';
+  panel.appendChild(summaryEl);
   playEnding(result.key);
 }
 
