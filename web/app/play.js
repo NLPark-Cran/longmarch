@@ -15,6 +15,7 @@ import { startPressure, stopPressure, hasTimeLimit } from './pressure.js?v=1';
 import { showEnding } from './ending.js?v=1';
 import { getBranch } from './branches.js?v=1';
 import { getDailyDetail } from './details.js?v=1';
+import { getHistoricalBackground } from './background.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -58,6 +59,25 @@ function show() {
   title.textContent = step.title;
 
   body.innerHTML = '';
+
+  // 显示历史背景：每一天都有具体的背景、影响、意义
+  const background = getHistoricalBackground(step.day);
+  if (background) {
+    const bgEl = document.createElement('p');
+    bgEl.className = 'historical-background';
+    bgEl.textContent = background.background;
+    body.appendChild(bgEl);
+
+    const impactEl = document.createElement('p');
+    impactEl.className = 'historical-impact';
+    impactEl.textContent = '影响：' + background.impact;
+    body.appendChild(impactEl);
+
+    const sigEl = document.createElement('p');
+    sigEl.className = 'historical-significance';
+    sigEl.textContent = '意义：' + background.significance;
+    body.appendChild(sigEl);
+  }
 
   // 显示历史细节：每一天都有具体的事件、位置、人物
   const detail = getDailyDetail(step.day);
@@ -221,6 +241,25 @@ function reveal() {
   }
 
   body.innerHTML = '';
+
+  // 显示历史背景：每一天都有具体的背景、影响、意义
+  const background = getHistoricalBackground(step.day);
+  if (background) {
+    const bgEl = document.createElement('p');
+    bgEl.className = 'historical-background';
+    bgEl.textContent = background.background;
+    body.appendChild(bgEl);
+
+    const impactEl = document.createElement('p');
+    impactEl.className = 'historical-impact';
+    impactEl.textContent = '影响：' + background.impact;
+    body.appendChild(impactEl);
+
+    const sigEl = document.createElement('p');
+    sigEl.className = 'historical-significance';
+    sigEl.textContent = '意义：' + background.significance;
+    body.appendChild(sigEl);
+  }
 
   // 显示历史细节：每一天都有具体的事件、位置、人物
   const detail = getDailyDetail(step.day);
