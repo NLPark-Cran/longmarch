@@ -1,4 +1,4 @@
-// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
+﻿// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
 // 这样中文字形不用自己处理，标注还能带阴影和描边。
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
@@ -927,6 +927,17 @@ function drawOverlay() {
   drawEnemy();
   drawCrossings();
   drawParty();
+
+  // 天气效果：根据日期设置
+  const month = Math.floor((state.day - 1) / 30) + 1;
+  if (month === 1 || month === 3) {
+    setWeather('rain');
+  } else if (month === 2) {
+    setWeather('fog');
+  } else {
+    setWeather('clear');
+  }
+  drawWeather(ctx, overlay.width, overlay.height, 0.016);
 }
 
 // 队伍标记：一个带光晕的红点，位置由行进层给出。
@@ -1081,6 +1092,7 @@ initExplore();
 initResources();
 initPressure();
 import { initAudio } from './audio.js?v=1';
+import { setWeather, drawWeather } from './weather.js?v=1';
 initAudio();
 
 initFreeMode((free) => {
