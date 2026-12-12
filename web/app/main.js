@@ -3,12 +3,12 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=60';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=60';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=61';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=61';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=60';
+} from './history.js?v=61';
 import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
@@ -643,6 +643,22 @@ function drawCrossings() {
     ctx.strokeStyle = 'rgba(193,74,44,0.55)';
     ctx.lineWidth = 1.4 * (overlay.width / 1800);
     ctx.stroke();
+
+    // 当前渡口的脉冲动画：光晕扩散。
+    const isCurrent = state.day >= crossing.day && state.day < crossing.day + 5;
+    if (isCurrent) {
+      const pulse = (Math.sin(performance.now() * 0.003) + 1) * 0.5;
+      const glowSize = size * (1.2 + pulse * 0.4);
+      const glow = ctx.createRadialGradient(
+        cx + size / 2, cy + size / 2, 0,
+        cx + size / 2, cy + size / 2, glowSize
+      );
+      glow.addColorStop(0, 'rgba(255,120,70,0.3)');
+      glow.addColorStop(0.5, 'rgba(255,90,50,0.1)');
+      glow.addColorStop(1, 'rgba(255,80,40,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(cx - glowSize / 2, cy - glowSize / 2, glowSize * 2, glowSize * 2);
+    }
 
     ctx.fillStyle = 'rgba(158,42,26,0.94)';
     ctx.fillRect(cx, cy, size, size);
