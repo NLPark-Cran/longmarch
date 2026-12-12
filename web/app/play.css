@@ -635,3 +635,13 @@
   padding: 0 16px;
   font-weight: 600;
 }
+/* 历史引用。每一天都有具体的文献引用、出处、证据。 */
+
+.citation {
+  color: #8a8375 !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  margin: 8px 0 !important;
+  padding: 0 16px;
+  font-style: italic;
+}
