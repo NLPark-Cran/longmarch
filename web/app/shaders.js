@@ -1,4 +1,4 @@
-// 地形着色。高程和法线来自两张 RGBA8 图，片元里还原。
+﻿// 地形着色。高程和法线来自两张 RGBA8 图，片元里还原。
 //
 // 高度存成 16 位分高低字节：2500 米落差摊到 65535 级，每级 4 厘米，
 // 不会出现 8 位单通道那种 10 米一级的台阶。
@@ -59,6 +59,7 @@ in float vElev;
 uniform sampler2D uNormal;
 uniform sampler2D uAO;
 uniform vec3 uLight;
+uniform float uLightIntensity;
 uniform vec3 uCamera;
 uniform float uMinElev;
 uniform float uMaxElev;
@@ -84,7 +85,7 @@ void main() {
   // 让背光坡不是死黑，还能看出走向。
   float lambert = max(dot(n, uLight), 0.0);
   float sky = 0.5 + 0.5 * n.y;
-  float lit = pow(lambert, 1.06) * 2.60 + sky * 0.55;
+  float lit = pow(lambert, 1.06) * 2.60 * uLightIntensity + sky * 0.55;
 
   // 坡度：法线越偏向水平，坡越陡。
   float steep = 1.0 - n.y;
