@@ -529,3 +529,21 @@
     display: none;
   }
 }
+/* 历史细节。每一天都有具体的事件、位置、人物。 */
+
+.daily-detail {
+  color: #a89f8d !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 8px 0 !important;
+  padding: 12px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}
+
+.daily-people {
+  color: #8a8375 !important;
+  font-size: 11px !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 12px;
+}
