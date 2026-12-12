@@ -933,3 +933,14 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史地形。每一天都有具体的地形背景、地形环境、地形影响。 */
+
+.terrain {
+  color: #c4a882 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(193, 74, 44, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.3);
+}
