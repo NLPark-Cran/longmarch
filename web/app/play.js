@@ -37,6 +37,7 @@ import { getPolitics } from './politics.js?v=1';
 import { getEconomy } from './economy.js?v=1';
 import { getCulture } from './culture.js?v=1';
 import { getMilitary } from './military.js?v=1';
+import { getGeography } from './geography.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -98,6 +99,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史地理：每一天都有具体的地理背景、地理环境、地理影响
+  const geography = getGeography(step.day);
+  if (geography) {
+    const geoEl = document.createElement('p');
+    geoEl.className = 'geography';
+    geoEl.textContent = '地理：' + geography.background;
+    body.appendChild(geoEl);
   }
 
   // 显示历史军事：每一天都有具体的军事背景、军事环境、军事影响
@@ -469,6 +479,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史地理：每一天都有具体的地理背景、地理环境、地理影响
+  const geography = getGeography(step.day);
+  if (geography) {
+    const geoEl = document.createElement('p');
+    geoEl.className = 'geography';
+    geoEl.textContent = '地理：' + geography.background;
+    body.appendChild(geoEl);
   }
 
   // 显示历史军事：每一天都有具体的军事背景、军事环境、军事影响
