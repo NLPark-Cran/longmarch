@@ -722,3 +722,16 @@
   border-radius: 2px;
   font-family: 'Courier New', monospace;
 }
+/* 历史对比。红军和敌军的对比。 */
+
+.comparison {
+  color: #c4a882 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(193, 74, 44, 0.08);
+  border: 1px solid rgba(193, 74, 44, 0.2);
+  border-radius: 2px;
+  font-weight: 600;
+}
