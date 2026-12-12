@@ -607,3 +607,31 @@
   transform: translateX(4px);
   border-color: rgba(193, 74, 44, 0.6);
 }
+/* 历史背景。每一天都有具体的背景、影响、意义。 */
+
+.historical-background {
+  color: #b8ae9a !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  margin: 16px 0 8px 0 !important;
+  padding: 16px;
+  background: rgba(193, 74, 44, 0.08);
+  border-left: 3px solid rgba(193, 74, 44, 0.5);
+}
+
+.historical-impact {
+  color: #a89f8d !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 8px 0 !important;
+  padding: 0 16px;
+}
+
+.historical-significance {
+  color: #c4a882 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 8px 0 16px 0 !important;
+  padding: 0 16px;
+  font-weight: 600;
+}
