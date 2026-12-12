@@ -1,14 +1,14 @@
-﻿// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
+// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
 // 这样中文字形不用自己处理，标注还能带阴影和描边。
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=58';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=58';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=59';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=59';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=58';
+} from './history.js?v=59';
 import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
@@ -1102,3 +1102,45 @@ window.__sandbox = {
     };
   },
 };
+
+// ------------------------------------------------------------ 触控手势
+// 移动端：拖动转视角、双指缩放。
+
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartDist = 0;
+let isTouching = false;
+
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    isTouching = true;
+  } else if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    touchStartDist = Math.sqrt(dx * dx + dy * dy);
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchmove', (e) => {
+  if (e.touches.length === 1 && isTouching) {
+    const dx = e.touches[0].clientX - touchStartX;
+    const dy = e.touches[0].clientY - touchStartY;
+    yaw += dx * 0.005;
+    pitch = Math.max(0.2, Math.min(1.2, pitch + dy * 0.003));
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  } else if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const scale = dist / touchStartDist;
+    distance = Math.max(30, Math.min(200, distance / scale));
+    touchStartDist = dist;
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchend', () => {
+  isTouching = false;
+}, { passive: true });

@@ -1,4 +1,4 @@
-/* 剧本面板。取代原来那条自动播放的时间轴。
+﻿/* 剧本面板。取代原来那条自动播放的时间轴。
    玩家在这里读场景、做选择、看历史。 */
 
 #play {
@@ -396,4 +396,136 @@
   letter-spacing: 0.2em;
   font-weight: 700;
   margin: 16px 0 !important;
+}
+
+/* 移动端布局。窄屏适配、触控手势、字体大小适配。 */
+
+@media (max-width: 768px) {
+  /* 剧本面板全宽 */
+  #play {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-height: 60vh;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(8, 11, 14, 0.95), rgba(8, 11, 14, 0.85));
+    border-top: 1px solid rgba(214, 204, 186, 0.15);
+    border-right: none;
+  }
+
+  /* 标题缩小 */
+  #play-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* 正文缩小 */
+  #play-body {
+    font-size: 13px;
+    line-height: 1.7;
+    max-height: 30vh;
+    overflow-y: auto;
+  }
+
+  /* 选项按钮全宽 */
+  .choice {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  /* 资源条横排 */
+  #resources {
+    flex-direction: row;
+    gap: 16px;
+    font-size: 12px;
+  }
+
+  /* 视角切换按钮横排 */
+  #view-bar {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .view-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  /* 模式切换按钮缩小 */
+  #mode-toggle {
+    top: 16px;
+    right: 16px;
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+
+  /* 标题区缩小 */
+  #masthead {
+    top: 16px;
+    left: 16px;
+  }
+
+  #masthead h1 {
+    font-size: 24px;
+  }
+
+  #masthead .sub {
+    font-size: 10px;
+  }
+
+  /* 数据区缩小 */
+  #meta {
+    top: 16px;
+    right: 16px;
+    font-size: 10px;
+  }
+
+  /* 时间轴缩小 */
+  #timeline {
+    height: 40px;
+    font-size: 10px;
+  }
+
+  /* 探索卡片全宽 */
+  #explore-card {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 50vh;
+    border-radius: 0;
+  }
+
+  /* 结局面板全宽 */
+  #ending {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+}
+
+/* 触控手势提示 */
+.touch-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #8a8375;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@media (min-width: 769px) {
+  .touch-hint {
+    display: none;
+  }
 }
