@@ -39,6 +39,7 @@ import { getCulture } from './culture.js?v=1';
 import { getMilitary } from './military.js?v=1';
 import { getGeography } from './geography.js?v=1';
 import { getClimate } from './climate.js?v=1';
+import { getTerrain } from './terrain.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -100,6 +101,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史地形：每一天都有具体的地形背景、地形环境、地形影响
+  const terrain = getTerrain(step.day);
+  if (terrain) {
+    const terEl = document.createElement('p');
+    terEl.className = 'terrain';
+    terEl.textContent = '地形：' + terrain.background;
+    body.appendChild(terEl);
   }
 
   // 显示历史气候：每一天都有具体的气候背景、气候环境、气候影响
@@ -489,6 +499,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史地形：每一天都有具体的地形背景、地形环境、地形影响
+  const terrain = getTerrain(step.day);
+  if (terrain) {
+    const terEl = document.createElement('p');
+    terEl.className = 'terrain';
+    terEl.textContent = '地形：' + terrain.background;
+    body.appendChild(terEl);
   }
 
   // 显示历史气候：每一天都有具体的气候背景、气候环境、气候影响
