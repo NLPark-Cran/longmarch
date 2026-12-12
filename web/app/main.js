@@ -3,12 +3,12 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=61';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=61';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=62';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=62';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=61';
+} from './history.js?v=62';
 import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
@@ -805,6 +805,15 @@ function drawEnemy() {
 
     // 敌军符号先落：一个空心菱形，和地名的圆点区分开。
     const r = 6 * scale;
+
+    // 光晕：让敌军更醒目，和红军区分开。
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3);
+    glow.addColorStop(0, 'rgba(150,182,200,0.2)');
+    glow.addColorStop(0.5, 'rgba(150,182,200,0.05)');
+    glow.addColorStop(1, 'rgba(150,182,200,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(p.x - r * 3, p.y - r * 3, r * 6, r * 6);
+
     ctx.beginPath();
     ctx.moveTo(p.x, p.y - r);
     ctx.lineTo(p.x + r, p.y);
