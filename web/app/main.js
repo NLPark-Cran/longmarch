@@ -952,10 +952,14 @@ function drawOverlay() {
   if (isMoving()) {
     const pos = currentPosition();
     if (pos) {
-      const p = project(pos.lon, pos.lat, 18);
+      followJourney(pos);
+    }
+    const pos2 = currentPosition();
+    if (pos2) {
+      const p = project(pos2.lon, pos2.lat, 18);
       if (p) {
         // 检查是否渡河
-        const isCrossing = pos.lon > 105.7 && pos.lon < 105.9 && pos.lat > 28.2 && pos.lat < 28.5;
+        const isCrossing = pos2.lon > 105.7 && pos2.lon < 105.9 && pos2.lat > 28.2 && pos2.lat < 28.5;
         if (isCrossing) {
           emitSplash(p.x, p.y);
         } else {
@@ -966,6 +970,7 @@ function drawOverlay() {
   }
 
   updateParticles(0.016);
+  updateCameraAnimation(0.016);
   drawParticles(ctx);
 }
 
@@ -1008,6 +1013,10 @@ function drawParty() {
 
   // 「你的队伍」小标签，只在行进时显示
   if (isMoving()) {
+    const pos = currentPosition();
+    if (pos) {
+      followJourney(pos);
+    }
     ctx.font = `600 ${Math.round(13 * scale)}px "Noto Sans SC", "PingFang SC", sans-serif`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
@@ -1124,6 +1133,7 @@ import { initAudio } from './audio.js?v=1';
 import { setWeather, drawWeather } from './weather.js?v=1';
 import { getLightForScene } from './daynight.js?v=1';
 import { emitDust, emitSplash, emitSmoke, updateParticles, drawParticles } from './particles.js?v=1';
+import { setCameraTarget, updateCameraAnimation, getCamera, focusOnScene, followJourney } from './camera.js?v=1';
 initAudio();
 
 initFreeMode((free) => {
