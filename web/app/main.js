@@ -1,14 +1,14 @@
-﻿// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
+// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
 // 这样中文字形不用自己处理，标注还能带阴影和描边。
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=59';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=59';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=60';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=60';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=59';
+} from './history.js?v=60';
 import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
@@ -891,8 +891,11 @@ function drawOverlay() {
 
   drawVignette();
 
-  drawRiver(CHISHUI, 'rgba(92,144,164,0.40)', 3.6 * scale);
-  drawRiver(WUJIANG, 'rgba(92,144,164,0.28)', 2.6 * scale);
+  // 河流：先画一层发光，再画主线，让水面有反光感。
+  drawRiver(CHISHUI, 'rgba(92,144,164,0.15)', 8.0 * scale);
+  drawRiver(CHISHUI, 'rgba(120,180,200,0.50)', 3.6 * scale);
+  drawRiver(WUJIANG, 'rgba(92,144,164,0.10)', 6.0 * scale);
+  drawRiver(WUJIANG, 'rgba(120,180,200,0.35)', 2.6 * scale);
 
   drawMarch();
   drawPlaces();
