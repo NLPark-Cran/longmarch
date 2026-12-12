@@ -37,6 +37,8 @@ STATE.md              无依赖，接手先读
 | [40-build.md](40-build.md) | 工具链、编译、本地预览、已知坑 | 环境出问题 |
 | [50-deploy.md](50-deploy.md) | 服务器现状、nginx、证书、发布 | 发布或改线上 |
 | [60-ops.md](60-ops.md) | 常驻服务、凭据、本机环境 | 登服务器 |
+| [70-agents.md](70-agents.md) | 各级 Agent 分工和工作指南 | 派任务之前 |
+| [80-workflow.md](80-workflow.md) | 从需求到上线的完整流程 | 开始新任务 |
 
 ## 写文档的规矩
 
