@@ -31,6 +31,7 @@ import { getDialogue } from './dialogue.js?v=1';
 import { getScene } from './scenes.js?v=1';
 import { getAtmosphere } from './atmosphere.js?v=1';
 import { getEmotion } from './emotion.js?v=1';
+import { getPsychology } from './psychology.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -92,6 +93,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史心理：每一天都有具体的心理、心态、思想
+  const psychology = getPsychology(step.day);
+  if (psychology) {
+    const psyEl = document.createElement('p');
+    psyEl.className = 'psychology';
+    psyEl.textContent = '心理：' + psychology.psychology;
+    body.appendChild(psyEl);
   }
 
   // 显示历史情绪：每一天都有具体的情绪、感觉、心理
@@ -409,6 +419,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史心理：每一天都有具体的心理、心态、思想
+  const psychology = getPsychology(step.day);
+  if (psychology) {
+    const psyEl = document.createElement('p');
+    psyEl.className = 'psychology';
+    psyEl.textContent = '心理：' + psychology.psychology;
+    body.appendChild(psyEl);
   }
 
   // 显示历史情绪：每一天都有具体的情绪、感觉、心理
