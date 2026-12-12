@@ -28,6 +28,7 @@ import { getLesson } from './lessons.js?v=1';
 import { getInspiration } from './inspiration.js?v=1';
 import { getReflection } from './reflection.js?v=1';
 import { getDialogue } from './dialogue.js?v=1';
+import { getScene } from './scenes.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -89,6 +90,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史场景：每一天都有具体的场景、环境、氛围
+  const scene = getScene(step.day);
+  if (scene) {
+    const sceneEl = document.createElement('p');
+    sceneEl.className = 'scene';
+    sceneEl.textContent = '场景：' + scene.setting;
+    body.appendChild(sceneEl);
   }
 
   // 显示历史对话：每一天都有具体的对话、讨论、交流
@@ -379,6 +389,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史场景：每一天都有具体的场景、环境、氛围
+  const scene = getScene(step.day);
+  if (scene) {
+    const sceneEl = document.createElement('p');
+    sceneEl.className = 'scene';
+    sceneEl.textContent = '场景：' + scene.setting;
+    body.appendChild(sceneEl);
   }
 
   // 显示历史对话：每一天都有具体的对话、讨论、交流
