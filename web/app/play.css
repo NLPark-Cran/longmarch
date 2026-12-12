@@ -797,3 +797,15 @@
   font-weight: 600;
   font-style: italic;
 }
+/* 历史对话。每一天都有具体的对话、讨论、交流。 */
+
+.dialogue {
+  color: #c4a882 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 16px;
+  background: rgba(193, 74, 44, 0.05);
+  border-left: 3px solid rgba(193, 74, 44, 0.4);
+  font-style: italic;
+}

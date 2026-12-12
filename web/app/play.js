@@ -27,6 +27,7 @@ import { getSignificance } from './significance.js?v=1';
 import { getLesson } from './lessons.js?v=1';
 import { getInspiration } from './inspiration.js?v=1';
 import { getReflection } from './reflection.js?v=1';
+import { getDialogue } from './dialogue.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -88,6 +89,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史对话：每一天都有具体的对话、讨论、交流
+  const dialogue = getDialogue(step.day);
+  if (dialogue) {
+    const dialogueEl = document.createElement('p');
+    dialogueEl.className = 'dialogue';
+    dialogueEl.textContent = dialogue.speaker + '：「' + dialogue.dialogue + '」';
+    body.appendChild(dialogueEl);
   }
 
   // 显示历史思考：每一天都有具体的思考、反思、启示
@@ -369,6 +379,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史对话：每一天都有具体的对话、讨论、交流
+  const dialogue = getDialogue(step.day);
+  if (dialogue) {
+    const dialogueEl = document.createElement('p');
+    dialogueEl.className = 'dialogue';
+    dialogueEl.textContent = dialogue.speaker + '：「' + dialogue.dialogue + '」';
+    body.appendChild(dialogueEl);
   }
 
   // 显示历史思考：每一天都有具体的思考、反思、启示
