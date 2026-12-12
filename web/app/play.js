@@ -151,6 +151,12 @@ function choose(i) {
     button.disabled = true;
     if (j === i) {
       button.classList.add('picked');
+      // 根据选择是否正确，加不同的反馈
+      if (picked.correct === false) {
+        button.classList.add('wrong');
+      } else if (picked.correct === true) {
+        button.classList.add('correct');
+      }
     } else {
       button.classList.add('dim');
     }

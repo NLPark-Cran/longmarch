@@ -547,3 +547,63 @@
   margin: 0 0 12px 0 !important;
   padding: 0 12px;
 }
+/* 交互反馈。点击选项时按钮高亮，选择错误时震动效果，选择正确时闪光效果。 */
+
+/* 按钮高亮 */
+.choice.picked {
+  animation: pickedFlash 0.5s ease-out;
+}
+
+@keyframes pickedFlash {
+  0% {
+    background: rgba(193, 74, 44, 0.3);
+    box-shadow: 0 0 20px rgba(193, 74, 44, 0.5);
+  }
+  100% {
+    background: rgba(193, 74, 44, 0.1);
+    box-shadow: none;
+  }
+}
+
+/* 选择错误时的震动效果 */
+.choice.wrong {
+  animation: wrongShake 0.5s ease-out;
+}
+
+@keyframes wrongShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* 选择正确时的闪光效果 */
+.choice.correct {
+  animation: correctGlow 0.8s ease-out;
+}
+
+@keyframes correctGlow {
+  0% {
+    background: rgba(100, 200, 100, 0.3);
+    box-shadow: 0 0 30px rgba(100, 200, 100, 0.6);
+  }
+  100% {
+    background: rgba(100, 200, 100, 0.1);
+    box-shadow: none;
+  }
+}
+
+/* 选项按钮的过渡效果 */
+.choice {
+  transition: all 0.2s ease;
+}
+
+.choice:hover:not(:disabled) {
+  transform: translateX(4px);
+  border-color: rgba(193, 74, 44, 0.6);
+}
