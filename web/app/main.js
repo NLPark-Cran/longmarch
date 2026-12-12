@@ -947,6 +947,26 @@ function drawOverlay() {
     setWeather('clear');
   }
   drawWeather(ctx, overlay.width, overlay.height, 0.016);
+
+  // 粒子效果：行军时发射尘土，渡河时发射水花
+  if (isMoving()) {
+    const pos = currentPosition();
+    if (pos) {
+      const p = project(pos.lon, pos.lat, 18);
+      if (p) {
+        // 检查是否渡河
+        const isCrossing = pos.lon > 105.7 && pos.lon < 105.9 && pos.lat > 28.2 && pos.lat < 28.5;
+        if (isCrossing) {
+          emitSplash(p.x, p.y);
+        } else {
+          emitDust(p.x, p.y);
+        }
+      }
+    }
+  }
+
+  updateParticles(0.016);
+  drawParticles(ctx);
 }
 
 // 队伍标记：一个带光晕的红点，位置由行进层给出。
@@ -1103,6 +1123,7 @@ initPressure();
 import { initAudio } from './audio.js?v=1';
 import { setWeather, drawWeather } from './weather.js?v=1';
 import { getLightForScene } from './daynight.js?v=1';
+import { emitDust, emitSplash, emitSmoke, updateParticles, drawParticles } from './particles.js?v=1';
 initAudio();
 
 initFreeMode((free) => {
