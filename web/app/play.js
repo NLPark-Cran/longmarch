@@ -35,6 +35,8 @@ import { getPsychology } from './psychology.js?v=1';
 import { getSociety } from './society.js?v=1';
 import { getPolitics } from './politics.js?v=1';
 import { getEconomy } from './economy.js?v=1';
+import { getCulture } from './culture.js?v=1';
+import { getMilitary } from './military.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -96,6 +98,24 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史军事：每一天都有具体的军事背景、军事环境、军事影响
+  const military = getMilitary(step.day);
+  if (military) {
+    const milEl = document.createElement('p');
+    milEl.className = 'military';
+    milEl.textContent = '军事：' + military.background;
+    body.appendChild(milEl);
+  }
+
+  // 显示历史文化：每一天都有具体的文化背景、文化环境、文化影响
+  const culture = getCulture(step.day);
+  if (culture) {
+    const culEl = document.createElement('p');
+    culEl.className = 'culture';
+    culEl.textContent = '文化：' + culture.background;
+    body.appendChild(culEl);
   }
 
   // 显示历史经济：每一天都有具体的经济背景、经济环境、经济影响
@@ -449,6 +469,24 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史军事：每一天都有具体的军事背景、军事环境、军事影响
+  const military = getMilitary(step.day);
+  if (military) {
+    const milEl = document.createElement('p');
+    milEl.className = 'military';
+    milEl.textContent = '军事：' + military.background;
+    body.appendChild(milEl);
+  }
+
+  // 显示历史文化：每一天都有具体的文化背景、文化环境、文化影响
+  const culture = getCulture(step.day);
+  if (culture) {
+    const culEl = document.createElement('p');
+    culEl.className = 'culture';
+    culEl.textContent = '文化：' + culture.background;
+    body.appendChild(culEl);
   }
 
   // 显示历史经济：每一天都有具体的经济背景、经济环境、经济影响

@@ -889,3 +889,25 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史文化。每一天都有具体的文化背景、文化环境、文化影响。 */
+
+.culture {
+  color: #c4a882 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(193, 74, 44, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.3);
+}
+/* 历史军事。每一天都有具体的军事背景、军事环境、军事影响。 */
+
+.military {
+  color: #b8ae9a !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}
