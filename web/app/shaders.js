@@ -57,6 +57,7 @@ in vec2 vUv;
 in float vElev;
 
 uniform sampler2D uNormal;
+uniform sampler2D uAO;
 uniform vec3 uLight;
 uniform vec3 uCamera;
 uniform float uMinElev;
@@ -102,6 +103,10 @@ void main() {
   tint = mix(tint, vec3(0.386, 0.404, 0.382), smoothstep(0.20, 0.68, steep) * 0.55);
 
   vec3 color = tint * lit;
+
+  // 环境光遮蔽：山谷和背光面更暗，山脊更亮。
+  float ao = texture(uAO, vUv).r;
+  color *= ao;
 
   // 山脊：正对光源又接近水平面的地方挑一条窄边，山就有了骨头。
   float crest = smoothstep(0.86, 0.995, n.y) * smoothstep(0.18, 0.72, lambert);

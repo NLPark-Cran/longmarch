@@ -1,14 +1,14 @@
-// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
+﻿// 地形渲染的主入口。WebGL2 只画地形和水，所有文字标注走一层 2D 画布叠在上面，
 // 这样中文字形不用自己处理，标注还能带阴影和描边。
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=57';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=57';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=58';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=58';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=57';
+} from './history.js?v=58';
 import { initPlay, setMarchLookup } from './play.js?v=2';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
@@ -50,6 +50,7 @@ async function loadBitmap(url) {
 // 16 位高度拆成两个 8 位通道存，2500 米落差每级 4 厘米，不会出现台阶。
 const heightImage = await loadBitmap('./data/relief-hi-height.png');
 const normalImage = await loadBitmap('./data/relief-hi-normal.png');
+const aoImage = await loadBitmap('./data/relief-ao.png');
 
 // 高度场取回 CPU 侧，标注和相机都要按海拔算位置。
 const heights = (() => {
@@ -166,6 +167,7 @@ gl.bindVertexArray(null);
 
 const heightTex = bitmapTexture(heightImage);
 const normalTex = bitmapTexture(normalImage);
+const aoTex = bitmapTexture(aoImage);
 
 // ------------------------------------------------------------ 程序
 
@@ -383,10 +385,13 @@ function render() {
   gl.bindTexture(gl.TEXTURE_2D, heightTex);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, normalTex);
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D, aoTex);
 
   gl.uniformMatrix4fv(terrainUniform.uViewProj, false, viewProj);
   gl.uniform1i(terrainUniform.uHeight, 0);
   gl.uniform1i(terrainUniform.uNormal, 1);
+  gl.uniform1i(terrainUniform.uAO, 2);
   gl.uniform2f(terrainUniform.uGridSize, GW, GH);
   gl.uniform1f(terrainUniform.uSpacing, frame.spanXKm / (GW - 1));
   gl.uniform1f(terrainUniform.uSpacingZ, frame.spanZKm / (GH - 1));
