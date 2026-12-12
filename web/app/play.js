@@ -1,4 +1,4 @@
-// 剧本推进器。
+﻿// 剧本推进器。
 //
 // 主循环只管画地形，这里管「走到哪一步、该让玩家看到什么」。
 // 玩家不按时间轴拖，而是读完一段就选一个方向，选完看真实历史。
@@ -14,6 +14,7 @@ import { applyCost } from './resources.js?v=1';
 import { startPressure, stopPressure, hasTimeLimit } from './pressure.js?v=1';
 import { showEnding } from './ending.js?v=1';
 import { getBranch } from './branches.js?v=1';
+import { playChoice, playMarch, playWater, playEnding } from './audio.js?v=1';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');
@@ -123,6 +124,7 @@ function show() {
 
 function choose(i) {
   if (phase !== 'scene') return;
+  playChoice();
   const step = SCRIPT[index];
   picked = step.choices[i];
 
@@ -172,6 +174,20 @@ function reveal() {
   const step = SCRIPT[index];
   const choice = picked;
   phase = 'result';
+
+  // 行军或渡河的音效
+  if (step.path && step.path.length > 1) {
+    const isCrossing = step.path.some(p => {
+      const [lon, lat] = p;
+      return lon > 105.7 && lon < 105.9 && lat > 28.2 && lat < 28.5;
+    });
+
+    if (isCrossing) {
+      playWater();
+    } else {
+      playMarch();
+    }
+  }
 
   body.innerHTML = '';
 
