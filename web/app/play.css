@@ -783,3 +783,17 @@
   border-left: 2px solid rgba(193, 74, 44, 0.3);
   font-style: italic;
 }
+/* 历史思考。每一天都有具体的思考、反思、启示。 */
+
+.reflection {
+  color: #d4b896 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin: 16px 0 !important;
+  padding: 16px;
+  background: rgba(193, 74, 44, 0.08);
+  border: 1px solid rgba(193, 74, 44, 0.2);
+  border-radius: 2px;
+  font-weight: 600;
+  font-style: italic;
+}
