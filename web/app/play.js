@@ -30,6 +30,7 @@ import { getReflection } from './reflection.js?v=1';
 import { getDialogue } from './dialogue.js?v=1';
 import { getScene } from './scenes.js?v=1';
 import { getAtmosphere } from './atmosphere.js?v=1';
+import { getEmotion } from './emotion.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -91,6 +92,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史情绪：每一天都有具体的情绪、感觉、心理
+  const emotion = getEmotion(step.day);
+  if (emotion) {
+    const emoEl = document.createElement('p');
+    emoEl.className = 'emotion';
+    emoEl.textContent = '情绪：' + emotion.emotion;
+    body.appendChild(emoEl);
   }
 
   // 显示历史氛围：每一天都有具体的氛围、情绪、感觉
@@ -399,6 +409,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史情绪：每一天都有具体的情绪、感觉、心理
+  const emotion = getEmotion(step.day);
+  if (emotion) {
+    const emoEl = document.createElement('p');
+    emoEl.className = 'emotion';
+    emoEl.textContent = '情绪：' + emotion.emotion;
+    body.appendChild(emoEl);
   }
 
   // 显示历史氛围：每一天都有具体的氛围、情绪、感觉
