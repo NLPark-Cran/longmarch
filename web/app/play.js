@@ -32,6 +32,7 @@ import { getScene } from './scenes.js?v=1';
 import { getAtmosphere } from './atmosphere.js?v=1';
 import { getEmotion } from './emotion.js?v=1';
 import { getPsychology } from './psychology.js?v=1';
+import { getSociety } from './society.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -93,6 +94,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史社会：每一天都有具体的社会背景、社会环境、社会影响
+  const society = getSociety(step.day);
+  if (society) {
+    const socEl = document.createElement('p');
+    socEl.className = 'society';
+    socEl.textContent = '社会：' + society.background;
+    body.appendChild(socEl);
   }
 
   // 显示历史心理：每一天都有具体的心理、心态、思想
@@ -419,6 +429,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史社会：每一天都有具体的社会背景、社会环境、社会影响
+  const society = getSociety(step.day);
+  if (society) {
+    const socEl = document.createElement('p');
+    socEl.className = 'society';
+    socEl.textContent = '社会：' + society.background;
+    body.appendChild(socEl);
   }
 
   // 显示历史心理：每一天都有具体的心理、心态、思想

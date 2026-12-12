@@ -856,3 +856,14 @@
   border-left: 2px solid rgba(193, 74, 44, 0.4);
   font-style: italic;
 }
+/* 历史社会。每一天都有具体的社会背景、社会环境、社会影响。 */
+
+.society {
+  color: #a89f8d !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}
