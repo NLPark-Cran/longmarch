@@ -20,6 +20,7 @@ import { getCitation } from './citations.js?v=1';
 import { getDocument } from './documents.js?v=1';
 import { getPerson } from './people.js?v=1';
 import { getEvaluation } from './evaluation.js?v=1';
+import { getStatistics } from './statistics.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -81,6 +82,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史统计：每一天都有具体的统计、数字、对比
+  const stats = getStatistics(step.day);
+  if (stats) {
+    const statsEl = document.createElement('p');
+    statsEl.className = 'statistics';
+    statsEl.textContent = '兵力：' + (stats.troops / 10000).toFixed(1) + '万，补给：' + stats.supply + '，士气：' + stats.morale + '，行军：' + stats.distance + ' 公里';
+    body.appendChild(statsEl);
   }
 
   // 显示历史评价：每一天都有具体的评价、影响、意义
@@ -299,6 +309,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史统计：每一天都有具体的统计、数字、对比
+  const stats = getStatistics(step.day);
+  if (stats) {
+    const statsEl = document.createElement('p');
+    statsEl.className = 'statistics';
+    statsEl.textContent = '兵力：' + (stats.troops / 10000).toFixed(1) + '万，补给：' + stats.supply + '，士气：' + stats.morale + '，行军：' + stats.distance + ' 公里';
+    body.appendChild(statsEl);
   }
 
   // 显示历史评价：每一天都有具体的评价、影响、意义

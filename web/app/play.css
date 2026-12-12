@@ -709,3 +709,16 @@
   font-weight: 600;
   margin-top: 12px;
 }
+/* 历史统计。每一天都有具体的统计、数字、对比。 */
+
+.statistics {
+  color: #a89f8d !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border: 1px solid rgba(214, 204, 186, 0.1);
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+}
