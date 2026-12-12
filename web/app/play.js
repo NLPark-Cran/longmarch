@@ -16,6 +16,7 @@ import { showEnding } from './ending.js?v=1';
 import { getBranch } from './branches.js?v=1';
 import { getDailyDetail } from './details.js?v=1';
 import { getHistoricalBackground } from './background.js?v=1';
+import { getCitation } from './citations.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -77,6 +78,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史引用：每一天都有具体的文献引用、出处、证据
+  const citation = getCitation(step.day);
+  if (citation) {
+    const citeEl = document.createElement('p');
+    citeEl.className = 'citation';
+    citeEl.textContent = '出处：' + citation.source + '，第 ' + citation.page + ' 页';
+    body.appendChild(citeEl);
   }
 
   // 显示历史细节：每一天都有具体的事件、位置、人物
@@ -259,6 +269,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史引用：每一天都有具体的文献引用、出处、证据
+  const citation = getCitation(step.day);
+  if (citation) {
+    const citeEl = document.createElement('p');
+    citeEl.className = 'citation';
+    citeEl.textContent = '出处：' + citation.source + '，第 ' + citation.page + ' 页';
+    body.appendChild(citeEl);
   }
 
   // 显示历史细节：每一天都有具体的事件、位置、人物
