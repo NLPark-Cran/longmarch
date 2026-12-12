@@ -22,6 +22,7 @@ import { getPerson } from './people.js?v=1';
 import { getEvaluation } from './evaluation.js?v=1';
 import { getStatistics } from './statistics.js?v=1';
 import { getComparison } from './comparison.js?v=1';
+import { getImpact } from './impact.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -83,6 +84,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史影响：每一天都有具体的影响、意义、后果
+  const impact = getImpact(step.day);
+  if (impact) {
+    const impactEl = document.createElement('p');
+    impactEl.className = 'impact';
+    impactEl.textContent = '影响：' + impact.shortTerm;
+    body.appendChild(impactEl);
   }
 
   // 显示历史对比：红军和敌军的对比
@@ -319,6 +329,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史影响：每一天都有具体的影响、意义、后果
+  const impact = getImpact(step.day);
+  if (impact) {
+    const impactEl = document.createElement('p');
+    impactEl.className = 'impact';
+    impactEl.textContent = '影响：' + impact.shortTerm;
+    body.appendChild(impactEl);
   }
 
   // 显示历史对比：红军和敌军的对比
