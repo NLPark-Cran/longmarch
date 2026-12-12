@@ -19,6 +19,7 @@ import { getHistoricalBackground } from './background.js?v=1';
 import { getCitation } from './citations.js?v=1';
 import { getDocument } from './documents.js?v=1';
 import { getPerson } from './people.js?v=1';
+import { getEvaluation } from './evaluation.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -80,6 +81,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史评价：每一天都有具体的评价、影响、意义
+  const evaluation = getEvaluation(step.day);
+  if (evaluation) {
+    const evalEl = document.createElement('p');
+    evalEl.className = 'evaluation';
+    evalEl.textContent = '评价：' + evaluation.evaluation;
+    body.appendChild(evalEl);
   }
 
   // 显示历史人物：每一天都有具体的人物、角色、故事
@@ -289,6 +299,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史评价：每一天都有具体的评价、影响、意义
+  const evaluation = getEvaluation(step.day);
+  if (evaluation) {
+    const evalEl = document.createElement('p');
+    evalEl.className = 'evaluation';
+    evalEl.textContent = '评价：' + evaluation.evaluation;
+    body.appendChild(evalEl);
   }
 
   // 显示历史人物：每一天都有具体的人物、角色、故事
