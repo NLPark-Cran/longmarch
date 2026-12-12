@@ -33,6 +33,7 @@ import { getAtmosphere } from './atmosphere.js?v=1';
 import { getEmotion } from './emotion.js?v=1';
 import { getPsychology } from './psychology.js?v=1';
 import { getSociety } from './society.js?v=1';
+import { getPolitics } from './politics.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -94,6 +95,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史政治：每一天都有具体的政治背景、政治环境、政治影响
+  const politics = getPolitics(step.day);
+  if (politics) {
+    const polEl = document.createElement('p');
+    polEl.className = 'politics';
+    polEl.textContent = '政治：' + politics.background;
+    body.appendChild(polEl);
   }
 
   // 显示历史社会：每一天都有具体的社会背景、社会环境、社会影响
@@ -429,6 +439,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史政治：每一天都有具体的政治背景、政治环境、政治影响
+  const politics = getPolitics(step.day);
+  if (politics) {
+    const polEl = document.createElement('p');
+    polEl.className = 'politics';
+    polEl.textContent = '政治：' + politics.background;
+    body.appendChild(polEl);
   }
 
   // 显示历史社会：每一天都有具体的社会背景、社会环境、社会影响
