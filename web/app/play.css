@@ -746,3 +746,16 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史意义。每一天都有具体的意义、价值、地位。 */
+
+.significance {
+  color: #d4b896 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin: 16px 0 !important;
+  padding: 16px;
+  background: rgba(193, 74, 44, 0.1);
+  border: 1px solid rgba(193, 74, 44, 0.3);
+  border-radius: 2px;
+  font-weight: 700;
+}
