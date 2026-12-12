@@ -38,6 +38,7 @@ import { getEconomy } from './economy.js?v=1';
 import { getCulture } from './culture.js?v=1';
 import { getMilitary } from './military.js?v=1';
 import { getGeography } from './geography.js?v=1';
+import { getClimate } from './climate.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -99,6 +100,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史气候：每一天都有具体的气候背景、气候环境、气候影响
+  const climate = getClimate(step.day);
+  if (climate) {
+    const cliEl = document.createElement('p');
+    cliEl.className = 'climate';
+    cliEl.textContent = '气候：' + climate.background;
+    body.appendChild(cliEl);
   }
 
   // 显示历史地理：每一天都有具体的地理背景、地理环境、地理影响
@@ -479,6 +489,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史气候：每一天都有具体的气候背景、气候环境、气候影响
+  const climate = getClimate(step.day);
+  if (climate) {
+    const cliEl = document.createElement('p');
+    cliEl.className = 'climate';
+    cliEl.textContent = '气候：' + climate.background;
+    body.appendChild(cliEl);
   }
 
   // 显示历史地理：每一天都有具体的地理背景、地理环境、地理影响

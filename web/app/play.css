@@ -922,3 +922,14 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史气候。每一天都有具体的气候背景、气候环境、气候影响。 */
+
+.climate {
+  color: #b8ae9a !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}
