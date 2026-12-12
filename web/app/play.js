@@ -23,6 +23,7 @@ import { getEvaluation } from './evaluation.js?v=1';
 import { getStatistics } from './statistics.js?v=1';
 import { getComparison } from './comparison.js?v=1';
 import { getImpact } from './impact.js?v=1';
+import { getSignificance } from './significance.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -83,6 +84,15 @@ function show() {
     const sigEl = document.createElement('p');
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
+    body.appendChild(sigEl);
+  }
+
+  // 显示历史意义：每一天都有具体的意义、价值、地位
+  const significance = getSignificance(step.day);
+  if (significance) {
+    const sigEl = document.createElement('p');
+    sigEl.className = 'significance';
+    sigEl.textContent = '意义：' + significance.historical;
     body.appendChild(sigEl);
   }
 
@@ -328,6 +338,15 @@ function reveal() {
     const sigEl = document.createElement('p');
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
+    body.appendChild(sigEl);
+  }
+
+  // 显示历史意义：每一天都有具体的意义、价值、地位
+  const significance = getSignificance(step.day);
+  if (significance) {
+    const sigEl = document.createElement('p');
+    sigEl.className = 'significance';
+    sigEl.textContent = '意义：' + significance.historical;
     body.appendChild(sigEl);
   }
 
