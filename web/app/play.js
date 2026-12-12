@@ -21,6 +21,7 @@ import { getDocument } from './documents.js?v=1';
 import { getPerson } from './people.js?v=1';
 import { getEvaluation } from './evaluation.js?v=1';
 import { getStatistics } from './statistics.js?v=1';
+import { getComparison } from './comparison.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -82,6 +83,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史对比：红军和敌军的对比
+  const comparison = getComparison(step.day);
+  if (comparison) {
+    const compEl = document.createElement('p');
+    compEl.className = 'comparison';
+    compEl.textContent = '兵力对比：红军 ' + (comparison.redArmy.troops / 10000).toFixed(1) + '万 vs 敌军 ' + (comparison.enemy.troops / 10000).toFixed(1) + '万（' + comparison.ratio + '）';
+    body.appendChild(compEl);
   }
 
   // 显示历史统计：每一天都有具体的统计、数字、对比
@@ -309,6 +319,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史对比：红军和敌军的对比
+  const comparison = getComparison(step.day);
+  if (comparison) {
+    const compEl = document.createElement('p');
+    compEl.className = 'comparison';
+    compEl.textContent = '兵力对比：红军 ' + (comparison.redArmy.troops / 10000).toFixed(1) + '万 vs 敌军 ' + (comparison.enemy.troops / 10000).toFixed(1) + '万（' + comparison.ratio + '）';
+    body.appendChild(compEl);
   }
 
   // 显示历史统计：每一天都有具体的统计、数字、对比
