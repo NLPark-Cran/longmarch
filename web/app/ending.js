@@ -1,4 +1,4 @@
-// 结局层。
+﻿// 结局层。
 //
 // 走完最后一幕之后，给玩家一份总结：
 // 走了多少天、剩多少兵、补给和士气如何、一个评价。
@@ -6,6 +6,7 @@
 
 import { getResources } from './resources.js?v=1';
 import { getEnding } from './endings.js?v=1';
+import { playEnding } from './audio.js?v=1';
 
 const panel = document.getElementById('ending');
 const gradeEl = document.getElementById('ending-grade');
@@ -36,6 +37,7 @@ export function showEnding() {
   `;
 
   panel.classList.add('open');
+  playEnding(result.key);
 }
 
 function formatTroops(n) {
