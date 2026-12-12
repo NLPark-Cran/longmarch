@@ -735,3 +735,14 @@
   border-radius: 2px;
   font-weight: 600;
 }
+/* 历史影响。每一天都有具体的影响、意义、后果。 */
+
+.impact {
+  color: #b8ae9a !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}
