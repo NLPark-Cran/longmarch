@@ -14,6 +14,7 @@ import { applyCost } from './resources.js?v=1';
 import { startPressure, stopPressure, hasTimeLimit } from './pressure.js?v=1';
 import { showEnding } from './ending.js?v=1';
 import { getBranch } from './branches.js?v=1';
+import { getDailyDetail } from './details.js?v=1';
 import { playChoice, playMarch, playWater, playEnding } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -57,6 +58,22 @@ function show() {
   title.textContent = step.title;
 
   body.innerHTML = '';
+
+  // 显示历史细节：每一天都有具体的事件、位置、人物
+  const detail = getDailyDetail(step.day);
+  if (detail) {
+    const detailEl = document.createElement('p');
+    detailEl.className = 'daily-detail';
+    detailEl.textContent = detail.event;
+    body.appendChild(detailEl);
+
+    if (detail.people && detail.people.length > 0) {
+      const peopleEl = document.createElement('p');
+      peopleEl.className = 'daily-people';
+      peopleEl.textContent = '人物：' + detail.people.join('、');
+      body.appendChild(peopleEl);
+    }
+  }
   for (const line of step.scene) {
     const p = document.createElement('p');
     p.textContent = line;
@@ -190,6 +207,22 @@ function reveal() {
   }
 
   body.innerHTML = '';
+
+  // 显示历史细节：每一天都有具体的事件、位置、人物
+  const detail = getDailyDetail(step.day);
+  if (detail) {
+    const detailEl = document.createElement('p');
+    detailEl.className = 'daily-detail';
+    detailEl.textContent = detail.event;
+    body.appendChild(detailEl);
+
+    if (detail.people && detail.people.length > 0) {
+      const peopleEl = document.createElement('p');
+      peopleEl.className = 'daily-people';
+      peopleEl.textContent = '人物：' + detail.people.join('、');
+      body.appendChild(peopleEl);
+    }
+  }
 
   // 选错了的话，先走一段支线剧情。
   // 这让选择真正有重量：你的判断会影响接下来发生什么。
