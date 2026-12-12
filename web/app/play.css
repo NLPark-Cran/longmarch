@@ -657,3 +657,14 @@
   border: 1px solid rgba(214, 204, 186, 0.1);
   border-radius: 2px;
 }
+/* 历史人物。每一天都有具体的人物、角色、故事。 */
+
+.person {
+  color: #c4a882 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(193, 74, 44, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.3);
+}

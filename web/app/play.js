@@ -18,6 +18,7 @@ import { getDailyDetail } from './details.js?v=1';
 import { getHistoricalBackground } from './background.js?v=1';
 import { getCitation } from './citations.js?v=1';
 import { getDocument } from './documents.js?v=1';
+import { getPerson } from './people.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -79,6 +80,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史人物：每一天都有具体的人物、角色、故事
+  const person = getPerson(step.day);
+  if (person) {
+    const personEl = document.createElement('p');
+    personEl.className = 'person';
+    personEl.textContent = person.name + '（' + person.role + '）：' + person.story;
+    body.appendChild(personEl);
   }
 
   // 显示历史文献：每一天都有具体的档案、文献、记录
@@ -279,6 +289,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史人物：每一天都有具体的人物、角色、故事
+  const person = getPerson(step.day);
+  if (person) {
+    const personEl = document.createElement('p');
+    personEl.className = 'person';
+    personEl.textContent = person.name + '（' + person.role + '）：' + person.story;
+    body.appendChild(personEl);
   }
 
   // 显示历史文献：每一天都有具体的档案、文献、记录
