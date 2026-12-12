@@ -10,6 +10,7 @@ import {
   DAY_MIN, DAY_MAX,
 } from './history.js?v=62';
 import { initPlay, setMarchLookup } from './play.js?v=2';
+import { SCRIPT } from './script.js?v=1';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
 import { initPressure } from './pressure.js?v=1';
@@ -400,7 +401,15 @@ function render() {
   gl.uniform1f(terrainUniform.uElevSpan, frame.maxElev - frame.minElev);
   gl.uniform1f(terrainUniform.uWorldScale, WORLD_SCALE);
   gl.uniform1f(terrainUniform.uMaxElev, frame.maxElev);
-  gl.uniform3fv(terrainUniform.uLight, LIGHT);
+  // 根据场景设置光照：凌晨暗蓝、白天正常、黄昏橙红
+  const currentScene = SCRIPT.find(s => s.day === state.day);
+  if (currentScene) {
+    const light = getLightForScene(currentScene);
+    gl.uniform3fv(terrainUniform.uLight, light.color);
+    gl.uniform1f(terrainUniform.uLightIntensity, light.intensity);
+  } else {
+    gl.uniform3fv(terrainUniform.uLight, LIGHT);
+  }
   gl.uniform3fv(terrainUniform.uCamera, eye);
   gl.uniform1f(terrainUniform.uHalfX, frame.spanXKm * 0.5);
   gl.uniform1f(terrainUniform.uHalfZ, frame.spanZKm * 0.5);
@@ -1093,6 +1102,7 @@ initResources();
 initPressure();
 import { initAudio } from './audio.js?v=1';
 import { setWeather, drawWeather } from './weather.js?v=1';
+import { getLightForScene } from './daynight.js?v=1';
 initAudio();
 
 initFreeMode((free) => {
