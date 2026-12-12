@@ -15,7 +15,7 @@ import { startPressure, stopPressure, hasTimeLimit } from './pressure.js?v=1';
 import { showEnding } from './ending.js?v=1';
 import { getBranch } from './branches.js?v=1';
 import { getDailyDetail } from './details.js?v=1';
-import { playChoice, playMarch, playWater, playEnding } from './audio.js?v=1';
+import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');
@@ -198,7 +198,7 @@ function reveal() {
   const choice = picked;
   phase = 'result';
 
-  // 行军或渡河的音效
+  // 行军或渡河的音效：根据地形、河流、战斗强度播放不同的音效
   if (step.path && step.path.length > 1) {
     const isCrossing = step.path.some(p => {
       const [lon, lat] = p;
@@ -206,10 +206,18 @@ function reveal() {
     });
 
     if (isCrossing) {
-      playWater();
+      // 赤水河
+      playWaterRiver('chishui');
     } else {
-      playMarch();
+      // 根据地形播放不同的脚步声
+      const terrain = step.place && step.place.includes('山') ? 'mountain' : 'plain';
+      playMarchTerrain(terrain);
     }
+  }
+
+  // 战斗场景的枪声
+  if (step.title && (step.title.includes('战斗') || step.title.includes('大捷'))) {
+    playBattle('high');
   }
 
   body.innerHTML = '';
