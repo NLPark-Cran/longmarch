@@ -820,3 +820,15 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史氛围。每一天都有具体的氛围、情绪、感觉。 */
+
+.atmosphere {
+  color: #a89f8d !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+  font-style: italic;
+}

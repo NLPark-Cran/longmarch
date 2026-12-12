@@ -29,6 +29,7 @@ import { getInspiration } from './inspiration.js?v=1';
 import { getReflection } from './reflection.js?v=1';
 import { getDialogue } from './dialogue.js?v=1';
 import { getScene } from './scenes.js?v=1';
+import { getAtmosphere } from './atmosphere.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -90,6 +91,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史氛围：每一天都有具体的氛围、情绪、感觉
+  const atmosphere = getAtmosphere(step.day);
+  if (atmosphere) {
+    const atmEl = document.createElement('p');
+    atmEl.className = 'atmosphere';
+    atmEl.textContent = '氛围：' + atmosphere.atmosphere;
+    body.appendChild(atmEl);
   }
 
   // 显示历史场景：每一天都有具体的场景、环境、氛围
@@ -389,6 +399,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史氛围：每一天都有具体的氛围、情绪、感觉
+  const atmosphere = getAtmosphere(step.day);
+  if (atmosphere) {
+    const atmEl = document.createElement('p');
+    atmEl.className = 'atmosphere';
+    atmEl.textContent = '氛围：' + atmosphere.atmosphere;
+    body.appendChild(atmEl);
   }
 
   // 显示历史场景：每一天都有具体的场景、环境、氛围
