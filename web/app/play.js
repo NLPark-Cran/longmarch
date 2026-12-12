@@ -24,6 +24,7 @@ import { getStatistics } from './statistics.js?v=1';
 import { getComparison } from './comparison.js?v=1';
 import { getImpact } from './impact.js?v=1';
 import { getSignificance } from './significance.js?v=1';
+import { getLesson } from './lessons.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -85,6 +86,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史教训：每一天都有具体的教训、经验、启示
+  const lesson = getLesson(step.day);
+  if (lesson) {
+    const lessonEl = document.createElement('p');
+    lessonEl.className = 'lesson';
+    lessonEl.textContent = '教训：' + lesson.experience;
+    body.appendChild(lessonEl);
   }
 
   // 显示历史意义：每一天都有具体的意义、价值、地位
@@ -339,6 +349,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史教训：每一天都有具体的教训、经验、启示
+  const lesson = getLesson(step.day);
+  if (lesson) {
+    const lessonEl = document.createElement('p');
+    lessonEl.className = 'lesson';
+    lessonEl.textContent = '教训：' + lesson.experience;
+    body.appendChild(lessonEl);
   }
 
   // 显示历史意义：每一天都有具体的意义、价值、地位
