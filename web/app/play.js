@@ -26,6 +26,7 @@ import { getImpact } from './impact.js?v=1';
 import { getSignificance } from './significance.js?v=1';
 import { getLesson } from './lessons.js?v=1';
 import { getInspiration } from './inspiration.js?v=1';
+import { getReflection } from './reflection.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -87,6 +88,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史思考：每一天都有具体的思考、反思、启示
+  const reflection = getReflection(step.day);
+  if (reflection) {
+    const refEl = document.createElement('p');
+    refEl.className = 'reflection';
+    refEl.textContent = reflection.question;
+    body.appendChild(refEl);
   }
 
   // 显示历史启示：每一天都有具体的启示、启发、思考
@@ -359,6 +369,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史思考：每一天都有具体的思考、反思、启示
+  const reflection = getReflection(step.day);
+  if (reflection) {
+    const refEl = document.createElement('p');
+    refEl.className = 'reflection';
+    refEl.textContent = reflection.question;
+    body.appendChild(refEl);
   }
 
   // 显示历史启示：每一天都有具体的启示、启发、思考
