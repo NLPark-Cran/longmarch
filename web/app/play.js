@@ -34,6 +34,7 @@ import { getEmotion } from './emotion.js?v=1';
 import { getPsychology } from './psychology.js?v=1';
 import { getSociety } from './society.js?v=1';
 import { getPolitics } from './politics.js?v=1';
+import { getEconomy } from './economy.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -95,6 +96,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史经济：每一天都有具体的经济背景、经济环境、经济影响
+  const economy = getEconomy(step.day);
+  if (economy) {
+    const ecoEl = document.createElement('p');
+    ecoEl.className = 'economy';
+    ecoEl.textContent = '经济：' + economy.background;
+    body.appendChild(ecoEl);
   }
 
   // 显示历史政治：每一天都有具体的政治背景、政治环境、政治影响
@@ -439,6 +449,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史经济：每一天都有具体的经济背景、经济环境、经济影响
+  const economy = getEconomy(step.day);
+  if (economy) {
+    const ecoEl = document.createElement('p');
+    ecoEl.className = 'economy';
+    ecoEl.textContent = '经济：' + economy.background;
+    body.appendChild(ecoEl);
   }
 
   // 显示历史政治：每一天都有具体的政治背景、政治环境、政治影响
