@@ -1134,7 +1134,27 @@ import { setWeather, drawWeather } from './weather.js?v=1';
 import { getLightForScene } from './daynight.js?v=1';
 import { emitDust, emitSplash, emitSmoke, updateParticles, drawParticles } from './particles.js?v=1';
 import { setCameraTarget, updateCameraAnimation, getCamera, focusOnScene, followJourney } from './camera.js?v=1';
+import { setLayer, getLayer, createLayerButtons, LAYER_CSS } from './layers.js?v=1';
 initAudio();
+
+// 图层切换按钮
+const layerButtons = document.createElement('div');
+layerButtons.innerHTML = createLayerButtons();
+document.body.appendChild(layerButtons);
+
+// 图层按钮的样式
+const layerStyle = document.createElement('style');
+layerStyle.textContent = LAYER_CSS;
+document.head.appendChild(layerStyle);
+
+// 图层切换事件
+document.querySelectorAll('.layer-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    setLayer(btn.dataset.layer);
+  });
+});
 
 initFreeMode((free) => {
   document.getElementById('play').style.display = free ? 'none' : '';
