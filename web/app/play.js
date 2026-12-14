@@ -53,6 +53,7 @@ import { getMedical } from './medical.js?v=1';
 import { getTransport } from './transport.js?v=1';
 import { getCommunication } from './communication.js?v=1';
 import { getMedia } from './media.js?v=1';
+import { getArt } from './art.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -114,6 +115,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史艺术：每一天都有具体的艺术背景、艺术环境、艺术影响
+  const art = getArt(step.day);
+  if (art) {
+    const artEl = document.createElement('p');
+    artEl.className = 'art';
+    artEl.textContent = '艺术：' + art.background;
+    body.appendChild(artEl);
   }
 
   // 显示历史媒体：每一天都有具体的媒体背景、媒体环境、媒体影响
@@ -629,6 +639,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史艺术：每一天都有具体的艺术背景、艺术环境、艺术影响
+  const art = getArt(step.day);
+  if (art) {
+    const artEl = document.createElement('p');
+    artEl.className = 'art';
+    artEl.textContent = '艺术：' + art.background;
+    body.appendChild(artEl);
   }
 
   // 显示历史媒体：每一天都有具体的媒体背景、媒体环境、媒体影响
