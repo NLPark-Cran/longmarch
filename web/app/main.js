@@ -3,12 +3,12 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=63';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=63';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=64';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=64';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=63';
+} from './history.js?v=64';
 import { initPlay, setMarchLookup } from './play.js?v=3';
 import { SCRIPT } from './script.js?v=1';
 import { initExplore } from './explore.js?v=1';
@@ -49,9 +49,9 @@ async function loadBitmap(url) {
 
 // 两张图：高度（R 高字节、G 低字节）和法线（R 是 x、G 是 z）。
 // 16 位高度拆成两个 8 位通道存，2500 米落差每级 4 厘米，不会出现台阶。
-const heightImage = await loadBitmap('./data/relief-hi-height.png');
-const normalImage = await loadBitmap('./data/relief-hi-normal.png');
-const aoImage = await loadBitmap('./data/relief-ao.png');
+const heightImage = await loadBitmap('./data/relief-hi-height.png?v=64');
+const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=64');
+const aoImage = await loadBitmap('./data/relief-ao.png?v=64');
 
 // 高度场取回 CPU 侧，标注和相机都要按海拔算位置。
 const heights = (() => {
@@ -401,15 +401,14 @@ function render() {
   gl.uniform1f(terrainUniform.uElevSpan, frame.maxElev - frame.minElev);
   gl.uniform1f(terrainUniform.uWorldScale, WORLD_SCALE);
   gl.uniform1f(terrainUniform.uMaxElev, frame.maxElev);
-  // 根据场景设置光照：凌晨暗蓝、白天正常、黄昏橙红
+  // uLight 参与 dot(n, uLight)，只能是归一化方向。
+  // 之前把日夜色调塞进这里，等于从正上方打光，山坡的明暗全被抹平。
+  // 色调改走 uTint，只影响颜色，不影响坡向明暗。
+  gl.uniform3fv(terrainUniform.uLight, LIGHT);
   const currentScene = SCRIPT.find(s => s.day === state.day);
-  if (currentScene) {
-    const light = getLightForScene(currentScene);
-    gl.uniform3fv(terrainUniform.uLight, light.color);
-    gl.uniform1f(terrainUniform.uLightIntensity, light.intensity);
-  } else {
-    gl.uniform3fv(terrainUniform.uLight, LIGHT);
-  }
+  const light = currentScene ? getLightForScene(currentScene) : { color: [1, 1, 1], intensity: 1 };
+  gl.uniform3fv(terrainUniform.uTint, light.color);
+  gl.uniform1f(terrainUniform.uLightIntensity, light.intensity);
   gl.uniform3fv(terrainUniform.uCamera, eye);
   gl.uniform1f(terrainUniform.uHalfX, frame.spanXKm * 0.5);
   gl.uniform1f(terrainUniform.uHalfZ, frame.spanZKm * 0.5);
@@ -1131,7 +1130,7 @@ initResources();
 initPressure();
 import { initAudio } from './audio.js?v=1';
 import { setWeather, drawWeather } from './weather.js?v=1';
-import { getLightForScene } from './daynight.js?v=1';
+import { getLightForScene } from './daynight.js?v=2';
 import { emitDust, emitSplash, emitSmoke, updateParticles, drawParticles } from './particles.js?v=1';
 import { setCameraTarget, updateCameraAnimation, getCamera, focusOnScene, followJourney } from './camera.js?v=1';
 import { setLayer, getLayer, createLayerButtons, LAYER_CSS } from './layers.js?v=1';

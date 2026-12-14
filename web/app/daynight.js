@@ -1,36 +1,32 @@
 // 日夜循环层。
 //
-// 按场景设置光照：凌晨暗蓝、白天正常、黄昏橙红。
-// 这让地图更真实：不同时间有不同的氛围。
+// 按场景设置光照色调和强度：凌晨偏蓝、白天正常、黄昏偏暖。
+// 色调只进 uTint，光照方向由 main.js 的 LIGHT 常量单独给。
 //
-// 用着色器 uniform 控制光照颜色和强度。
+// 亮度不能为了氛围压到看不清地形：凌晨和夜晚只是偏色，
+// 之前凌晨 intensity 0.6、颜色 [0.4, 0.5, 0.7]，整片地形黑到看不见。
 
 export function getLightForScene(scene) {
-  // 从场景的 date 字段判断时间
   const date = scene.date || '';
 
   if (date.includes('凌晨') || date.includes('拂晓')) {
-    // 凌晨：暗蓝色调
     return {
-      color: [0.4, 0.5, 0.7],
-      intensity: 0.6,
+      color: [0.74, 0.82, 0.96],
+      intensity: 1.05,
     };
   } else if (date.includes('黄昏') || date.includes('傍晚')) {
-    // 黄昏：橙红色调
     return {
-      color: [1.0, 0.7, 0.4],
-      intensity: 0.8,
+      color: [1.0, 0.88, 0.72],
+      intensity: 1.0,
     };
   } else if (date.includes('夜')) {
-    // 夜晚：深蓝色调
     return {
-      color: [0.2, 0.3, 0.5],
-      intensity: 0.4,
+      color: [0.66, 0.74, 0.90],
+      intensity: 0.95,
     };
   } else {
-    // 白天：正常光照
     return {
-      color: [1.0, 0.95, 0.85],
+      color: [1.0, 0.98, 0.94],
       intensity: 1.0,
     };
   }

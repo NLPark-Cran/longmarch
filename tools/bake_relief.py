@@ -88,9 +88,12 @@ for name, width, height, passes in (
     cell_x_km = span_x_km / (width - 1)
     cell_z_km = span_z_km / (height - 1)
 
-    # 米先除 1000 换成公里, 再按公里步长求梯度。
-    dz_dx = np.gradient(grid, axis=1) / 1000.0 / cell_x_km
-    dz_dz = np.gradient(grid, axis=0) / 1000.0 / cell_z_km
+    # 梯度保持「米/公里」。顶点着色器里 world.y = 米高程 * EXAGGERATE、
+    # world.x = 公里, 所以斜率就是 (米差 * EXAGGERATE) / 公里距离。
+    # 之前先把米除 1000 换成公里, 等于少乘 1000 倍, 法线偏角只剩千分之几,
+    # 量化成 8 位后整张图塌成 127, 地形在着色器里是一块平板。
+    dz_dx = np.gradient(grid, axis=1) / cell_x_km
+    dz_dz = np.gradient(grid, axis=0) / cell_z_km
 
     n_x = -dz_dx * EXAGGERATE
     n_z = -dz_dz * EXAGGERATE

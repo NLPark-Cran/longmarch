@@ -60,6 +60,7 @@ uniform sampler2D uNormal;
 uniform sampler2D uAO;
 uniform vec3 uLight;
 uniform float uLightIntensity;
+uniform vec3 uTint;
 uniform vec3 uCamera;
 uniform float uMinElev;
 uniform float uMaxElev;
@@ -103,7 +104,7 @@ void main() {
   // 陡坡露岩：坡度大的地方往冷灰偏，这是航拍里最明显的一层。
   tint = mix(tint, vec3(0.386, 0.404, 0.382), smoothstep(0.20, 0.68, steep) * 0.55);
 
-  vec3 color = tint * lit;
+  vec3 color = tint * lit * uTint;
 
   // 环境光遮蔽：山谷和背光面更暗，山脊更亮。
   float ao = texture(uAO, vUv).r;
