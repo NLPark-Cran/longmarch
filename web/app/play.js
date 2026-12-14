@@ -54,6 +54,7 @@ import { getTransport } from './transport.js?v=1';
 import { getCommunication } from './communication.js?v=1';
 import { getMedia } from './media.js?v=1';
 import { getArt } from './art.js?v=1';
+import { getLiterature } from './literature.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -115,6 +116,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史文学：每一天都有具体的文学背景、文学环境、文学影响
+  const literature = getLiterature(step.day);
+  if (literature) {
+    const litEl = document.createElement('p');
+    litEl.className = 'literature';
+    litEl.textContent = '文学：' + literature.background;
+    body.appendChild(litEl);
   }
 
   // 显示历史艺术：每一天都有具体的艺术背景、艺术环境、艺术影响
@@ -639,6 +649,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史文学：每一天都有具体的文学背景、文学环境、文学影响
+  const literature = getLiterature(step.day);
+  if (literature) {
+    const litEl = document.createElement('p');
+    litEl.className = 'literature';
+    litEl.textContent = '文学：' + literature.background;
+    body.appendChild(litEl);
   }
 
   // 显示历史艺术：每一天都有具体的艺术背景、艺术环境、艺术影响
