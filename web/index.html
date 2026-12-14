@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -80,18 +80,17 @@
 
   #masthead .name {
     font-family: "Noto Sans SC", "PingFang SC", sans-serif;
-    font-weight: 900;
-    font-size: 44px;
-    letter-spacing: 0.1em;
-    text-indent: 0.1em;
-    line-height: 1.15;
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
   }
 
   #masthead .lede {
-    margin-top: 14px;
+    margin-top: 12px;
     font-size: 12px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0;
     color: var(--dim);
     font-weight: 500;
   }
@@ -219,7 +218,6 @@
     top: 12px;
     height: 3px;
     background: var(--blood);
-    box-shadow: 0 0 18px rgba(193, 74, 44, 0.55);
   }
 
   .tick {
@@ -299,7 +297,7 @@
     #hud-play { right: 22px; bottom: 60px; }
   }
 </style>
-<link rel="stylesheet" href="./app/play.css?v=71">
+<link rel="stylesheet" href="./app/play.css?v=74">
 <style>
 #explore {
   position: fixed;
@@ -448,6 +446,6 @@ addEventListener('unhandledrejection', (event) => {
   window.__errors.push((reason && (reason.stack || reason.message) || String(reason)).slice(0, 800));
 });
 </script>
-<script type="module" src="./app/main.js?v=71"></script>
+<script type="module" src="./app/main.js?v=74"></script>
 </body>
 </html>

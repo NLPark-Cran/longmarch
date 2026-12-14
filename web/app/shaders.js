@@ -143,7 +143,7 @@ void main() {
   // 让地形退成背景。饱和度降下来、对比收一点，
   // 山形还在，但它不再跟左侧的文字抢注意力。
   float lum = dot(color, vec3(0.2126, 0.7152, 0.0722));
-  color = mix(vec3(lum), color, 0.62) * 0.86;
+  color = mix(vec3(lum), color, 0.78) * 0.88;
 
   fragColor = vec4(color, 1.0);
 }

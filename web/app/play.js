@@ -521,7 +521,7 @@ function show() {
     const button = document.createElement('button');
     button.className = 'choice';
     button.type = 'button';
-    button.textContent = choice.label;
+    button.textContent = choice.label.replace(/。$/, '');
     button.addEventListener('click', () => choose(i));
     choices.appendChild(button);
   });

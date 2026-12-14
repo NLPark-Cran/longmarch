@@ -3,20 +3,20 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=71';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=71';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=74';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=74';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=71';
-import { initPlay, setMarchLookup } from './play.js?v=4';
+} from './history.js?v=74';
+import { initPlay, setMarchLookup } from './play.js?v=5';
 import { SCRIPT } from './script.js?v=1';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
 import { initPressure } from './pressure.js?v=2';
 import { initFreeMode } from './free.js?v=1';
 import { initEnding } from './ending.js?v=1';
-import { restart } from './play.js?v=4';
+import { restart } from './play.js?v=5';
 import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
 
 const canvas = document.getElementById('gl');
@@ -38,7 +38,7 @@ if (!gl) {
 
 // ------------------------------------------------------------ 数据
 
-const frame = await fetch('./data/relief.json?v=54').then((r) => r.json());
+const frame = await fetch('./data/relief.json?v=74').then((r) => r.json());
 
 const GW = frame.width;
 const GH = frame.height;
@@ -49,9 +49,9 @@ async function loadBitmap(url) {
 
 // 两张图：高度（R 高字节、G 低字节）和法线（R 是 x、G 是 z）。
 // 16 位高度拆成两个 8 位通道存，2500 米落差每级 4 厘米，不会出现台阶。
-const heightImage = await loadBitmap('./data/relief-hi-height.png?v=71');
-const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=71');
-const aoImage = await loadBitmap('./data/relief-ao.png?v=71');
+const heightImage = await loadBitmap('./data/relief-hi-height.png?v=74');
+const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=74');
+const aoImage = await loadBitmap('./data/relief-ao.png?v=74');
 
 // 高度场取回 CPU 侧，标注和相机都要按海拔算位置。
 const heights = (() => {
@@ -729,7 +729,7 @@ function drawPlaces() {
   visible.sort((a, b) => b.place.rank - a.place.rank);
 
   for (const { place, p } of visible) {
-    const size = (place.rank === 3 ? 30 : place.rank === 2 ? 23 : 18.5) * scale;
+    const size = (place.rank === 3 ? 26 : place.rank === 2 ? 21 : 18) * scale;
     const font = `${place.rank === 3 ? 900 : place.rank === 2 ? 700 : 500} ${Math.round(size)}px "Noto Sans SC", "PingFang SC", sans-serif`;
     ctx.font = font;
     const w = ctx.measureText(place.name).width;
@@ -781,10 +781,10 @@ function drawPlaces() {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 5.5 * scale;
-    ctx.strokeStyle = 'rgba(5,9,10,0.94)';
+    ctx.lineWidth = 3.0 * scale;
+    ctx.strokeStyle = 'rgba(5,9,10,0.80)';
     ctx.strokeText(place.name, slot.x, slot.y);
-    ctx.fillStyle = place.rank === 3 ? '#fbf5e8' : 'rgba(214,206,190,0.86)';
+    ctx.fillStyle = place.rank === 3 ? '#e6dfd0' : 'rgba(206,198,182,0.78)';
     ctx.fillText(place.name, slot.x, slot.y);
   }
 }
