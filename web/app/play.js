@@ -47,6 +47,7 @@ import { getVillages } from './villages.js?v=1';
 import { getPopulation } from './population.js?v=1';
 import { getEthnic } from './ethnic.js?v=1';
 import { getReligion } from './religion.js?v=1';
+import { getLanguage } from './language.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -108,6 +109,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史语言：每一天都有具体的语言背景、语言环境、语言影响
+  const language = getLanguage(step.day);
+  if (language) {
+    const langEl = document.createElement('p');
+    langEl.className = 'language';
+    langEl.textContent = '语言：' + language.background;
+    body.appendChild(langEl);
   }
 
   // 显示历史宗教：每一天都有具体的宗教背景、宗教环境、宗教影响
@@ -569,6 +579,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史语言：每一天都有具体的语言背景、语言环境、语言影响
+  const language = getLanguage(step.day);
+  if (language) {
+    const langEl = document.createElement('p');
+    langEl.className = 'language';
+    langEl.textContent = '语言：' + language.background;
+    body.appendChild(langEl);
   }
 
   // 显示历史宗教：每一天都有具体的宗教背景、宗教环境、宗教影响
