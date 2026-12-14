@@ -1109,3 +1109,14 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史舞蹈。每一天都有具体的舞蹈背景、舞蹈环境、舞蹈影响。 */
+
+.dance {
+  color: #b8ae9a !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}
