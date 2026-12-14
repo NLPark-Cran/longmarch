@@ -140,6 +140,11 @@ void main() {
   float grain = fract(sin(dot(gl_FragCoord.xy + uTime, vec2(12.9898, 78.233))) * 43758.5453);
   color += (grain - 0.5) * 0.008;
 
+  // 让地形退成背景。饱和度降下来、对比收一点，
+  // 山形还在，但它不再跟左侧的文字抢注意力。
+  float lum = dot(color, vec3(0.2126, 0.7152, 0.0722));
+  color = mix(vec3(lum), color, 0.62) * 0.86;
+
   fragColor = vec4(color, 1.0);
 }
 `;

@@ -3,20 +3,20 @@
 
 // 查询串是构建版本号。开发时每次改文件就把它加一，
 // 否则 Ego 的 space 会拿磁盘缓存里的旧模块，页面看起来像没改过。
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=64';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=64';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=71';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=71';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, ENEMY, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=64';
-import { initPlay, setMarchLookup } from './play.js?v=3';
+} from './history.js?v=71';
+import { initPlay, setMarchLookup } from './play.js?v=4';
 import { SCRIPT } from './script.js?v=1';
 import { initExplore } from './explore.js?v=1';
 import { initResources } from './resources.js?v=1';
-import { initPressure } from './pressure.js?v=1';
+import { initPressure } from './pressure.js?v=2';
 import { initFreeMode } from './free.js?v=1';
 import { initEnding } from './ending.js?v=1';
-import { restart } from './play.js?v=3';
+import { restart } from './play.js?v=4';
 import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=1';
 
 const canvas = document.getElementById('gl');
@@ -49,9 +49,9 @@ async function loadBitmap(url) {
 
 // 两张图：高度（R 高字节、G 低字节）和法线（R 是 x、G 是 z）。
 // 16 位高度拆成两个 8 位通道存，2500 米落差每级 4 厘米，不会出现台阶。
-const heightImage = await loadBitmap('./data/relief-hi-height.png?v=64');
-const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=65');
-const aoImage = await loadBitmap('./data/relief-ao.png?v=64');
+const heightImage = await loadBitmap('./data/relief-hi-height.png?v=71');
+const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=71');
+const aoImage = await loadBitmap('./data/relief-ao.png?v=71');
 
 // 高度场取回 CPU 侧，标注和相机都要按海拔算位置。
 const heights = (() => {
@@ -1133,27 +1133,7 @@ import { setWeather, drawWeather } from './weather.js?v=1';
 import { getLightForScene } from './daynight.js?v=2';
 import { emitDust, emitSplash, emitSmoke, updateParticles, drawParticles } from './particles.js?v=1';
 import { setCameraTarget, updateCameraAnimation, getCamera, focusOnScene, followJourney } from './camera.js?v=1';
-import { setLayer, getLayer, createLayerButtons, LAYER_CSS } from './layers.js?v=1';
 initAudio();
-
-// 图层切换按钮
-const layerButtons = document.createElement('div');
-layerButtons.innerHTML = createLayerButtons();
-document.body.appendChild(layerButtons);
-
-// 图层按钮的样式
-const layerStyle = document.createElement('style');
-layerStyle.textContent = LAYER_CSS;
-document.head.appendChild(layerStyle);
-
-// 图层切换事件
-document.querySelectorAll('.layer-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    setLayer(btn.dataset.layer);
-  });
-});
 
 initFreeMode((free) => {
   document.getElementById('play').style.display = free ? 'none' : '';

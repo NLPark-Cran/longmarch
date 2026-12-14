@@ -21,6 +21,8 @@ let text = null;
 export function initPressure() {
   bar = document.getElementById('pressure-bar');
   text = document.getElementById('pressure-text');
+  // 不限时的幕里整条都不出现。原来只藏填充条，轨道那条灰线一直挂在面板上。
+  document.getElementById('pressure').style.display = 'none';
 }
 
 export function startPressure(day, callback) {
@@ -32,6 +34,7 @@ export function startPressure(day, callback) {
   remaining = limit;
   onTimeout = callback;
 
+  document.getElementById('pressure').style.display = '';
   if (bar) bar.style.display = 'block';
   if (text) text.textContent = `限时 ${remaining} 秒`;
 
@@ -61,6 +64,7 @@ export function stopPressure() {
     clearInterval(timer);
     timer = null;
   }
+  document.getElementById('pressure').style.display = 'none';
   if (bar) bar.style.display = 'none';
   if (text) text.textContent = '';
 }

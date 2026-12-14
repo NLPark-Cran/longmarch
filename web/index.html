@@ -79,19 +79,19 @@
   }
 
   #masthead .name {
-    font-family: "Noto Serif SC", serif;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
     font-weight: 900;
-    font-size: 52px;
-    letter-spacing: 0.24em;
-    text-indent: 0.24em;
-    line-height: 1;
+    font-size: 44px;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+    line-height: 1.15;
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
   }
 
   #masthead .lede {
-    margin-top: 16px;
-    font-size: 11.5px;
-    letter-spacing: 0.42em;
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
     color: var(--dim);
     font-weight: 500;
   }
@@ -102,7 +102,7 @@
     letter-spacing: 0.22em;
     color: var(--faint);
     line-height: 2.1;
-    padding-top: 6px;
+    padding-top: 48px;
   }
 
   #masthead .meta b {
@@ -144,7 +144,7 @@
   }
 
   #hud-title {
-    font-family: "Noto Serif SC", serif;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
     font-weight: 700;
     font-size: 21px;
     line-height: 1.62;
@@ -299,7 +299,7 @@
     #hud-play { right: 22px; bottom: 60px; }
   }
 </style>
-<link rel="stylesheet" href="./app/play.css?v=64">
+<link rel="stylesheet" href="./app/play.css?v=71">
 <style>
 #explore {
   position: fixed;
@@ -371,7 +371,6 @@
     <div class="lede">一九三五年一月至三月 · 川黔滇边</div>
   </div>
   <div class="meta">
-    <b>地形 1:1 还原</b>
     <span id="meta-elev"></span><br>
     <span id="meta-span"></span>
   </div>
@@ -449,6 +448,6 @@ addEventListener('unhandledrejection', (event) => {
   window.__errors.push((reason && (reason.stack || reason.message) || String(reason)).slice(0, 800));
 });
 </script>
-<script type="module" src="./app/main.js?v=64"></script>
+<script type="module" src="./app/main.js?v=71"></script>
 </body>
 </html>

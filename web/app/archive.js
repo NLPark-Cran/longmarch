@@ -5,7 +5,11 @@
 // 用原生 details，不用自己写开关。
 
 export function collapseArchive(body) {
-  const notes = Array.from(body.querySelectorAll('p[class]'));
+  // 上一幕留下的抽屉先撤掉，否则一幕叠一幕。
+  body.parentElement.querySelectorAll(':scope > .archive').forEach((n) => n.remove());
+
+  // 视角按钮补进来的叙述属于正文，不能收走。
+  const notes = Array.from(body.querySelectorAll('p[class]:not(.view-extra)'));
   if (!notes.length) return;
 
   const drawer = document.createElement('details');
@@ -20,5 +24,8 @@ export function collapseArchive(body) {
   for (const note of notes) inner.appendChild(note);
   drawer.appendChild(inner);
 
-  body.appendChild(drawer);
+  // 挂在正文区外面。放在正文区里的话，入口会跟着正文一起滚走，
+  // 展开时还会把整条面板顶出滚动条。固定在外面，入口一直在，
+  // 展开后由抽屉自己滚动，正文区被压缩但不消失。
+  body.after(drawer);
 }

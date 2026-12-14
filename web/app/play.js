@@ -58,7 +58,7 @@ import { getLiterature } from './literature.js?v=1';
 import { getMusic } from './music.js?v=1';
 import { getDance } from './dance.js?v=1';
 import { getDrama } from './drama.js?v=1';
-import { collapseArchive } from './archive.js?v=1';
+import { collapseArchive } from './archive.js?v=2';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');

@@ -1181,3 +1181,189 @@
   line-height: 1.75 !important;
   color: rgba(214, 204, 186, 0.6) !important;
 }
+
+
+/* 布局修正。桌面端面板原来只有 bottom 没有高度上限，
+   抽屉一展开就往上长，正文直接压住「四渡赤水」。
+   现在给它一个固定区间，正文区自己滚动，标题和选项不动。 */
+
+@media (min-width: 901px) {
+  #play {
+    top: 198px;
+    bottom: 112px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #play > #pressure,
+  #play > #play-eyebrow,
+  #play > #play-title,
+  #play > #view-bar,
+  #play > #play-choices,
+  #play > #resources,
+  #play > #res-log,
+  #play > #play-foot {
+    flex: none;
+  }
+
+  #play-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 14px;
+  }
+}
+
+#play-body::-webkit-scrollbar,
+.archive-inner::-webkit-scrollbar {
+  width: 3px;
+}
+
+#play-body::-webkit-scrollbar-thumb,
+.archive-inner::-webkit-scrollbar-thumb {
+  background: rgba(214, 204, 186, 0.22);
+}
+
+#play-body::-webkit-scrollbar-track,
+.archive-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#play-body,
+.archive-inner {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 204, 186, 0.22) transparent;
+}
+
+
+/* 抽屉改成面板的固定区块，不再跟着正文滚动。 */
+
+#play > .archive {
+  flex: none;
+  margin-top: 18px;
+}
+
+.archive-inner {
+  max-height: 190px;
+}
+
+
+/* 抽屉展开时正文不能被挤没。至少留住四行，抽屉自己让出高度。 */
+
+@media (min-width: 901px) {
+  #play-body {
+    min-height: 132px;
+  }
+}
+
+.archive-inner {
+  max-height: 148px;
+}
+
+
+/* 给正文腾地方。
+   首屏原来塞了十个区块，每个都带上边框和内边距，正文被挤到要滚动，
+   最后一段直接切在半路。现在：面板加宽，视角切换去掉盒子，
+   资源条和提示去掉边框，正文区因此多出一百多像素。 */
+
+@media (min-width: 901px) {
+  #play {
+    width: 520px;
+    top: 176px;
+    bottom: 104px;
+  }
+}
+
+#play-body p {
+  font-size: 15px;
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+
+#view-bar {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 16px;
+  gap: 20px;
+}
+
+.view-btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+
+.view-btn:hover {
+  color: #e6ddcb;
+  border-bottom-color: rgba(193, 74, 44, 0.45);
+}
+
+.view-btn.active {
+  background: none;
+  border-bottom-color: var(--blood);
+  color: #e6ddcb;
+}
+
+#resources {
+  border-top: none;
+  padding: 0;
+  margin-top: 18px;
+  gap: 22px;
+}
+
+/* 「按空格继续」和选项按钮说的是同一件事，去掉。 */
+#play-hint {
+  display: none;
+}
+
+/* 选项也不再用一个深色盒子装着，只留一条细线边界。 */
+.choice {
+  background: rgba(10, 14, 17, 0.32);
+  border-color: rgba(214, 204, 186, 0.14);
+}
+
+
+/* 字体与字距。
+   场景标题原来也是宋体，和主标题一起换成非衬线，层级靠字重和字号拉开。
+   中文辅助文字的字距统一收紧，不再处处 0.2em 以上。 */
+
+#play-title {
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+#play-eyebrow {
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+.res-label {
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+.archive > summary {
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.view-btn {
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+
+#play-progress,
+#play-foot {
+  letter-spacing: 0.08em;
+}
+
+#explore-title {
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+}
