@@ -86,7 +86,7 @@ void main() {
   // 让背光坡不是死黑，还能看出走向。
   float lambert = max(dot(n, uLight), 0.0);
   float sky = 0.5 + 0.5 * n.y;
-  float lit = pow(lambert, 1.06) * 2.60 * uLightIntensity + sky * 0.55;
+  float lit = pow(lambert, 1.06) * 3.10 * uLightIntensity + sky * 0.62;
 
   // 坡度：法线越偏向水平，坡越陡。
   float steep = 1.0 - n.y;
@@ -134,7 +134,7 @@ void main() {
   // 大气：远处抬向背景色，别在边缘留一圈发亮的晕。
   float d = length(vWorld - uCamera);
   float haze = 1.0 - exp(-d * 0.00062);
-  color = mix(color, vec3(0.016, 0.027, 0.039), haze * 0.68);
+  color = mix(color, vec3(0.016, 0.027, 0.039), haze * 0.55);
 
   // 极轻的颗粒，压住大面积渐变的色带。
   float grain = fract(sin(dot(gl_FragCoord.xy + uTime, vec2(12.9898, 78.233))) * 43758.5453);
