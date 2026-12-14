@@ -52,6 +52,7 @@ import { getEducation } from './education.js?v=1';
 import { getMedical } from './medical.js?v=1';
 import { getTransport } from './transport.js?v=1';
 import { getCommunication } from './communication.js?v=1';
+import { getMedia } from './media.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -113,6 +114,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史媒体：每一天都有具体的媒体背景、媒体环境、媒体影响
+  const media = getMedia(step.day);
+  if (media) {
+    const mediaEl = document.createElement('p');
+    mediaEl.className = 'media';
+    mediaEl.textContent = '媒体：' + media.background;
+    body.appendChild(mediaEl);
   }
 
   // 显示历史通信：每一天都有具体的通信背景、通信环境、通信影响
@@ -619,6 +629,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史媒体：每一天都有具体的媒体背景、媒体环境、媒体影响
+  const media = getMedia(step.day);
+  if (media) {
+    const mediaEl = document.createElement('p');
+    mediaEl.className = 'media';
+    mediaEl.textContent = '媒体：' + media.background;
+    body.appendChild(mediaEl);
   }
 
   // 显示历史通信：每一天都有具体的通信背景、通信环境、通信影响
