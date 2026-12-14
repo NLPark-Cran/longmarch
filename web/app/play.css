@@ -1032,3 +1032,14 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+/* 历史医疗。每一天都有具体的医疗背景、医疗环境、医疗影响。 */
+
+.medical {
+  color: #a89f8d !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+  padding: 12px 16px;
+  background: rgba(214, 204, 186, 0.05);
+  border-left: 2px solid rgba(193, 74, 44, 0.4);
+}

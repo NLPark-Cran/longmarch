@@ -49,6 +49,7 @@ import { getEthnic } from './ethnic.js?v=1';
 import { getReligion } from './religion.js?v=1';
 import { getLanguage } from './language.js?v=1';
 import { getEducation } from './education.js?v=1';
+import { getMedical } from './medical.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -110,6 +111,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史医疗：每一天都有具体的医疗背景、医疗环境、医疗影响
+  const medical = getMedical(step.day);
+  if (medical) {
+    const medEl = document.createElement('p');
+    medEl.className = 'medical';
+    medEl.textContent = '医疗：' + medical.background;
+    body.appendChild(medEl);
   }
 
   // 显示历史教育：每一天都有具体的教育背景、教育环境、教育影响
@@ -589,6 +599,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史医疗：每一天都有具体的医疗背景、医疗环境、医疗影响
+  const medical = getMedical(step.day);
+  if (medical) {
+    const medEl = document.createElement('p');
+    medEl.className = 'medical';
+    medEl.textContent = '医疗：' + medical.background;
+    body.appendChild(medEl);
   }
 
   // 显示历史教育：每一天都有具体的教育背景、教育环境、教育影响
