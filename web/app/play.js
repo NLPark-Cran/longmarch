@@ -51,6 +51,7 @@ import { getLanguage } from './language.js?v=1';
 import { getEducation } from './education.js?v=1';
 import { getMedical } from './medical.js?v=1';
 import { getTransport } from './transport.js?v=1';
+import { getCommunication } from './communication.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -112,6 +113,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史通信：每一天都有具体的通信背景、通信环境、通信影响
+  const communication = getCommunication(step.day);
+  if (communication) {
+    const commEl = document.createElement('p');
+    commEl.className = 'communication';
+    commEl.textContent = '通信：' + communication.background;
+    body.appendChild(commEl);
   }
 
   // 显示历史交通：每一天都有具体的交通背景、交通环境、交通影响
@@ -609,6 +619,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史通信：每一天都有具体的通信背景、通信环境、通信影响
+  const communication = getCommunication(step.day);
+  if (communication) {
+    const commEl = document.createElement('p');
+    commEl.className = 'communication';
+    commEl.textContent = '通信：' + communication.background;
+    body.appendChild(commEl);
   }
 
   // 显示历史交通：每一天都有具体的交通背景、交通环境、交通影响
