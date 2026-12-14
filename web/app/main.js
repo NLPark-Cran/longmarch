@@ -50,7 +50,7 @@ async function loadBitmap(url) {
 // 两张图：高度（R 高字节、G 低字节）和法线（R 是 x、G 是 z）。
 // 16 位高度拆成两个 8 位通道存，2500 米落差每级 4 厘米，不会出现台阶。
 const heightImage = await loadBitmap('./data/relief-hi-height.png?v=64');
-const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=64');
+const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=65');
 const aoImage = await loadBitmap('./data/relief-ao.png?v=64');
 
 // 高度场取回 CPU 侧，标注和相机都要按海拔算位置。
