@@ -1131,3 +1131,53 @@
   background: rgba(214, 204, 186, 0.05);
   border-left: 2px solid rgba(193, 74, 44, 0.4);
 }
+
+/* 史料抽屉。正文之外的内容默认收起，条目不再用竖条和底色。 */
+
+.archive {
+  margin-top: 30px;
+  border-top: 1px solid rgba(214, 204, 186, 0.14);
+  padding-top: 14px;
+}
+
+.archive > summary {
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(214, 204, 186, 0.48);
+  list-style: none;
+  user-select: none;
+}
+
+.archive > summary::-webkit-details-marker {
+  display: none;
+}
+
+.archive > summary::before {
+  content: "+  ";
+}
+
+.archive[open] > summary::before {
+  content: "\2212  ";
+}
+
+.archive > summary:hover {
+  color: rgba(214, 204, 186, 0.8);
+}
+
+.archive-inner {
+  margin-top: 18px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.archive-inner p[class] {
+  background: none !important;
+  border-left: none !important;
+  padding: 0 !important;
+  margin: 0 0 10px !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+  color: rgba(214, 204, 186, 0.6) !important;
+}

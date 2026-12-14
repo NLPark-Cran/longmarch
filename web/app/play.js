@@ -58,6 +58,7 @@ import { getLiterature } from './literature.js?v=1';
 import { getMusic } from './music.js?v=1';
 import { getDance } from './dance.js?v=1';
 import { getDrama } from './drama.js?v=1';
+import { collapseArchive } from './archive.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -110,15 +111,6 @@ function show() {
     bgEl.textContent = background.background;
     body.appendChild(bgEl);
 
-    const impactEl = document.createElement('p');
-    impactEl.className = 'historical-impact';
-    impactEl.textContent = '影响：' + background.impact;
-    body.appendChild(impactEl);
-
-    const sigEl = document.createElement('p');
-    sigEl.className = 'historical-significance';
-    sigEl.textContent = '意义：' + background.significance;
-    body.appendChild(sigEl);
   }
 
   // 显示历史戏剧：每一天都有具体的戏剧背景、戏剧环境、戏剧影响
@@ -571,6 +563,8 @@ function show() {
     stopPressure();
   }
 
+  collapseArchive(body);
+
   // 让地图跟到这一段的位置。
   onAdvance(step.day, false);
 
@@ -670,15 +664,6 @@ function reveal() {
     bgEl.textContent = background.background;
     body.appendChild(bgEl);
 
-    const impactEl = document.createElement('p');
-    impactEl.className = 'historical-impact';
-    impactEl.textContent = '影响：' + background.impact;
-    body.appendChild(impactEl);
-
-    const sigEl = document.createElement('p');
-    sigEl.className = 'historical-significance';
-    sigEl.textContent = '意义：' + background.significance;
-    body.appendChild(sigEl);
   }
 
   // 显示历史戏剧：每一天都有具体的戏剧背景、戏剧环境、戏剧影响
@@ -1128,6 +1113,8 @@ function reveal() {
   nextButton.textContent = index === SCRIPT.length - 1 ? '合上地图' : '继续';
   nextButton.addEventListener('click', next);
   choices.appendChild(nextButton);
+
+  collapseArchive(body);
 
   // 揭晓的时候把相机推到这一段的关键位置。
   onAdvance(step.day, true);
