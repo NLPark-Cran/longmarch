@@ -44,6 +44,7 @@ import { getRivers } from './rivers.js?v=1';
 import { getRoads } from './roads.js?v=1';
 import { getBridges } from './bridges.js?v=1';
 import { getVillages } from './villages.js?v=1';
+import { getPopulation } from './population.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -105,6 +106,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史人口：每一天都有具体的人口背景、人口环境、人口影响
+  const population = getPopulation(step.day);
+  if (population) {
+    const popEl = document.createElement('p');
+    popEl.className = 'population';
+    popEl.textContent = '人口：' + population.background;
+    body.appendChild(popEl);
   }
 
   // 显示历史村庄：每一天都有具体的村庄背景、村庄环境、村庄影响
@@ -539,6 +549,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史人口：每一天都有具体的人口背景、人口环境、人口影响
+  const population = getPopulation(step.day);
+  if (population) {
+    const popEl = document.createElement('p');
+    popEl.className = 'population';
+    popEl.textContent = '人口：' + population.background;
+    body.appendChild(popEl);
   }
 
   // 显示历史村庄：每一天都有具体的村庄背景、村庄环境、村庄影响
