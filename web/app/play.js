@@ -42,6 +42,7 @@ import { getClimate } from './climate.js?v=1';
 import { getTerrain } from './terrain.js?v=1';
 import { getRivers } from './rivers.js?v=1';
 import { getRoads } from './roads.js?v=1';
+import { getBridges } from './bridges.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -103,6 +104,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史桥梁：每一天都有具体的桥梁背景、桥梁环境、桥梁影响
+  const bridges = getBridges(step.day);
+  if (bridges) {
+    const bridgeEl = document.createElement('p');
+    bridgeEl.className = 'bridges';
+    bridgeEl.textContent = '桥梁：' + bridges.background;
+    body.appendChild(bridgeEl);
   }
 
   // 显示历史道路：每一天都有具体的道路背景、道路环境、道路影响
@@ -519,6 +529,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史桥梁：每一天都有具体的桥梁背景、桥梁环境、桥梁影响
+  const bridges = getBridges(step.day);
+  if (bridges) {
+    const bridgeEl = document.createElement('p');
+    bridgeEl.className = 'bridges';
+    bridgeEl.textContent = '桥梁：' + bridges.background;
+    body.appendChild(bridgeEl);
   }
 
   // 显示历史道路：每一天都有具体的道路背景、道路环境、道路影响
