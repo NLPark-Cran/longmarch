@@ -40,6 +40,8 @@ import { getMilitary } from './military.js?v=1';
 import { getGeography } from './geography.js?v=1';
 import { getClimate } from './climate.js?v=1';
 import { getTerrain } from './terrain.js?v=1';
+import { getRivers } from './rivers.js?v=1';
+import { getRoads } from './roads.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -101,6 +103,24 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史道路：每一天都有具体的道路背景、道路环境、道路影响
+  const roads = getRoads(step.day);
+  if (roads) {
+    const roadEl = document.createElement('p');
+    roadEl.className = 'roads';
+    roadEl.textContent = '道路：' + roads.background;
+    body.appendChild(roadEl);
+  }
+
+  // 显示历史河流：每一天都有具体的河流背景、河流环境、河流影响
+  const rivers = getRivers(step.day);
+  if (rivers) {
+    const rivEl = document.createElement('p');
+    rivEl.className = 'rivers';
+    rivEl.textContent = '河流：' + rivers.background;
+    body.appendChild(rivEl);
   }
 
   // 显示历史地形：每一天都有具体的地形背景、地形环境、地形影响
@@ -499,6 +519,24 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史道路：每一天都有具体的道路背景、道路环境、道路影响
+  const roads = getRoads(step.day);
+  if (roads) {
+    const roadEl = document.createElement('p');
+    roadEl.className = 'roads';
+    roadEl.textContent = '道路：' + roads.background;
+    body.appendChild(roadEl);
+  }
+
+  // 显示历史河流：每一天都有具体的河流背景、河流环境、河流影响
+  const rivers = getRivers(step.day);
+  if (rivers) {
+    const rivEl = document.createElement('p');
+    rivEl.className = 'rivers';
+    rivEl.textContent = '河流：' + rivers.background;
+    body.appendChild(rivEl);
   }
 
   // 显示历史地形：每一天都有具体的地形背景、地形环境、地形影响
