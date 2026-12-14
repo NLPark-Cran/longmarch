@@ -46,6 +46,7 @@ import { getBridges } from './bridges.js?v=1';
 import { getVillages } from './villages.js?v=1';
 import { getPopulation } from './population.js?v=1';
 import { getEthnic } from './ethnic.js?v=1';
+import { getReligion } from './religion.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -107,6 +108,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史宗教：每一天都有具体的宗教背景、宗教环境、宗教影响
+  const religion = getReligion(step.day);
+  if (religion) {
+    const relEl = document.createElement('p');
+    relEl.className = 'religion';
+    relEl.textContent = '宗教：' + religion.background;
+    body.appendChild(relEl);
   }
 
   // 显示历史民族：每一天都有具体的民族背景、民族环境、民族影响
@@ -559,6 +569,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史宗教：每一天都有具体的宗教背景、宗教环境、宗教影响
+  const religion = getReligion(step.day);
+  if (religion) {
+    const relEl = document.createElement('p');
+    relEl.className = 'religion';
+    relEl.textContent = '宗教：' + religion.background;
+    body.appendChild(relEl);
   }
 
   // 显示历史民族：每一天都有具体的民族背景、民族环境、民族影响
