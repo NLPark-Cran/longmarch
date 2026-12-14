@@ -55,6 +55,7 @@ import { getCommunication } from './communication.js?v=1';
 import { getMedia } from './media.js?v=1';
 import { getArt } from './art.js?v=1';
 import { getLiterature } from './literature.js?v=1';
+import { getMusic } from './music.js?v=1';
 import { playChoice, playMarch, playWater, playEnding, playMarchTerrain, playWaterRiver, playBattle } from './audio.js?v=1';
 
 const root = document.getElementById('play');
@@ -116,6 +117,15 @@ function show() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史音乐：每一天都有具体的音乐背景、音乐环境、音乐影响
+  const music = getMusic(step.day);
+  if (music) {
+    const musicEl = document.createElement('p');
+    musicEl.className = 'music';
+    musicEl.textContent = '音乐：' + music.background;
+    body.appendChild(musicEl);
   }
 
   // 显示历史文学：每一天都有具体的文学背景、文学环境、文学影响
@@ -649,6 +659,15 @@ function reveal() {
     sigEl.className = 'historical-significance';
     sigEl.textContent = '意义：' + background.significance;
     body.appendChild(sigEl);
+  }
+
+  // 显示历史音乐：每一天都有具体的音乐背景、音乐环境、音乐影响
+  const music = getMusic(step.day);
+  if (music) {
+    const musicEl = document.createElement('p');
+    musicEl.className = 'music';
+    musicEl.textContent = '音乐：' + music.background;
+    body.appendChild(musicEl);
   }
 
   // 显示历史文学：每一天都有具体的文学背景、文学环境、文学影响
