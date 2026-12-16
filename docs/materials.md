@@ -42,3 +42,23 @@ crina 点名看过的材料，以及它们对 mil.tt2.li 意味着什么。读�
 - 观猹 23387 的评论区（登录后才能看，目前只取到 729 字正文）
 - https://post.tiezhu.dev/ 的实际页面长相（未打开）
 - https://github.com/RongleCat/miniature-atlas 的创作指引（未读）
+
+## 3. 知乎直答 · 「特别震惊瘫坐的网页游戏」搜索（2026-12-16 15:13 点名）
+
+- 链接：https://zhida.zhihu.com/search/3769425974438279216
+- 原文存档：`C:\lm\refs_1216\zhida.txt`、`watcha.txt`
+- 搜到的作品（Astra 时代网页游戏标杆）：Aftershock（城市物理破坏）、Saltline · Abyssal Garden（1.4MB 单 HTML，Three.js 内联，PCG 生成）、艾泽拉斯战线（72 小时、36 代自进化）、BLACK RAIN: Requiem、赤枫山道、蹦蹦伞、Emberfall: The Hollow Below；开源库 github.com/momozi1996/awesome-gpt-6.3-astra-games
+- 观猹 ai-search 那篇给的实操三条：
+  1. 学「非许愿式迭代」——指出哪不对，它自己修
+  2. 学「给参考」而不是「给描述」
+  3. 学「自动化验收」——让模型自己截图检查自己
+- 这篇文章的最后一句：「画面已经快成基准线了……真正抄不走的是『知道什么好玩、什么动人』」
+
+## 4. 我们据此实装的改动（v93–v96）
+
+- 面板从黑底玻璃改成**纸卡**（和明信片同一套米黄纸色），搁在左下
+- 剧本从 4 幕扩到 8 幕（遵义会议 → 一渡 → 扎西 → 二渡/娄山关 → 三渡 → 四渡 → 南渡乌江 → 贵阳城下）
+- 每个选项加 `outcome` 后果预告（选项卡片下的一行「→ …」）
+- 聚光灯：radial gradient 压暗 focus 周边 + 暖光圈边；`steerFocus()` 伺服把 focus 投到右上空场
+- 选项从纵向列表改为两列网格卡片；`#scrim` 左黑压条去掉
+
