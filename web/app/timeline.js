@@ -1,6 +1,6 @@
 // 时间轴层。99 天的骨架：滑动条拨到哪一天，地图就回到那一天；
 // 下面显示当天的事件正文，点「全部节点」列出全部 26 个节点，可以直接跳。
-import { DAYS, DAY_FIRST, DAY_LAST } from './days.js?v=91';
+import { DAYS, DAY_FIRST, DAY_LAST } from './days.js?v=92';
 
 let currentDay = DAY_FIRST;
 let onJump = () => {};
@@ -34,6 +34,7 @@ export function initTimeline(jump) {
   toggle.addEventListener('click', () => {
     listOpen = !listOpen;
     list.hidden = !listOpen;
+    root.classList.toggle('open', listOpen);
     toggle.setAttribute('aria-expanded', String(listOpen));
     toggle.textContent = listOpen ? '收起' : '全部节点';
   });
