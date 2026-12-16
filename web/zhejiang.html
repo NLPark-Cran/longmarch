@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浙江人 · 长征队伍里的浙江面孔</title>
+<style>
+  :root {
+    --ink: #efe8db; --ink-body: #ddd5c5; --dim: #a69e8f; --faint: #857e70;
+    --rule: rgba(214, 204, 186, 0.14);
+    --blood: #c14a2c; --blood-bright: #e8633d; --gold: #d8b36a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; background: #04070a; color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .back { display: inline-block; margin: 34px 40px 0; font-size: 13px; color: var(--faint); }
+  .back:hover { color: var(--ink); }
+
+  header { padding: 26px 40px 0; }
+  header h1 { margin: 0 0 8px; font-size: 42px; font-weight: 700; letter-spacing: 0.01em; }
+  header p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-body); max-width: 760px; }
+  header p b { color: var(--gold); }
+
+  main { padding: 30px 40px 90px; max-width: 1280px; }
+
+  .people {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px;
+  }
+  .person {
+    position: relative; padding: 24px 26px 22px;
+    background: linear-gradient(180deg, #f8f0e1 0%, #ede0c9 100%);
+    color: #2c2620; border: 1px solid rgba(96, 72, 46, 0.45); border-radius: 4px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .person .tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: #a53c22; margin-bottom: 4px; }
+  .person h2 { margin: 0 0 2px; font-size: 30px; font-weight: 700; color: #1c1712; }
+  .person .meta { font-size: 13px; color: #7c6a54; margin-bottom: 12px; }
+  .person p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.8; color: #3b3328; }
+  .person p:last-child { margin-bottom: 0; }
+  .person strong { font-weight: 700; color: #14100b; background-image: linear-gradient(transparent 64%, rgba(224, 150, 60, 0.46) 0); }
+  .person em { font-style: normal; font-weight: 700; color: #a53c22; }
+  .person .quote {
+    margin-top: 12px; padding-left: 12px; border-left: 2px solid rgba(165, 60, 34, 0.5);
+    font-size: 14px; color: #7b6953; line-height: 1.7;
+  }
+
+  /* 地标 */
+  .places { margin-top: 40px; }
+  .places h2 { font-size: 22px; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+  .place-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .place {
+    padding: 18px 20px;
+    border: 1px solid var(--rule); border-radius: 2px;
+    background: rgba(10, 14, 17, 0.55);
+  }
+  .place h3 { margin: 0 0 4px; font-size: 19px; font-weight: 700; color: var(--ink); }
+  .place .sub { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .place p { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--ink-body); }
+
+  footer.note {
+    margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 13px; line-height: 1.7; color: var(--faint); max-width: 860px;
+  }
+
+  @media (max-width: 900px) {
+    .back { margin: 20px 18px 0; }
+    header { padding: 16px 18px 0; }
+    header h1 { font-size: 30px; }
+    main { padding: 20px 18px 60px; }
+    .people, .place-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="back" href="./index.html">← 四渡赤水</a>
+
+<header>
+  <h1>浙江人</h1>
+  <p>长征的队伍里，有几位<b>浙江人</b>。他们中的一些人走到了陕北，有的人没有。</p>
+</header>
+
+<main>
+  <div class="people">
+    <article class="person">
+      <div class="tag">湖州 · 1895 — 1935</div>
+      <h2>钱壮飞</h2>
+      <div class="meta">与李克农、胡底并称「龙潭三杰」</div>
+      <p>浙江湖州人。早年在北京学医，后进入国民党特务机关，潜伏在敌人内部。</p>
+      <p><em>1931 年</em>，他截获顾顺章叛变的密电，连夜送信，保住了中共中央机关。此后转往中央苏区。</p>
+      <p>长征途中，<strong>1935 年 4 月</strong>，他牺牲在贵州金沙县。他没有走到陕北。</p>
+      <p class="quote">中央红军到达陕北后，毛泽东曾说过：如果没有钱壮飞、李克农、胡底，我们这些人早就没了。</p>
+    </article>
+
+    <article class="person">
+      <div class="tag">桐乡 · 1904 — 1968</div>
+      <h2>张琴秋</h2>
+      <div class="meta">红四方面军政治部主任</div>
+      <p>浙江桐乡人。早年从事工人运动，后来到鄂豫皖苏区，任红四方面军总政治部主任。</p>
+      <p>长征途中，她随红四方面军三过草地，并负责<strong>妇女独立团</strong>的工作，是红军中少见的女高级指挥员。</p>
+      <p>新中国成立后，她任纺织工业部副部长。</p>
+    </article>
+  </div>
+
+  <section class="places">
+    <h2>省内两处地标</h2>
+    <div class="place-row">
+      <article class="place">
+        <h3>长兴 · 江南红村</h3>
+        <div class="sub">新四军苏浙军区旧址 · 湖州长兴</div>
+        <p>1943 年新四军第十六旅开辟郎广地区；1945 年 1 月，新四军苏浙军区在此成立，粟裕任司令员，统一指挥苏南、浙西的抗日武装。旧址群保存于长兴县煤山镇仰峰村一带。</p>
+      </article>
+      <article class="place">
+        <h3>嘉兴 · 南湖</h3>
+        <div class="sub">中共一大最后一天 · 嘉兴</div>
+        <p>1921 年 8 月初，中共第一次全国代表大会最后一次会议在嘉兴南湖的一艘游船上举行，通过了党的第一个纲领，宣告中国共产党成立。南湖与「红船」由此成为中国革命的起点地标之一。</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="note">钱壮飞、张琴秋两人资料出自公开党史资料；江南红村与南湖为先导性介绍，未逐条标注出处。</p>
+</main>
+</body>
+</html>

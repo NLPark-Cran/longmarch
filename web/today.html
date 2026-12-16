@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今天的长征路 · 1935 ↔ 2026</title>
+<style>
+  :root {
+    --ink: #efe8db; --ink-body: #ddd5c5; --dim: #a69e8f; --faint: #857e70;
+    --rule: rgba(214, 204, 186, 0.14);
+    --blood: #c14a2c; --blood-bright: #e8633d; --gold: #d8b36a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; background: #04070a; color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .back { display: inline-block; margin: 34px 40px 0; font-size: 13px; color: var(--faint); }
+  .back:hover { color: var(--ink); }
+
+  header { padding: 26px 40px 0; }
+  header h1 { margin: 0 0 8px; font-size: 42px; font-weight: 700; letter-spacing: 0.01em; }
+  header p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-body); max-width: 820px; }
+  header p b { color: var(--gold); }
+
+  main { padding: 28px 40px 90px; max-width: 1320px; }
+
+  .timeline-head {
+    display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0;
+    margin: 26px 0 8px;
+  }
+  .timeline-head .h1935, .timeline-head .h2026 {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+  }
+  .timeline-head .h1935 { color: var(--blood-bright); text-align: right; }
+  .timeline-head .h2026 { color: var(--gold); }
+  .timeline-head .mid { }
+
+  .t-row {
+    display: grid; grid-template-columns: 1fr 60px 1fr; align-items: stretch;
+    border-top: 1px solid var(--rule);
+  }
+  .t-row:last-child { border-bottom: 1px solid var(--rule); }
+  .t-left, .t-right { padding: 18px 6px 18px; }
+  .t-left { text-align: right; }
+  .t-left .date { font-size: 12px; font-weight: 700; color: var(--blood-bright); font-variant-numeric: tabular-nums; }
+  .t-left h3 { margin: 2px 0 4px; font-size: 19px; font-weight: 700; color: var(--ink); }
+  .t-left p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-body); }
+  .t-right .date { font-size: 12px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .t-right h3 { margin: 2px 0 4px; font-size: 19px; font-weight: 700; color: var(--ink); }
+  .t-right p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-body); }
+  .t-right p b { color: var(--ink); }
+  .t-mid {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .t-mid::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+    background: rgba(214, 204, 186, 0.16);
+  }
+  .t-mid span {
+    position: relative; z-index: 1;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #04070a; border: 2px solid var(--blood);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--ink); font-weight: 700;
+  }
+
+  .block { margin-top: 46px; }
+  .block h2 { font-size: 22px; font-weight: 700; margin: 0 0 14px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .ncard {
+    border: 1px solid var(--rule); border-radius: 2px; padding: 18px 20px;
+    background: rgba(10, 14, 17, 0.55);
+  }
+  .ncard .k { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 4px; }
+  .ncard h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; color: var(--ink); }
+  .ncard p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-body); }
+  .ncard p b { color: var(--ink); }
+
+  footer.note {
+    margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; line-height: 1.7; color: var(--faint); max-width: 900px;
+  }
+  footer.note a { text-decoration: underline; text-decoration-color: rgba(216, 179, 106, 0.4); }
+
+  @media (max-width: 900px) {
+    .back { margin: 20px 18px 0; }
+    header { padding: 16px 18px 0; }
+    header h1 { font-size: 30px; }
+    main { padding: 16px 18px 60px; }
+    .timeline-head { display: none; }
+    .t-row { grid-template-columns: 1fr; }
+    .t-left { text-align: left; padding-bottom: 0; }
+    .t-left p, .t-left h3 { display: none; }
+    .t-left .date { display: none; }
+    .t-mid { display: none; }
+    .t-right { padding-top: 8px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="back" href="./index.html">← 四渡赤水</a>
+
+<header>
+  <h1>今天的长征路</h1>
+  <p>一九三五年，红军从瑞金走到吴起镇。九十一年后，国防动员成了大学里的必修课——<b>每一代人有每一代人的长征路</b>。</p>
+</header>
+
+<main>
+  <div class="timeline-head">
+    <div class="h1935">一九三五 · 长征</div>
+    <div class="mid"></div>
+    <div class="h2026">二〇二六 · 新时代</div>
+  </div>
+
+  <div id="rows"></div>
+
+  <section class="block">
+    <h2>浙江坐标</h2>
+    <div class="cards">
+      <article class="ncard">
+        <div class="k">湖州 · 长兴</div>
+        <h3>江南红村</h3>
+        <p>新四军苏浙军区旧址，1945 年 1 月军区在长兴成立，粟裕任司令员。新四军与长征血脉相连，是浙西山区的一处红色地标。</p>
+      </article>
+      <article class="ncard">
+        <div class="k">嘉兴 · 南湖</div>
+        <h3>红船</h3>
+        <p>1921 年 8 月初，中共一大最后一次会议在嘉兴南湖的游船上闭幕。这里成为中国共产党的起航地。</p>
+      </article>
+      <article class="ncard">
+        <div class="k">杭州 · 杭电</div>
+        <h3>国防动员进课堂</h3>
+        <p>2026 年新学期，杭州电子科技大学把国防动员教育纳入本科生公共必修课，全校 5000 余名本科生上这一门课。</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="note">
+    来源：新华网客户端《杭州电子科技大学将国防动员纳入本科生公共必修课》（2026-06-26）；杭州市国防动员办公室《“民防码”升级整合！杭州国动人防智能体“动小明”使用指南》（2026-08-11）；杭电国防教育公众号《“爱我国防”大军课程实践预告》（2026-10-19）。长征一侧日期同长走沙盘史实台账。
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // 古今对照。每一行：左边 1935 长征侧，右边 2026 国防动员侧。
+  var PAIRS = [
+    {
+      l: { d: '1934 年 10 月', t: '瑞金出发', p: '中央红军八万六千人从瑞金出发，开始长征。' },
+      r: { d: '2026 年 6 月 18 日', t: '国防动员进必修课', p: '杭州电子科技大学召开国防动员教育典型场景应用研讨会，宣布把国防动员教育作为全校 <b>5000 余名</b>本科生的公共必修课——这是全国高校中的第一次。' }
+    },
+    {
+      l: { d: '1935 年 1 月 15 日', t: '遵义会议', p: '三天的政治局扩大会议，重新确定红军军事指挥，毛泽东进入政治局常委。' },
+      r: { d: '2025 年 9 月', t: '校地合作「试水」', p: '杭州电子科技大学与杭州市国防动员办公室合作，开展国防动员教育试点。' }
+    },
+    {
+      l: { d: '1935 年 1 月 — 3 月', t: '四渡赤水', p: '三万余人，四十万敌军，四次渡过同一条河，把追兵甩在身后。' },
+      r: { d: '2026 年 新学期', t: '浙里办 · 动小明', p: '学生通过「浙里办」登录国防动员智能体「动小明」完成学习：能问、能办、能查、能学，上线 <b>VR 人防漫游</b>，人防工程的滤毒设备、应急通道在指尖滑动里一一呈现。' }
+    },
+    {
+      l: { d: '1935 年 5 月 3 日', t: '巧渡金沙江', p: '从皎平渡渡过金沙江，跳出几十万敌军的封锁。' },
+      r: { d: '2021 → 2025 年', t: '从「民防码」到「动小明」', p: '2021 年推「民防码」，2024 年上线人防数字人，2025 年整合升级为国防动员和人民防空服务智能体「动小明」。' }
+    },
+    {
+      l: { d: '1935 年 5 月 29 日', t: '飞夺泸定桥', p: '二十二名突击队员攀着铁索，夺下大渡河上的桥头。' },
+      r: { d: '2026 年 本学期', t: '2747 人选课', p: '本学期全校 <b>2747 名</b>选课学生开展国防动员课程学习。线上学习矩阵覆盖国家安全、国防法规、军事常识、人民防空、应急救援、前沿观察六大板块。' }
+    },
+    {
+      l: { d: '1935 年 6 月 12 日', t: '翻越夹金山', p: '红一方面军与红四方面军在懋功会师后，翻越第一座大雪山。' },
+      r: { d: '线上学习', t: '六大板块 · 视频占八成', p: '视频观看、在线理论考试、人防工程信息查询、避暑纳凉点位检索、国防动员场馆浏览、人防工程三维实景漫游。视频学习占整体线上学习比重的 <b>80%</b>。' }
+    },
+    {
+      l: { d: '1935 年 10 月 19 日', t: '到达吴起镇', p: '中央红军到达陕北吴起镇，长征胜利结束，队伍从八万六千人剩到七千人。' },
+      r: { d: '下一步', t: '迭代「动小明」', p: '杭州市国防动员办表示，下一步推进「动小明」智能体迭代升级，提供更多优质内容，推动更多在杭高校加入国防动员教育体系。' }
+    }
+  ];
+
+  var rows = document.getElementById('rows');
+  PAIRS.forEach(function (pair, i) {
+    var row = document.createElement('div');
+    row.className = 't-row';
+    row.innerHTML =
+      '<div class="t-left">' +
+        '<div class="date">' + pair.l.d + '</div>' +
+        '<h3>' + pair.l.t + '</h3>' +
+        '<p>' + pair.l.p + '</p>' +
+      '</div>' +
+      '<div class="t-mid"><span>' + (i + 1) + '</span></div>' +
+      '<div class="t-right">' +
+        '<div class="date">' + pair.r.d + '</div>' +
+        '<h3>' + pair.r.t + '</h3>' +
+        '<p>' + pair.r.p + '</p>' +
+      '</div>';
+    rows.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>长征全景 · 从瑞金到吴起镇</title>
+<style>
+  :root {
+    --ink: #efe8db; --ink-body: #ddd5c5; --dim: #a69e8f; --faint: #857e70;
+    --rule: rgba(214, 204, 186, 0.14);
+    --blood: #c14a2c; --blood-bright: #e8633d; --gold: #d8b36a;
+    --paper: #f8f0e1; --paper-ink: #2c2620; --paper-dim: #7c6a54;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #04070a; color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .back {
+    position: fixed; top: 26px; left: 40px; z-index: 60;
+    font-size: 13px; color: var(--faint);
+  }
+  .back:hover { color: var(--ink); }
+
+  #stage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #frame {
+    position: relative;
+    height: 100vh; aspect-ratio: 1500 / 1316;
+    max-width: 100vw;
+  }
+  #frame > img {
+    width: 100%; height: 100%; display: block; object-fit: cover;
+  }
+  svg#route {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+
+  #march-head {
+    position: fixed; top: 26px; left: 50%; transform: translateX(-50%);
+    z-index: 40; text-align: center; pointer-events: none;
+  }
+  #march-head h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; }
+  #march-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--dim); letter-spacing: 0.04em; }
+
+  /* 纸卡 */
+  #card {
+    position: fixed; left: 40px; bottom: 92px; z-index: 50;
+    width: min(470px, calc(100vw - 80px));
+    padding: 20px 24px 16px;
+    background: linear-gradient(180deg, #f8f0e1 0%, #ede0c9 100%);
+    color: var(--paper-ink);
+    border: 1px solid rgba(96, 72, 46, 0.45);
+    border-radius: 4px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.55);
+  }
+  #card .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: #a53c22;
+    margin-bottom: 4px;
+  }
+  #card h2 { margin: 0 0 10px; font-size: 32px; font-weight: 700; color: #1c1712; line-height: 1.25; }
+  #card .elev {
+    display: inline-block; margin-bottom: 10px; padding: 2px 8px;
+    font-size: 12px; font-weight: 700; color: #a53c22;
+    border: 1px solid rgba(165, 60, 34, 0.35); border-radius: 2px;
+  }
+  #card p { margin: 0; font-size: 15px; line-height: 1.75; color: #3b3328; }
+
+  /* 控制条 */
+  #bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    padding: 12px 40px 14px;
+    background: linear-gradient(180deg, rgba(4,7,10,0) 0%, rgba(4,7,10,0.88) 40%);
+    display: flex; align-items: center; gap: 14px;
+  }
+  #bar input[type=range] { flex: 1; accent-color: var(--blood-bright); cursor: pointer; }
+  #bar .num { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+  #bar .num b { color: var(--ink); font-size: 15px; }
+  #bar button {
+    font-family: inherit; font-size: 13px; padding: 6px 16px;
+    background: rgba(193, 74, 44, 0.82); border: 1px solid rgba(232, 99, 61, 0.9);
+    border-radius: 2px; color: #fbf4e6; cursor: pointer;
+  }
+  #bar button:hover { background: var(--blood-bright); }
+
+  @media (max-width: 900px) {
+    .back { left: 16px; top: 14px; }
+    #march-head { top: 14px; }
+    #march-head h1 { font-size: 18px; }
+    #card { left: 14px; bottom: 78px; width: calc(100vw - 28px); padding: 14px 16px; }
+    #card h2 { font-size: 24px; }
+    #bar { padding: 8px 14px 10px; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="back" href="./index.html">← 四渡赤水</a>
+
+<div id="stage">
+  <div id="frame">
+    <img src="./data/march-relief.jpg" alt="长征走廊地形阴影图">
+    <svg id="route" viewBox="0 0 1500 1316" preserveAspectRatio="none" aria-hidden="true">
+      <polyline id="trail-ghost" fill="none" stroke="rgba(214,204,186,0.22)" stroke-width="2.2" stroke-dasharray="5 6"></polyline>
+      <polyline id="trail" fill="none" stroke="#e8633d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>
+      <circle id="head-dot" r="9" fill="#ffe8c8" stroke="#c14a2c" stroke-width="4"></circle>
+      <circle id="head-halo" r="20" fill="rgba(232,99,61,0.25)"></circle>
+      <text id="head-label" font-size="30" font-weight="700" fill="#fff4e0">
+        <tspan dy="0"></tspan>
+      </text>
+    </svg>
+  </div>
+</div>
+
+<div id="march-head">
+  <h1>长征全景</h1>
+  <p>一九三四年十月 — 一九三五年十月 · 瑞金 → 吴起镇</p>
+</div>
+
+<div id="card">
+  <div class="eyebrow" id="card-eyebrow"></div>
+  <h2 id="card-title"></h2>
+  <span class="elev" id="card-elev"></span>
+  <p id="card-note"></p>
+</div>
+
+<div id="bar">
+  <input id="slider" type="range" min="0" max="42" step="1" value="0" aria-label="行进到哪一站">
+  <span class="num"><b id="num">1</b> / 43 站</span>
+  <button id="play" type="button">下一站</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // 43 个站点，与 data/march-waypoints.json 的 x/y 一一对应。
+  var GUIDE = [
+    ['1934 年 10 月 10 日', '中央红军从瑞金出发，八万六千人踏上西去的路。'],
+    ['1934 年 10 月 17 日', '主力渡过于都河，开始突围。'],
+    ['1934 年 10 月下旬', '突破第一道封锁线。'],
+    ['1934 年 11 月上旬', '突破第二道封锁线。'],
+    ['1934 年 11 月中旬', '突破第三道封锁线。'],
+    ['1934 年 11 月 27 日', '湘江战役打响。'],
+    ['1934 年 12 月 1 日', '湘江战役结束，红军由八万六千余人锐减到三万余人。'],
+    ['1934 年 12 月 12 日', '通道会议，采纳毛泽东意见改向敌军力量薄弱的贵州前进。'],
+    ['1934 年 12 月 18 日', '黎平会议，正式放弃北上湘西的原计划。'],
+    ['1935 年 1 月 1 日', '猴场会议，王明「左」倾军事路线被否定。'],
+    ['1935 年 1 月 15 日', '遵义会议召开，重新确立毛泽东的军事指挥地位。'],
+    ['1935 年 1 月 19 日', '红军离开遵义，向北准备渡长江。'],
+    ['1935 年 2 月 25 日', '夺取娄山关。'],
+    ['1935 年 1 月 28 日', '土城青杠坡激战。'],
+    ['1935 年 1 月 29 日', '一渡赤水。'],
+    ['1935 年 2 月 9 日', '集结扎西，缩编十六个团。'],
+    ['1935 年 2 月下旬', '二渡赤水后，向黔西前进。'],
+    ['1935 年 4 月 8 日', '前锋逼近贵阳，佯攻贵阳，调出滇军。'],
+    ['1935 年 4 月中旬', '越过湘黔公路，向云南前进。'],
+    ['1935 年 4 月下旬', '进入云南，逼近昆明。'],
+    ['1935 年 4 月下旬', '兵临昆明城下，调出滇军主力。'],
+    ['1935 年 5 月初', '转向禄劝方向。'],
+    ['1935 年 5 月初', '向禄劝、皎平渡方向急进。'],
+    ['1935 年 5 月 3 日', '巧渡金沙江：从皎平渡渡过金沙江，甩开追兵。'],
+    ['1935 年 5 月 12 日', '会理会议。'],
+    ['1935 年 5 月中旬', '经德昌继续北上。'],
+    ['1935 年 5 月中旬', '过西昌，向大渡河方向挺进。'],
+    ['1935 年 5 月下旬', '进入冕宁。'],
+    ['1935 年 5 月 25 日', '强渡大渡河，十七勇士在安顺场强渡成功。'],
+    ['1935 年 5 月 29 日', '飞夺泸定桥，二十二名突击队员攀着铁索夺取桥头。'],
+    ['1935 年 6 月', '经康定，翻越雪山。'],
+    ['1935 年 6 月 12 日', '翻越夹金山。'],
+    ['1935 年 6 月', '抵达宝兴。'],
+    ['1935 年 6 月 12 日', '在懋功与红四方面军会师。'],
+    ['1935 年 6 月', '翻越梦笔山。'],
+    ['1935 年 7 月', '进驻卓克基。'],
+    ['1935 年 8 月', '抵达松潘、毛尔盖一线。'],
+    ['1935 年 8 月 20 日', '毛尔盖会议。'],
+    ['1935 年 9 月 17 日', '攻克腊子口，打开通往甘肃的大门。'],
+    ['1935 年 9 月 18 日', '抵达哈达铺，得知陕北有红军和根据地。'],
+    ['1935 年 9 月 27 日', '榜罗镇会议，决定把红军长征的落脚点放在陕北。'],
+    ['1935 年 10 月', '翻越六盘山，过会宁。'],
+    ['1935 年 10 月 19 日', '到达陕北吴起镇。'],
+  ];
+
+  var svg = document.getElementById('route');
+  var ghost = document.getElementById('trail-ghost');
+  var trail = document.getElementById('trail');
+  var dot = document.getElementById('head-dot');
+  var halo = document.getElementById('head-halo');
+  var label = document.getElementById('head-label').firstElementChild;
+  var slider = document.getElementById('slider');
+  var num = document.getElementById('num');
+  var cardEyebrow = document.getElementById('card-eyebrow');
+  var cardTitle = document.getElementById('card-title');
+  var cardElev = document.getElementById('card-elev');
+  var cardNote = document.getElementById('card-note');
+  var play = document.getElementById('play');
+
+  var W = 1500, H = 1316;
+  var stations = [];
+  var tc = null;
+  var timer = null;
+  var idx = 0;
+
+  function pointOf(w) { return [w.x * W, w.y * H]; }
+
+  function render(i) {
+    idx = i;
+    slider.value = String(i);
+    num.textContent = String(i + 1);
+    var s = stations[i];
+    var pts = [];
+    for (var k = 0; k <= i; k++) {
+      var p = pointOf(stations[k]);
+      pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+    }
+    trail.setAttribute('points', pts.join(' '));
+    var head = pointOf(s);
+    dot.setAttribute('cx', head[0]);
+    dot.setAttribute('cy', head[1]);
+    halo.setAttribute('cx', head[0]);
+    halo.setAttribute('cy', head[1]);
+    label.textContent = s.name;
+    label.setAttribute('x', head[0] + 26);
+    label.setAttribute('y', head[1] + 10);
+    cardEyebrow.textContent = '第 ' + (i + 1) + ' 站 · ' + (GUIDE[i] ? GUIDE[i][0] : '');
+    cardTitle.textContent = s.name;
+    cardElev.textContent = '海拔 ' + Math.round(s.elev) + ' 米';
+    cardNote.textContent = GUIDE[i] ? GUIDE[i][1] : '';
+  }
+
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; }
+    play.textContent = '下一站';
+  }
+
+  slider.addEventListener('input', function () {
+    stopPlay();
+    render(Number(slider.value));
+  });
+
+  play.addEventListener('click', function () {
+    if (idx >= stations.length - 1) {
+      stopPlay();
+      render(0);
+      return;
+    }
+    render(Math.min(stations.length - 1, idx + 1));
+  });
+
+  fetch('./data/march-waypoints.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      stations = data.waypoints;
+      var all = stations.map(function (w) {
+        var p = pointOf(w);
+        return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+      });
+      ghost.setAttribute('points', all.join(' '));
+      slider.max = String(stations.length - 1);
+      render(0);
+
+      // 滚轮也可以逐站前进
+      addEventListener('wheel', function (ev) {
+        if (Math.abs(ev.deltaY) < 8) return;
+        stopPlay();
+        if (ev.deltaY > 0) render(Math.min(stations.length - 1, idx + 1));
+        else render(Math.max(0, idx - 1));
+      }, { passive: true });
+
+      // 自动播放按钮（长按）
+      play.addEventListener('pointerdown', function () {
+        if (timer) return;
+        timer = setInterval(function () {
+          if (idx >= stations.length - 1) { stopPlay(); return; }
+          render(idx + 1);
+        }, 900);
+        play.textContent = '行进中…';
+      });
+      ['pointerup', 'pointerleave'].forEach(function (evt) {
+        play.addEventListener(evt, stopPlay);
+      });
+    });
+})();
+</script>
+</body>
+</html>
