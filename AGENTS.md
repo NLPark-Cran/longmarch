@@ -34,7 +34,11 @@ web/
   app/script.js      剧本：四幕、选项、揭晓
   app/play.js        剧本推进器
   app/journey.js     行进层
+  app/days.js        时间轴 26 个节点数据
+  app/timeline.js    底部 99 天时间轴条
   app/play.css       界面样式
+  postcards.html     微缩明信片页（四张水彩卡 + 三站旅程 + 集章册）
+  postcards/         四张水彩明信片图 01-04.jpg
   data/              烘焙好的地形贴图 + relief.json
   data/source/       源高程（不进 git，用 tools/fetch_terrain.py 重抓）
 tools/
@@ -76,7 +80,7 @@ docs/
 
 **递增版本号。** Ego 的 space 有磁盘缓存，服务端的 no-store 拦不住它。
 `index.html` 的 `?v=`、`main.js` 的 import、`play.js` 的 `script.js?v=`、`journey.js` 的 `history.js?v=` 必须一起加一，
-否则浏览器给的是旧模块，改动看起来没生效。当前 `?v=90`。
+否则浏览器给的是旧模块，改动看起来没生效。当前 `?v=91`。
 
 **跑一步记一步。** 每完成一个操作就更新 docs/log/ 当天的记录和 docs/STATE.md 的进度。
 记不住就写下来：做了什么、改了哪些文件、验证结果、下一个卡点。不要等一轮结束再补。
