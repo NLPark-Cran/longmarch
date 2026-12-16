@@ -2,7 +2,7 @@
 //
 // 选择不改变历史。它只是让玩家停在那一刻，替自己判断一次。
 
-import { SCRIPT } from './script.js?v=96';
+import { SCRIPT } from './script.js?v=99';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');

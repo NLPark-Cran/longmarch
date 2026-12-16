@@ -456,10 +456,20 @@ body.started #stamps { opacity: 1; }
   border-color: rgba(214, 204, 186, 0.5);
 }
 
+#cover .cover-nav,
+#landing .landing-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: center;
+}
+
+#cover .cover-nav { margin-top: 18px; }
+#landing .landing-nav { margin-top: 16px; }
+
 #cover .cover-link,
 #landing .landing-link {
   display: inline-block;
-  margin-left: 16px;
   font-size: 13px;
   color: var(--gold);
   text-decoration: none;

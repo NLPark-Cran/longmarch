@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app/play.css?v=96">
+<link rel="stylesheet" href="./app/play.css?v=99">
 </head>
 <body>
 
@@ -44,10 +44,12 @@
     <p class="cover-lede">一九三五年 · 川黔滇边</p>
     <p class="cover-line">三万余人，四十万敌军，四次渡过同一条河。</p>
     <button id="cover-start" type="button">开始</button>
-    <a class="cover-link" href="./postcards.html">微缩明信片</a>
-    <a class="cover-link" href="./march.html">长征全景</a>
-    <a class="cover-link" href="./zhejiang.html">浙江人</a>
-    <a class="cover-link" href="./today.html">今天的长征路</a>
+    <nav class="cover-nav">
+      <a class="cover-link" href="./postcards.html">微缩明信片</a>
+      <a class="cover-link" href="./march.html">长征全景</a>
+      <a class="cover-link" href="./zhejiang.html">浙江人</a>
+      <a class="cover-link" href="./today.html">今天的长征路</a>
+    </nav>
   </div>
 </div>
 
@@ -70,10 +72,12 @@
     <p>每一代人有每一代人的长征路。</p>
 
     <button id="landing-again" type="button">再走一遍</button>
-    <a class="landing-link" href="./postcards.html">去微缩明信片走走</a>
-    <a class="landing-link" href="./march.html">看长征全景</a>
-    <a class="landing-link" href="./zhejiang.html">浙江人</a>
-    <a class="landing-link" href="./today.html">今天的长征路</a>
+    <nav class="landing-nav">
+      <a class="landing-link" href="./postcards.html">去微缩明信片走走</a>
+      <a class="landing-link" href="./march.html">看长征全景</a>
+      <a class="landing-link" href="./zhejiang.html">浙江人</a>
+      <a class="landing-link" href="./today.html">今天的长征路</a>
+    </nav>
   </div>
 </div>
 
@@ -90,6 +94,6 @@ addEventListener('unhandledrejection', (event) => {
   window.__errors.push((reason && (reason.stack || reason.message) || String(reason)).slice(0, 800));
 });
 </script>
-<script type="module" src="./app/main.js?v=96"></script>
+<script type="module" src="./app/main.js?v=99"></script>
 </body>
 </html>

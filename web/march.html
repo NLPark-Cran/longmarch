@@ -9,7 +9,7 @@
     --ink: #efe8db; --ink-body: #ddd5c5; --dim: #a69e8f; --faint: #857e70;
     --rule: rgba(214, 204, 186, 0.14);
     --blood: #c14a2c; --blood-bright: #e8633d; --gold: #d8b36a;
-    --paper: #f8f0e1; --paper-ink: #2c2620; --paper-dim: #7c6a54;
+    --paper-ink: #2c2620; --paper-dim: #7c6a54;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -19,119 +19,151 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
+  body { display: flex; }
 
-  .back {
-    position: fixed; top: 26px; left: 40px; z-index: 60;
-    font-size: 13px; color: var(--faint);
+  /* 左栏：题头、站卡、提示。像一张作战简报 */
+  #side {
+    width: 392px; flex: none; height: 100%;
+    padding: 30px 32px 92px 44px;
+    display: flex; flex-direction: column;
+    position: relative; z-index: 30;
   }
+  .back { font-size: 13px; color: var(--faint); }
   .back:hover { color: var(--ink); }
 
-  #stage {
-    position: fixed; inset: 0;
-    display: flex; align-items: center; justify-content: center;
+  #march-head { margin-top: 30px; }
+  #march-head .kicker {
+    margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--blood-bright);
   }
-  #frame {
-    position: relative;
-    height: 100vh; aspect-ratio: 1500 / 1316;
-    max-width: 100vw;
-  }
-  #frame > img {
-    width: 100%; height: 100%; display: block; object-fit: cover;
-  }
-  svg#route {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-  }
+  #march-head h1 { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
+  #march-head p { margin: 12px 0 0; font-size: 13.5px; color: var(--dim); letter-spacing: 0.03em; line-height: 1.7; }
+  #march-head p b { color: var(--gold); font-weight: 700; }
 
-  #march-head {
-    position: fixed; top: 26px; left: 50%; transform: translateX(-50%);
-    z-index: 40; text-align: center; pointer-events: none;
-  }
-  #march-head h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; }
-  #march-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--dim); letter-spacing: 0.04em; }
+  .fill { flex: 1 1 auto; }
 
-  /* 纸卡 */
+  /* 站卡：沿用剧本面板的米黄纸色 */
   #card {
-    position: fixed; left: 40px; bottom: 92px; z-index: 50;
-    width: min(470px, calc(100vw - 80px));
-    padding: 20px 24px 16px;
+    position: relative;
+    padding: 20px 22px 18px 26px;
     background: linear-gradient(180deg, #f8f0e1 0%, #ede0c9 100%);
     color: var(--paper-ink);
     border: 1px solid rgba(96, 72, 46, 0.45);
     border-radius: 4px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.55);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  #card::before {
+    content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px;
+    background: var(--blood-bright); border-radius: 0 2px 2px 0;
   }
   #card .eyebrow {
-    font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: #a53c22;
-    margin-bottom: 4px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; color: #a53c22;
+    margin-bottom: 2px;
   }
-  #card h2 { margin: 0 0 10px; font-size: 32px; font-weight: 700; color: #1c1712; line-height: 1.25; }
+  #card h2 { margin: 0 0 9px; font-size: 34px; font-weight: 700; color: #1c1712; line-height: 1.2; }
+  #card .row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
   #card .elev {
-    display: inline-block; margin-bottom: 10px; padding: 2px 8px;
+    display: inline-block; padding: 1px 8px;
     font-size: 12px; font-weight: 700; color: #a53c22;
     border: 1px solid rgba(165, 60, 34, 0.35); border-radius: 2px;
+    font-variant-numeric: tabular-nums;
   }
+  #card .legs { font-size: 12px; color: var(--paper-dim); font-variant-numeric: tabular-nums; }
   #card p { margin: 0; font-size: 15px; line-height: 1.75; color: #3b3328; }
 
-  /* 控制条 */
+  #hint { margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: var(--faint); }
+
+  /* 右侧地形图 */
+  #map {
+    flex: 1 1 auto; position: relative; min-width: 0; height: 100%;
+    padding: 24px 36px 78px 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #frame { position: relative; flex: none; }
+  #frame > img { width: 100%; height: 100%; display: block; border: 1px solid rgba(214, 204, 186, 0.12); }
+  svg#route { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #head-label { font-family: inherit; paint-order: stroke; stroke: #04070a; stroke-width: 6px; stroke-linejoin: round; }
+
+  /* 底部控制条 */
   #bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-    padding: 12px 40px 14px;
-    background: linear-gradient(180deg, rgba(4,7,10,0) 0%, rgba(4,7,10,0.88) 40%);
-    display: flex; align-items: center; gap: 14px;
+    padding: 10px 44px 14px;
+    background: linear-gradient(180deg, rgba(4, 7, 10, 0) 0%, rgba(4, 7, 10, 0.9) 46%);
+    display: flex; align-items: center; gap: 16px;
   }
-  #bar input[type=range] { flex: 1; accent-color: var(--blood-bright); cursor: pointer; }
-  #bar .num { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+  #bar .year { font-size: 12px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  #bar input[type=range] { flex: 1; accent-color: var(--blood-bright); cursor: pointer; height: 20px; }
+  #bar .num { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; min-width: 72px; text-align: right; }
   #bar .num b { color: var(--ink); font-size: 15px; }
   #bar button {
-    font-family: inherit; font-size: 13px; padding: 6px 16px;
-    background: rgba(193, 74, 44, 0.82); border: 1px solid rgba(232, 99, 61, 0.9);
-    border-radius: 2px; color: #fbf4e6; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 500; padding: 8px 18px;
+    background: rgba(193, 74, 44, 0.88); border: 1px solid rgba(232, 99, 61, 0.9);
+    border-radius: 2px; color: #fbf4e6; cursor: pointer; letter-spacing: 0.03em;
   }
   #bar button:hover { background: var(--blood-bright); }
 
   @media (max-width: 900px) {
-    .back { left: 16px; top: 14px; }
-    #march-head { top: 14px; }
-    #march-head h1 { font-size: 18px; }
-    #card { left: 14px; bottom: 78px; width: calc(100vw - 28px); padding: 14px 16px; }
-    #card h2 { font-size: 24px; }
+    html, body { overflow: auto; height: auto; }
+    body { flex-direction: column; }
+    #side { width: 100%; height: auto; padding: 18px 18px 4px; }
+    #march-head { margin-top: 12px; }
+    #march-head h1 { font-size: 30px; }
+    .fill { display: none; }
+    #card { margin-top: 16px; }
+    #hint { display: none; }
+    #map { height: auto; padding: 16px 14px 74px; display: block; }
+    #frame { width: 100% !important; height: auto !important; }
+    #frame > img { height: auto; }
+    svg#route { aspect-ratio: 1500 / 1080; height: auto; }
     #bar { padding: 8px 14px 10px; gap: 8px; }
+    #bar .year { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<a class="back" href="./index.html">← 四渡赤水</a>
 
-<div id="stage">
+<div id="side">
+  <a class="back" href="./index.html">← 四渡赤水</a>
+
+  <div id="march-head">
+    <p class="kicker">一九三四 — 一九三五</p>
+    <h1>长征全景</h1>
+    <p>从江西瑞金到陕北吴起镇，<b>43 站</b>，二万五千里。</p>
+  </div>
+
+  <div class="fill"></div>
+
+  <div id="card">
+    <div class="eyebrow" id="card-eyebrow"></div>
+    <h2 id="card-title"></h2>
+    <div class="row">
+      <span class="elev" id="card-elev"></span>
+      <span class="legs" id="card-legs"></span>
+    </div>
+    <p id="card-note"></p>
+  </div>
+
+  <p id="hint">拖滑块、滚轮或按「下一站」，沿红线一站站往前走。</p>
+</div>
+
+<div id="map">
   <div id="frame">
     <img src="./data/march-relief.jpg" alt="长征走廊地形阴影图">
-    <svg id="route" viewBox="0 0 1500 1316" preserveAspectRatio="none" aria-hidden="true">
-      <polyline id="trail-ghost" fill="none" stroke="rgba(214,204,186,0.22)" stroke-width="2.2" stroke-dasharray="5 6"></polyline>
-      <polyline id="trail" fill="none" stroke="#e8633d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>
+    <svg id="route" viewBox="0 0 1500 1080" preserveAspectRatio="none" aria-hidden="true">
+      <polyline id="trail-ghost" fill="none" stroke="rgba(214,204,186,0.26)" stroke-width="2" stroke-dasharray="5 6"></polyline>
+      <polyline id="trail" fill="none" stroke="#e8633d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+      <circle id="head-halo" r="20" fill="rgba(232,99,61,0.22)"></circle>
       <circle id="head-dot" r="9" fill="#ffe8c8" stroke="#c14a2c" stroke-width="4"></circle>
-      <circle id="head-halo" r="20" fill="rgba(232,99,61,0.25)"></circle>
-      <text id="head-label" font-size="30" font-weight="700" fill="#fff4e0">
-        <tspan dy="0"></tspan>
-      </text>
+      <text id="head-label" font-size="30" font-weight="700" fill="#fff4e0"><tspan dy="0"></tspan></text>
     </svg>
   </div>
 </div>
 
-<div id="march-head">
-  <h1>长征全景</h1>
-  <p>一九三四年十月 — 一九三五年十月 · 瑞金 → 吴起镇</p>
-</div>
-
-<div id="card">
-  <div class="eyebrow" id="card-eyebrow"></div>
-  <h2 id="card-title"></h2>
-  <span class="elev" id="card-elev"></span>
-  <p id="card-note"></p>
-</div>
-
 <div id="bar">
+  <span class="year">1934</span>
   <input id="slider" type="range" min="0" max="42" step="1" value="0" aria-label="行进到哪一站">
+  <span class="year">1935</span>
   <span class="num"><b id="num">1</b> / 43 站</span>
   <button id="play" type="button">下一站</button>
 </div>
@@ -187,7 +219,6 @@
     ['1935 年 10 月 19 日', '到达陕北吴起镇。'],
   ];
 
-  var svg = document.getElementById('route');
   var ghost = document.getElementById('trail-ghost');
   var trail = document.getElementById('trail');
   var dot = document.getElementById('head-dot');
@@ -198,16 +229,29 @@
   var cardEyebrow = document.getElementById('card-eyebrow');
   var cardTitle = document.getElementById('card-title');
   var cardElev = document.getElementById('card-elev');
+  var cardLegs = document.getElementById('card-legs');
   var cardNote = document.getElementById('card-note');
   var play = document.getElementById('play');
+  var frame = document.getElementById('frame');
+  var mapPane = document.getElementById('map');
 
-  var W = 1500, H = 1316;
+  var W = 1500, H = 1080;
   var stations = [];
-  var tc = null;
   var timer = null;
   var idx = 0;
 
   function pointOf(w) { return [w.x * W, w.y * H]; }
+
+  function fitMap() {
+    if (innerWidth <= 900) return;
+    var availW = mapPane.clientWidth - 8 - 36;
+    var availH = mapPane.clientHeight - 24 - 78;
+    var ratio = W / H;
+    var w = availW, h = w / ratio;
+    if (h > availH) { h = availH; w = h * ratio; }
+    frame.style.width = Math.max(200, Math.floor(w)) + 'px';
+    frame.style.height = Math.max(144, Math.floor(h)) + 'px';
+  }
 
   function render(i) {
     idx = i;
@@ -226,11 +270,14 @@
     halo.setAttribute('cx', head[0]);
     halo.setAttribute('cy', head[1]);
     label.textContent = s.name;
-    label.setAttribute('x', head[0] + 26);
+    var flip = head[0] > W - 170;
+    label.setAttribute('x', flip ? head[0] - 26 : head[0] + 26);
     label.setAttribute('y', head[1] + 10);
+    label.setAttribute('text-anchor', flip ? 'end' : 'start');
     cardEyebrow.textContent = '第 ' + (i + 1) + ' 站 · ' + (GUIDE[i] ? GUIDE[i][0] : '');
     cardTitle.textContent = s.name;
     cardElev.textContent = '海拔 ' + Math.round(s.elev) + ' 米';
+    cardLegs.textContent = '全程 43 站';
     cardNote.textContent = GUIDE[i] ? GUIDE[i][1] : '';
   }
 
@@ -263,9 +310,10 @@
       });
       ghost.setAttribute('points', all.join(' '));
       slider.max = String(stations.length - 1);
+      fitMap();
       render(0);
+      addEventListener('resize', fitMap);
 
-      // 滚轮也可以逐站前进
       addEventListener('wheel', function (ev) {
         if (Math.abs(ev.deltaY) < 8) return;
         stopPlay();
@@ -273,7 +321,6 @@
         else render(Math.max(0, idx - 1));
       }, { passive: true });
 
-      // 自动播放按钮（长按）
       play.addEventListener('pointerdown', function () {
         if (timer) return;
         timer = setInterval(function () {

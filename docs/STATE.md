@@ -7,7 +7,7 @@
 
 # 当前进度
 
-更新于 2026-12-16 深夜 23:30。线上版本 `?v=96`（含 v97–v98 新页）。
+更新于 2026-12-16 深夜 23:45。线上版本 `?v=99`（v97–v98 新页 + v99 审美改版）。
 
 ## 线上状态
 
@@ -41,7 +41,7 @@
 
 ## 版本号与缓存
 
-Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 import 的文件后，`index.html` 的 `?v=` 与 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一。当前统一 `?v=96`。
+Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 import 的文件后，`index.html` 的 `?v=` 与 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一。当前统一 `?v=99`。
 
 ## 已知的新问题（待改）
 
