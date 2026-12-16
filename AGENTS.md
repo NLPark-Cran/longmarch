@@ -76,7 +76,7 @@ docs/
 
 **递增版本号。** Ego 的 space 有磁盘缓存，服务端的 no-store 拦不住它。
 `index.html` 的 `?v=`、`main.js` 的 import、`play.js` 的 `script.js?v=`、`journey.js` 的 `history.js?v=` 必须一起加一，
-否则浏览器给的是旧模块，改动看起来没生效。当前 `?v=88`。
+否则浏览器给的是旧模块，改动看起来没生效。当前 `?v=90`。
 
 **跑一步记一步。** 每完成一个操作就更新 docs/log/ 当天的记录和 docs/STATE.md 的进度。
 记不住就写下来：做了什么、改了哪些文件、验证结果、下一个卡点。不要等一轮结束再补。

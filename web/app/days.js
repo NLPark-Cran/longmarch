@@ -48,7 +48,7 @@ export const DAYS = [
     text: '红军留在川南，做出一副要北渡长江的架势。敌军主力果然向川南集中。' },
   { day: 80, date: '3 月 21 日', place: '二郎滩 → 太平渡', title: '四渡赤水', kind: 'crossing',
     text: '军委下令秘密、迅速折而东向。21 日晚至 22 日，全军从二郎滩、太平渡第四次东渡赤水。' },
-  { day: 84, date: '3 25 日', place: '贵阳', title: '蒋介石飞抵贵阳', kind: 'enemy',
+  { day: 84, date: '3 月 25 日', place: '贵阳', title: '蒋介石飞抵贵阳', kind: 'enemy',
     text: '蒋介石由重庆飞贵阳督战，急调滇军入黔增援。红军则早已掉头向南。' },
   { day: 88, date: '3 月 29 日', place: '乌江', title: '先头夺占乌江渡口', kind: 'crossing',
     text: '红军先头部队夺占乌江渡口，主力从大塘、江口、梯子岩准备南渡。' },

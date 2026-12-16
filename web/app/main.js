@@ -1,15 +1,15 @@
 // 地形渲染的主入口。WebGL2 只画地形，所有文字标注走一层 2D 画布叠在上面。
 // 覆盖层只保留四样东西：河道、行军路线、地名、渡口章。
 
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=89';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=89';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=90';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=90';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=89';
-import { initPlay, setMarchLookup } from './play.js?v=89';
-import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=89';
-import { initTimeline, syncTimeline } from './timeline.js?v=89';
+} from './history.js?v=90';
+import { initPlay, setMarchLookup } from './play.js?v=90';
+import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=90';
+import { initTimeline, syncTimeline } from './timeline.js?v=90';
 
 const canvas = document.getElementById('gl');
 const overlay = document.getElementById('overlay');
@@ -30,7 +30,7 @@ if (!gl) {
 
 // ------------------------------------------------------------ 数据
 
-const frame = await fetch('./data/relief.json?v=89').then((r) => r.json());
+const frame = await fetch('./data/relief.json?v=90').then((r) => r.json());
 
 const GW = frame.width;
 const GH = frame.height;
@@ -39,9 +39,9 @@ async function loadBitmap(url) {
   return createImageBitmap(await fetch(url).then((r) => r.blob()));
 }
 
-const heightImage = await loadBitmap('./data/relief-hi-height.png?v=89');
-const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=89');
-const aoImage = await loadBitmap('./data/relief-ao.png?v=89');
+const heightImage = await loadBitmap('./data/relief-hi-height.png?v=90');
+const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=90');
+const aoImage = await loadBitmap('./data/relief-ao.png?v=90');
 
 const heights = (() => {
   const offscreen = new OffscreenCanvas(GW, GH);

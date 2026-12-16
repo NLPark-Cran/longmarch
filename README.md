@@ -71,7 +71,7 @@ python tools/serve.py web 8780    # 起本地服务
 
 打开 <http://127.0.0.1:8780/>。
 
-改完代码必须递增版本号：`index.html` 里的 `?v=` 和 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一，否则 Ego 的 space 会给缓存，看起来像没生效。当前是 `?v=88`。
+改完代码必须递增版本号：`index.html` 里的 `?v=` 和 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一，否则 Ego 的 space 会给缓存，看起来像没生效。当前是 `?v=90`。
 
 ## 许可
 

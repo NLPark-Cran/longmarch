@@ -1,6 +1,6 @@
 // 时间轴层。99 天的骨架：滑动条拨到哪一天，地图就回到那一天；
-// 下面一行显示当天的事件，点「展开」列出全部 26 个节点，可以直接跳。
-import { DAYS, DAY_FIRST, DAY_LAST } from './days.js?v=87';
+// 下面显示当天的事件正文，点「全部节点」列出全部 26 个节点，可以直接跳。
+import { DAYS, DAY_FIRST, DAY_LAST } from './days.js?v=90';
 
 let currentDay = DAY_FIRST;
 let onJump = () => {};
@@ -64,12 +64,15 @@ export function setDay(day, jump) {
   if (readout) {
     if (event) {
       const isToday = event.day === clamped;
-      readout.innerHTML = `<span class="tl-date">${event.date}</span>
-        <span class="tl-title">${event.title}</span>
-        <span class="tl-place">${event.place}</span>`;
+      readout.innerHTML = `<div class="tl-readout-head">
+          <span class="tl-date">${event.date}</span>
+          <span class="tl-title">${event.title}</span>
+          <span class="tl-place">${event.place}</span>
+        </div>
+        <div class="tl-text">${event.text}</div>`;
       readout.classList.toggle('tl-today', isToday);
     } else {
-      readout.textContent = '1 月 1 日 · 遵义会议之前';
+      readout.innerHTML = '<div class="tl-text">1 月 1 日 · 遵义会议之前</div>';
     }
   }
   if (jump && onJump) onJump(clamped);
