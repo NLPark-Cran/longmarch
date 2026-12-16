@@ -7,11 +7,11 @@
 
 # 当前进度
 
-更新于 2026-12-16 上午 10:45。线上版本 `?v=86`。
+更新于 2026-12-16 中午 11:45。线上版本 `?v=88`。
 
 ## 线上状态
 
-<https://mil.tt2.li/>，版本号 `?v=86`，跑的是四幕剧本版（v85/v86 高光 + 扩写后），已验证：
+<https://mil.tt2.li/>，版本号 `?v=88`，跑的是四幕剧本版（v85/v86 高光 + 扩写，v87/v88 时间轴 + 明信片页），已验证：
 
 - 封面 → 一渡 → 二渡 → 三渡 → 四渡 → 落点页，四幕答对路径全线走通，无控制台报错
 - 选错分支：「如果当时…」+「真实历史上」两段式，照常推进
@@ -20,16 +20,20 @@
 - 四幕正文 bodyLen 315 / 224 / 162 / 212（原 40–90），strong 2/2/1/1，em 2/3/2/3；揭晓页 result 也走 rich
 - 行进层：选完光点沿该幕路线走 1.6 到 5 秒，走完才揭晓
 - 地形：1100×720 网格，高程 / 法线 / AO 三张 RGBA8 贴图，真实高程 181 到 2997 米
+- **时间轴**（v87 新增）：底部 99 天滑块 + 当天事件 readout + 「全部节点」抽屉（26 个节点）；`web/app/days.js` 存节点，`web/app/timeline.js` 管交互
+- **明信片页** `web/postcards.html`（v87 新增，单文件 20KB）：四张 4:3 Canvas 微缩明信片，各带 起风 / 落雨 / 入夜 / 移轴 四个开关；「走进」开全屏三站旅程，终点盖「x渡」邮戳；集章册 4 圆章；导出单文件 HTML
 - 标注：12 段行军路线（lane 偏移防重叠）、17 个地名、4 个渡口章，按天出现
-- 部署：`ship_site.py`（或断线的 `ship_site_retry.py`）只上传从 `main.js` 沿 import 可达的 7 个 js + `play.css`，共 15 个文件
+- 部署：`ship_site.py`（或断线的 `ship_site_retry.py`）只上传从 `main.js` 沿 import 可达的 7 个 js + `play.css` + `postcards.html`，共 18 个文件
 
 ## 版本号与缓存
 
-Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 import 的文件后，`index.html` 的 `?v=` 与 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一。当前统一 `?v=86`。
+Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 import 的文件后，`index.html` 的 `?v=` 与 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一。当前统一 `?v=88`。
 
 ## 已知的新问题（待改）
 
-- 第一幕 scrollHeight 668 / clientHeight 423：正文扩写后 520 宽的面板装不下，需要滚动才能读完。要么加宽面板到 600，要么把面板 max-height 放开，要么接受滚动
+- 第一幕 720 宽面板 scrollHeight 556 / clientHeight 347：正文扩写后还要滚动才读完。
+- `web/app/days.js` 26 个节点的 text 还没在页面展开（readout 只显示 date/title/place）
+- 明信片「走进」全屏层画布只是复画，没有三站间的镜头变化
 
 ## 这一轮做了什么（2026-12-16）
 

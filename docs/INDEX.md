@@ -39,6 +39,8 @@ STATE.md              无依赖，接手先读
 | [60-ops.md](60-ops.md) | 常驻服务、凭据、本机环境 | 登服务器 |
 | [70-agents.md](70-agents.md) | 各级 Agent 分工和工作指南 | 派任务之前 |
 | [80-workflow.md](80-workflow.md) | 从需求到上线的完整流程 | 开始新任务 |
+| [materials.md](materials.md) | 外部材料索引（观猹 23387 明信片、134 份 DESIGN.md） | 借鉴参考之前 |
+| [../DESIGN.md](../DESIGN.md) | 设计系统九板块：色板、字号层级、高光、Do/Don't | 改界面之前 |
 
 ## 写文档的规矩
 

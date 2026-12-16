@@ -107,10 +107,10 @@ body.started #stamps { opacity: 1; }
 #play {
   position: fixed;
   left: 56px;
-  bottom: 56px;
-  width: 520px;
+  bottom: 128px;
+  width: 720px;
   max-width: calc(100vw - 112px);
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 196px);
   overflow-y: auto;
   z-index: 25;
   display: none;
@@ -418,6 +418,20 @@ body.started #stamps { opacity: 1; }
   border-color: rgba(214, 204, 186, 0.5);
 }
 
+#cover .cover-link,
+#landing .landing-link {
+  display: inline-block;
+  margin-left: 16px;
+  font-size: 13px;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216, 179, 106, 0.45);
+  padding-bottom: 2px;
+}
+
+#cover .cover-link:hover,
+#landing .landing-link:hover { color: var(--ink); border-color: var(--ink); }
+
 /* 载入与失败。 */
 
 #loader {
@@ -446,7 +460,8 @@ body.started #stamps { opacity: 1; }
 @media (max-width: 900px) {
   #masthead { top: 20px; left: 22px; }
   #stamps { top: 18px; right: 22px; }
-  #play { left: 22px; right: 22px; bottom: 26px; width: auto; max-width: none; }
+  #play { left: 22px; right: 22px; bottom: 118px; width: auto; max-width: none; }
+  #timeline { left: 16px; right: 16px; }
   #cover { padding: 0 22px 56px; }
   #cover h1 { font-size: 42px; }
   #cover .cover-line { font-size: 14px; }
@@ -454,4 +469,147 @@ body.started #stamps { opacity: 1; }
   #landing h2 { font-size: 26px; }
   .figures { gap: 20px; flex-wrap: wrap; }
   .fig b { font-size: 26px; }
+}
+
+/* 时间轴：底部一条 99 天滑块 + 当天事件 + 全部节点抽屉 */
+
+#timeline {
+  position: fixed;
+  left: 56px;
+  right: 56px;
+  bottom: 16px;
+  z-index: 22;
+  background: rgba(6, 10, 12, 0.72);
+  border: 1px solid rgba(214, 204, 186, 0.12);
+  border-radius: 2px;
+  padding: 8px 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  font-size: 13px;
+  color: var(--ink-body);
+  backdrop-filter: blur(6px);
+}
+
+body.started #timeline { opacity: 1; pointer-events: auto; }
+body.ended #timeline { opacity: 0; pointer-events: none; }
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tl-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-slider {
+  flex: 1;
+  accent-color: var(--blood-bright);
+  cursor: pointer;
+}
+
+.tl-day {
+  font-size: 12px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 72px;
+  text-align: right;
+}
+
+.tl-day b {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tl-toggle {
+  background: rgba(193, 74, 44, 0.82);
+  border: 1px solid rgba(232, 99, 61, 0.9);
+  border-radius: 2px;
+  color: #fbf4e6;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.tl-toggle:hover { background: var(--blood-bright); }
+
+.tl-readout {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 20px;
+  color: var(--ink-dim);
+}
+
+.tl-readout.tl-today .tl-title { color: var(--ink); }
+
+.tl-readout .tl-date {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-readout .tl-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tl-readout .tl-place {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.tl-list {
+  max-height: 34vh;
+  overflow-y: auto;
+  margin-top: 8px;
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+.tl-list[hidden] { display: none; }
+
+.tl-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 6px;
+  background: none;
+  border: none;
+  border-radius: 2px;
+  color: var(--ink-body);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tl-item:hover { background: rgba(193, 74, 44, 0.16); }
+
+.tl-item-date {
+  font-size: 12px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+}
+
+.tl-item-title { font-weight: 700; color: var(--ink); }
+
+.tl-item-place {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-faint);
 }

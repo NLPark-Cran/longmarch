@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>四渡赤水 · 微缩明信片</title>
+<style>
+  :root {
+    --ink: #efe8db;
+    --ink-body: #ddd5c5;
+    --dim: #a69e8f;
+    --faint: #857e70;
+    --rule: rgba(214, 204, 186, 0.14);
+    --blood: #c14a2c;
+    --blood-bright: #e8633d;
+    --gold: #d8b36a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: #04070a;
+    color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  header { padding: 40px 56px 0; }
+  .back { font-size: 13px; color: var(--faint); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  h1 { margin: 16px 0 8px; font-size: 40px; font-weight: 700; letter-spacing: 0.01em; }
+  .lede { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-body); max-width: 760px; }
+  .lede b { color: var(--gold); font-weight: 700; }
+  main { padding: 28px 56px 80px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1240px; }
+  .card {
+    position: relative;
+    background: rgba(10, 14, 17, 0.72);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+  .card canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: #0a1014; }
+  .card-tag {
+    position: absolute; top: 10px; right: 12px;
+    font-size: 12px; color: rgba(239, 232, 219, 0.82);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  }
+  .card-body { padding: 14px 16px 16px; }
+  .card-body h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
+  .card-body .route { margin: 0 0 8px; font-size: 12px; color: var(--gold); font-weight: 700; }
+  .card-body p { margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: var(--ink-body); }
+  .toggles { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .toggles button, .enter {
+    font-family: inherit; font-size: 12px; padding: 4px 10px;
+    border-radius: 2px; border: 1px solid rgba(214, 204, 186, 0.22);
+    background: none; color: var(--dim); cursor: pointer;
+  }
+  .toggles button:hover { color: var(--ink); border-color: rgba(214, 204, 186, 0.5); }
+  .toggles button[aria-pressed="true"] { border-color: var(--blood-bright); color: var(--ink); background: rgba(193, 74, 44, 0.22); }
+  .enter { border-color: rgba(193, 74, 44, 0.55); color: #f0d6b8; }
+  .enter:hover { background: rgba(52, 22, 14, 0.8); }
+  .enter.collected { border-color: rgba(216, 179, 106, 0.7); color: var(--gold); }
+  .album { margin-top: 40px; max-width: 1240px; border-top: 1px solid var(--rule); padding-top: 20px; }
+  .album h2 { font-size: 22px; margin: 0 0 6px; }
+  .album p { margin: 0 0 14px; font-size: 14px; color: var(--dim); }
+  .album-stamps { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .album .stamp {
+    width: 64px; height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px dashed rgba(214, 204, 186, 0.25); border-radius: 50%;
+    font-size: 13px; font-weight: 700; color: rgba(214, 204, 186, 0.28);
+  }
+  .album .stamp.got { border: 2px solid var(--blood); color: #f8efe2; background: rgba(193, 74, 44, 0.85); }
+  .album .hint { font-size: 13px; color: var(--faint); }
+  .export {
+    margin-top: 24px; font-family: inherit; font-size: 13px; padding: 8px 16px;
+    border-radius: 2px; border: 1px solid rgba(214, 204, 186, 0.3);
+    background: none; color: var(--dim); cursor: pointer;
+  }
+  .export:hover { color: var(--ink); border-color: rgba(214, 204, 186, 0.55); }
+  #journey {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(4, 7, 10, 0.94);
+    display: none; flex-direction: column;
+  }
+  #journey.open { display: flex; }
+  .j-top { display: flex; justify-content: space-between; align-items: center; padding: 20px 56px; }
+  .j-title { font-size: 20px; font-weight: 700; }
+  .j-close { background: none; border: 1px solid rgba(214, 204, 186, 0.28); color: var(--dim); padding: 4px 12px; font-family: inherit; font-size: 13px; cursor: pointer; }
+  .j-stage { flex: 1; position: relative; overflow: hidden; margin: 0 56px; border: 1px solid var(--rule); min-height: 200px; }
+  .j-stage canvas { width: 100%; height: 100%; display: block; }
+  .j-bottom { padding: 18px 56px 28px; }
+  .j-steps { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .j-step-chip { font-size: 12px; color: var(--dim); padding: 3px 10px; border: 1px solid var(--rule); border-radius: 2px; }
+  .j-step-chip.now { border-color: var(--blood-bright); color: var(--ink); }
+  .j-step-chip.done { color: var(--gold); border-color: rgba(216, 179, 106, 0.5); }
+  .j-text-title { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+  .j-text-body { font-size: 16px; line-height: 1.75; color: var(--ink-body); margin: 0 0 16px; max-width: 820px; }
+  .j-next { font-family: inherit; font-size: 14px; padding: 8px 22px; border-radius: 2px; border: 1px solid rgba(193, 74, 44, 0.6); background: rgba(193, 74, 44, 0.3); color: #f0d6b8; cursor: pointer; }
+  .j-next:hover { background: rgba(193, 74, 44, 0.55); }
+  @media (max-width: 900px) {
+    header { padding: 24px 22px 0; }
+    main { padding: 20px 22px 60px; }
+    .grid { grid-template-columns: 1fr; }
+    .j-top, .j-bottom { padding-left: 22px; padding-right: 22px; }
+    .j-stage { margin: 0 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="./index.html">← 回到四渡赤水</a>
+  <h1>微缩明信片</h1>
+  <p class="lede">四张能走进去的明信片。点<b>走进</b>，沿三站走到终点，会在集章册里盖上一枚邮戳。<br>每张都能切 起风 / 落雨 / 入夜 / 移轴。</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <section class="album" aria-label="集章册">
+    <h2>集章册</h2>
+    <p>已盖戳 <b id="album-count">0</b> / 4。四枚集齐，这套明信片就走完了。</p>
+    <div class="album-stamps" id="album-stamps">
+      <div class="stamp" data-id="1">一渡</div>
+      <div class="stamp" data-id="2">二渡</div>
+      <div class="stamp" data-id="3">三渡</div>
+      <div class="stamp" data-id="4">四渡</div>
+      <span class="hint" id="album-hint">在每张明信片里走完三站，就能拿到对应的邮戳。</span>
+    </div>
+    <button class="export" id="export" type="button">导出单文件 HTML</button>
+  </section>
+</main>
+
+<div id="journey" aria-hidden="true">
+  <div class="j-top">
+    <div class="j-title" id="j-title"></div>
+    <button class="j-close" id="j-close" type="button">关闭</button>
+  </div>
+  <div class="j-stage"><canvas id="j-canvas" width="1200" height="675"></canvas></div>
+  <div class="j-bottom">
+    <div class="j-steps" id="j-steps"></div>
+    <div class="j-text-title" id="j-text-title"></div>
+    <p class="j-text-body" id="j-text-body"></p>
+    <button class="j-next" id="j-next" type="button">继续走</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CARDS = [
+    {
+      id: 1, mark: '一', title: '把计划放下', route: '土城 → 元厚 · 1935 年 1 月 29 日',
+      blurb: '青杠坡打得比预想的硬。拂晓前，全军从土城一线西渡赤水，北渡长江的计划就此放下。',
+      seed: 11, river: 0.42,
+      stations: [
+        { t: '第一站 · 青杠坡', b: '1 月 28 日拂晓到午后。川军郭勋祺旅越打越多，阵地反复易手。军委午后下令撤出战斗。' },
+        { t: '第二站 · 土城渡口', b: '1 月 29 日凌晨三时，军委下令脱离接触。拂晓前部队从猿猴场、土城一线西渡赤水河。' },
+        { t: '第三站 · 元厚', b: '过河之后一路向西。北渡长江的计划就此放弃，全军转入川南。这是三个月里的第一次渡河。' }
+      ]
+    },
+    {
+      id: 2, mark: '二', title: '掉头', route: '扎西 → 太平渡 · 1935 年 2 月 18 日',
+      blurb: '在扎西停了五天，缩编为十六个团。掉头向东，从太平渡、二郎滩再过赤水。',
+      seed: 23, river: 0.58,
+      stations: [
+        { t: '第一站 · 扎西', b: '2 月 9 日前后各部到齐。2 月 10 日军委发布缩编命令：全军除干部团外编成十六个团，机关和重装备精简。' },
+        { t: '第二站 · 太平渡', b: '2 月 18 日至 20 日，全军从太平渡、二郎滩东渡赤水。敌军主力还在川南扑空。' },
+        { t: '第三站 · 回黔北', b: '接着是娄山关，再占遵义。遵义战役五天，歼敌两个师又八个团，是长征以来最大的一次胜仗。' }
+      ]
+    },
+    {
+      id: 3, mark: '三', title: '让敌人看见', route: '茅台渡口 · 1935 年 3 月 16 日',
+      blurb: '茅台渡口架起浮桥。军委的命令让人摸不着头脑：大张旗鼓地过河，故意让敌人的侦察机看见。',
+      seed: 37, river: 0.5,
+      stations: [
+        { t: '第一站 · 鲁班场', b: '3 月 15 日在鲁班场碰上中央军周浑元部，一天没有打下来。部队随即西移，到了茅台。' },
+        { t: '第二站 · 茅台渡口', b: '3 月 16 日下午，茅台渡口架起浮桥。16 日晚至 17 日上午，全军从茅台西渡赤水。' },
+        { t: '第三站 · 示形于西', b: '过了河又不动，等着敌军主力往川南堵。他们要的就是让敌人看见。' }
+      ]
+    },
+    {
+      id: 4, mark: '四', title: '第四次过河', route: '二郎滩 → 太平渡 · 1935 年 3 月 21 日',
+      blurb: '敌人主力真的被调去了川南。军委下令：秘密、迅速、坚决，出敌不备，折而东向。',
+      seed: 53, river: 0.62,
+      stations: [
+        { t: '第一站 · 川南隐伏', b: '红军留在川南做出一副北渡长江的架势，敌军主力果然向川南集中。' },
+        { t: '第二站 · 再渡赤水', b: '3 月 21 日晚至 22 日，全军从二郎滩、太平渡第四次东渡赤水河。' },
+        { t: '第三站 · 南渡乌江', b: '3 月 29 日先头夺占渡口，主力南渡乌江。4 月 8 日前沿逼近贵阳城外。' }
+      ]
+    }
+  ];
+
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function drawCard(canvas, card, mode, t) {
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    if (mode.night) { sky.addColorStop(0, '#07101c'); sky.addColorStop(1, '#12202c'); }
+    else { sky.addColorStop(0, '#1a2a33'); sky.addColorStop(0.6, '#2e3d3c'); sky.addColorStop(1, '#4a4436'); }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    var layers = [
+      { seed: card.seed + 1, base: 0.44, amp: 0.16, color: mode.night ? '#101d28' : '#1d2c31' },
+      { seed: card.seed + 2, base: 0.54, amp: 0.13, color: mode.night ? '#152534' : '#253a3c' },
+      { seed: card.seed + 3, base: 0.64, amp: 0.10, color: mode.night ? '#1a2c3a' : '#2f4643' }
+    ];
+    for (var li = 0; li < layers.length; li++) {
+      var L = layers[li];
+      var r = rng(L.seed);
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      var step = W / 14;
+      for (var x = 0; x <= W; x += step) {
+        var y = L.base + (r() - 0.5) * L.amp * 2;
+        ctx.lineTo(x, y * H);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fillStyle = L.color;
+      ctx.fill();
+    }
+
+    var riverY = card.river * H;
+    var g2 = ctx.createLinearGradient(0, riverY, 0, H);
+    g2.addColorStop(0, mode.night ? 'rgba(30,70,90,0.85)' : 'rgba(70,120,130,0.85)');
+    g2.addColorStop(1, mode.night ? 'rgba(8,20,30,0.9)' : 'rgba(20,40,46,0.9)');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.ellipse(W * 0.5, riverY + H * 0.16, W * 0.46, H * 0.16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(232,99,61,0.9)';
+    ctx.lineWidth = Math.max(2, W / 300);
+    var pts = [[0.28, 0.62], [0.5, 0.55], [0.72, 0.58]];
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0] * W, pts[0][1] * H);
+    ctx.lineTo(pts[1][0] * W, pts[1][1] * H);
+    ctx.lineTo(pts[2][0] * W, pts[2][1] * H);
+    ctx.stroke();
+    for (var i = 0; i < pts.length; i++) {
+      ctx.beginPath();
+      ctx.arc(pts[i][0] * W, pts[i][1] * H, Math.max(4, W / 140), 0, Math.PI * 2);
+      ctx.fillStyle = '#f4dece';
+      ctx.fill();
+    }
+
+    if (mode.wind) {
+      ctx.strokeStyle = 'rgba(239,232,219,0.35)';
+      ctx.lineWidth = Math.max(1, W / 500);
+      var rw = rng(Math.floor(t * 0.05) + card.seed);
+      for (var w = 0; w < 14; w++) {
+        var wx = ((rw() * 1.2 + (t * 0.00008) * (0.5 + rw())) % 1.2 - 0.1) * W;
+        var wy = rw() * H * 0.7;
+        var wl = (20 + rw() * 60) * (W / 1200);
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.lineTo(wx + wl, wy + Math.sin(t * 0.002 + w) * 6);
+        ctx.stroke();
+      }
+    }
+
+    if (mode.rain) {
+      ctx.strokeStyle = 'rgba(180,210,230,0.30)';
+      ctx.lineWidth = Math.max(1, W / 600);
+      var rr = rng(Math.floor(t * 0.08) + card.seed * 3);
+      for (var d = 0; d < 90; d++) {
+        var rx = rr() * W;
+        var ry = (rr() * H + t * 0.5 * (0.6 + rr())) % H;
+        var rl = (8 + rr() * 20) * (W / 1200);
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - rl * 0.35, ry + rl);
+        ctx.stroke();
+      }
+    }
+
+    if (mode.night) {
+      ctx.beginPath();
+      ctx.arc(W * 0.82, H * 0.18, W * 0.035, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(239,232,219,0.85)';
+      ctx.fill();
+    }
+
+    if (mode.tilt) {
+      var band = ctx.createLinearGradient(0, 0, 0, H);
+      band.addColorStop(0, 'rgba(4,7,10,0.85)');
+      band.addColorStop(0.28, 'rgba(4,7,10,0)');
+      band.addColorStop(0.72, 'rgba(4,7,10,0)');
+      band.addColorStop(1, 'rgba(4,7,10,0.85)');
+      ctx.fillStyle = band;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  var DEFAULT_MODE = { wind: false, rain: false, night: false, tilt: true };
+  var modes = {};
+  var collected = [];
+  try {
+    if (Array.isArray(window.__COLLECTED__)) collected = window.__COLLECTED__.slice();
+  } catch (e) {}
+  try {
+    var ls = localStorage.getItem('sidu-postcards-collected');
+    if (ls && collected.length === 0) {
+      var arr = JSON.parse(ls);
+      if (Array.isArray(arr)) collected = arr;
+    }
+  } catch (e) {}
+
+  function saveCollected() {
+    try { localStorage.setItem('sidu-postcards-collected', JSON.stringify(collected)); } catch (e) {}
+  }
+
+  var cards = [];
+  var grid = document.getElementById('grid');
+
+  function renderAlbum() {
+    var count = document.getElementById('album-count');
+    if (count) count.textContent = String(collected.length);
+    var stamps = document.querySelectorAll('#album-stamps .stamp');
+    for (var i = 0; i < stamps.length; i++) {
+      var id = Number(stamps[i].getAttribute('data-id'));
+      if (collected.indexOf(id) !== -1) stamps[i].classList.add('got');
+    }
+    for (var j = 0; j < cards.length; j++) {
+      if (collected.indexOf(cards[j].card.id) !== -1) cards[j].enter.classList.add('collected');
+    }
+  }
+
+  function makeCard(card) {
+    var el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML =
+      '<canvas width="800" height="600"></canvas>' +
+      '<span class="card-tag">第 ' + card.mark + ' 渡</span>' +
+      '<div class="card-body">' +
+      '<h2>' + card.title + '</h2>' +
+      '<p class="route">' + card.route + '</p>' +
+      '<p>' + card.blurb + '</p>' +
+      '<div class="toggles">' +
+      '<button type="button" data-act="wind" aria-pressed="false">起风</button>' +
+      '<button type="button" data-act="rain" aria-pressed="false">落雨</button>' +
+      '<button type="button" data-act="night" aria-pressed="false">入夜</button>' +
+      '<button type="button" data-act="tilt" aria-pressed="true">移轴</button>' +
+      '</div>' +
+      '<button class="enter" type="button">走进</button>' +
+      '</div>';
+    grid.appendChild(el);
+
+    var canvas = el.querySelector('canvas');
+    var enterBtn = el.querySelector('.enter');
+    var mode = modes[card.id] || (modes[card.id] = Object.assign({}, DEFAULT_MODE));
+
+    el.querySelectorAll('.toggles button').forEach(function (b) {
+      var act = b.getAttribute('data-act');
+      b.addEventListener('click', function () {
+        mode[act] = !mode[act];
+        b.setAttribute('aria-pressed', String(mode[act]));
+      });
+    });
+    enterBtn.addEventListener('click', function () { openJourney(card); });
+
+    cards.push({ card: card, canvas: canvas, enter: enterBtn, mode: mode });
+  }
+
+  for (var ci = 0; ci < CARDS.length; ci++) makeCard(CARDS[ci]);
+  renderAlbum();
+
+  var lastTick = 0;
+  function tick(now) {
+    if (now - lastTick > 40) {
+      lastTick = now;
+      for (var i = 0; i < cards.length; i++) {
+        drawCard(cards[i].canvas, cards[i].card, cards[i].mode, now);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  var journey = document.getElementById('journey');
+  var jCanvas = document.getElementById('j-canvas');
+  var jTitleEl = document.getElementById('j-title');
+  var jSteps = document.getElementById('j-steps');
+  var jTextTitle = document.getElementById('j-text-title');
+  var jTextBody = document.getElementById('j-text-body');
+  var jNext = document.getElementById('j-next');
+  var jClose = document.getElementById('j-close');
+  var active = { card: null, station: 0, done: false };
+
+  function renderJourney() {
+    if (!active.card) return;
+    var card = active.card;
+    var st = card.stations[active.station];
+    jSteps.innerHTML = '';
+    card.stations.forEach(function (s, i) {
+      var chip = document.createElement('span');
+      chip.className = 'j-step-chip' + (i === active.station ? ' now' : (i < active.station || active.done ? ' done' : ''));
+      chip.textContent = s.t;
+      jSteps.appendChild(chip);
+    });
+    jTextTitle.textContent = active.done ? '终点 · 邮戳' : st.t;
+    jTextBody.textContent = active.done
+      ? '走完了「' + card.title + '」。这枚「' + card.mark + '渡」邮戳已盖进集章册。'
+      : st.b;
+    jNext.textContent = active.done ? '合上明信片' : (active.station >= card.stations.length - 1 ? '盖邮戳' : '继续走');
+  }
+
+  function openJourney(card) {
+    active.card = card;
+    active.station = 0;
+    active.done = false;
+    jTitleEl.textContent = card.title + ' · ' + card.route;
+    journey.classList.add('open');
+    journey.setAttribute('aria-hidden', 'false');
+    renderJourney();
+  }
+
+  function closeJourney() {
+    journey.classList.remove('open');
+    journey.setAttribute('aria-hidden', 'true');
+    active.card = null;
+  }
+
+  jClose.addEventListener('click', closeJourney);
+
+  jNext.addEventListener('click', function () {
+    if (!active.card) return;
+    if (active.done) { closeJourney(); return; }
+    if (active.station < active.card.stations.length - 1) {
+      active.station += 1;
+      renderJourney();
+      return;
+    }
+    active.done = true;
+    if (collected.indexOf(active.card.id) === -1) {
+      collected.push(active.card.id);
+      saveCollected();
+      renderAlbum();
+    }
+    renderJourney();
+  });
+
+  var jLast = 0;
+  function jTick(now) {
+    if (active.card && journey.classList.contains('open') && now - jLast > 40) {
+      jLast = now;
+      drawCard(jCanvas, active.card, modes[active.card.id] || DEFAULT_MODE, now);
+    }
+    requestAnimationFrame(jTick);
+  }
+  requestAnimationFrame(jTick);
+
+  document.getElementById('export').addEventListener('click', function () {
+    var clone = document.documentElement.cloneNode(true);
+    var inject = document.createElement('script');
+    inject.textContent = 'window.__COLLECTED__ = ' + JSON.stringify(collected) + ';';
+    clone.querySelector('head').insertBefore(inject, clone.querySelector('head').firstChild);
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sidu-postcards.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+})();
+</script>
+</body>
+</html>
