@@ -7,24 +7,29 @@
 
 # 当前进度
 
-更新于 2026-12-16 上午。
+更新于 2026-12-16 上午 10:45。线上版本 `?v=86`。
 
 ## 线上状态
 
-<https://mil.tt2.li/>，版本号 `?v=84`，跑的是四幕剧本版，已验证：
+<https://mil.tt2.li/>，版本号 `?v=86`，跑的是四幕剧本版（v85/v86 高光 + 扩写后），已验证：
 
 - 封面 → 一渡 → 二渡 → 三渡 → 四渡 → 落点页，四幕答对路径全线走通，无控制台报错
 - 选错分支：「如果当时…」+「真实历史上」两段式，照常推进
 - 四枚渡口章（右上角）逐幕点亮
-- 第二幕三个选项的面板不再溢出：scrollHeight 418 = clientHeight 418
+- 面板字号按 DESIGN.md：标题 19、正文 16 / 行高 1.75 提亮到 `--ink-body`；高光 `strong` 700 米白、`em` 700 金
+- 四幕正文 bodyLen 315 / 224 / 162 / 212（原 40–90），strong 2/2/1/1，em 2/3/2/3；揭晓页 result 也走 rich
 - 行进层：选完光点沿该幕路线走 1.6 到 5 秒，走完才揭晓
 - 地形：1100×720 网格，高程 / 法线 / AO 三张 RGBA8 贴图，真实高程 181 到 2997 米
 - 标注：12 段行军路线（lane 偏移防重叠）、17 个地名、4 个渡口章，按天出现
-- 部署：`ship_site.py` 只上传从 `main.js` 沿 import 可达的 7 个 js + `play.css`，共 13 个文件
+- 部署：`ship_site.py`（或断线的 `ship_site_retry.py`）只上传从 `main.js` 沿 import 可达的 7 个 js + `play.css`，共 15 个文件
 
 ## 版本号与缓存
 
-Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 import 的文件后，`index.html` 的 `?v=` 与 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一。当前统一 `?v=84`。
+Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 import 的文件后，`index.html` 的 `?v=` 与 `main.js`、`play.js`、`journey.js` 里的 import 查询串一起加一。当前统一 `?v=86`。
+
+## 已知的新问题（待改）
+
+- 第一幕 scrollHeight 668 / clientHeight 423：正文扩写后 520 宽的面板装不下，需要滚动才能读完。要么加宽面板到 600，要么把面板 max-height 放开，要么接受滚动
 
 ## 这一轮做了什么（2026-12-16）
 
@@ -32,6 +37,12 @@ Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 im
 2. **面板尺寸**：`#play-foot` 的 margin-top 16→12、padding-top 12→10，第二幕三选项 424/423 的 1px 溢出归零（418/418）。
 3. **部署去重**：`ship_site.py` 由「扫描 web/app 全部 js/css」改为「从 main.js 沿 import 收集可达模块」，只传 7 个 js + play.css；60 个早期实验模块不再上传。
 4. **文档同步**：README 改为四幕版描述，STATE 重写。
+5. **git 历史身份修正**：98 个 commit 全部用 git-filter-repo 改成 `NLPark-Cran <crina@tt2.li>` 并强推；本地 user.name/email 已设；备份 `C:\lm\longmarch-before-rewrite.bundle`。
+6. **读了两篇 crina 点名的材料**：观猹 23387 微缩明信片、微信 134 份 DESIGN.md。记录在 [materials.md](materials.md)。
+7. **DESIGN.md 落地**（根目录，九板块）：正文 16px 提亮、五级字号 68/30/19/16/12、`<strong>` 700 + `--gold` 数字做高光。
+8. **ask_user 三轮对齐**（09:50）：内容要「时间轴骨架 + 四幕深读」两条都要并借鉴明信片；明信片要主线发章 + 独立页四张；高光按 DESIGN.md 重定规范。
+9. **Ego space 收拾**：把当晚开的 3 个 agent space finish 掉；约定一个任务一个 space、多页 newPage、结束 finish。
+10. **AGENTS.md / docs/70-agents.md 重写**：加入「做一步记一步」、不要再截断式补丁、提交身份、Ego space 复用。
 
 ## 上一轮已完成（2026-12-15）
 
