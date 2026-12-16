@@ -7,7 +7,7 @@
 
 # 当前进度
 
-更新于 2026-12-16 中午 11:45。线上版本 `?v=91`。
+更新于 2026-12-16 下午 15:10。线上版本 `?v=91`。
 
 ## 线上状态
 
@@ -21,9 +21,12 @@
 - 行进层：选完光点沿该幕路线走 1.6 到 5 秒，走完才揭晓
 - 地形：1100×720 网格，高程 / 法线 / AO 三张 RGBA8 贴图，真实高程 181 到 2997 米
 - **时间轴**（v87 新增）：底部 99 天滑块 + 当天事件 readout + 「全部节点」抽屉（26 个节点）；`web/app/days.js` 存节点，`web/app/timeline.js` 管交互
-- **明信片页** `web/postcards.html`（v87 新增，单文件 20KB）：四张 4:3 Canvas 微缩明信片，各带 起风 / 落雨 / 入夜 / 移轴 四个开关；「走进」开全屏三站旅程，终点盖「x渡」邮戳；集章册 4 圆章；导出单文件 HTML
+- **明信片页** `web/postcards.html`（v89 水彩版）：四张 1280×853 水彩微缩明信片（`web/postcards/01–04.jpg`），各带 起风 / 落雨 / 入夜 / 移轴 四个开关；「走进」开全屏三站旅程（水彩图 scale+translate 镜头推近），终点盖「x渡」邮戳；集章册 4 圆章；导出单文件 HTML。封面 `#cover` 也铺了 01.jpg 水彩底图
 - 标注：12 段行军路线（lane 偏移防重叠）、17 个地名、4 个渡口章，按天出现
-- 部署：`ship_site.py`（或断线的 `ship_site_retry.py`）只上传从 `main.js` 沿 import 可达的 7 个 js + `play.css` + `postcards.html`，共 18 个文件
+- 部署：`ship_site_retry.py`（断线重试版）上传 22 个文件：index / postcards.html / 9 个 js + play.css / 4 张 postcards 图 / 6 个 data 文件
+- **时间轴正文**（v90）：readout 显示当前节点的日期+标题+地点+正文（`timeline.js` 的 `.tl-readout-head` + `.tl-text`），「全部节点」抽屉 26 条
+- **面板**（v90）：宽 820、max-height calc(100vh − 150px)，在 1695×931 视口第一幕 528/528 零滚动
+- **遗留模块归档**（v91）：`web/app` 里 61 个早期实验文件移到 `docs/archive/legacy-web-app/`，`web/app` 只剩 10 个线上文件
 
 ## 版本号与缓存
 
@@ -31,9 +34,10 @@ Ego 的 space 有磁盘缓存，服务端 `no-store` 拦不住。改任何被 im
 
 ## 已知的新问题（待改）
 
-- 第一幕 720 宽面板 scrollHeight 556 / clientHeight 347：正文扩写后还要滚动才读完。
-- `web/app/days.js` 26 个节点的 text 还没在页面展开（readout 只显示 date/title/place）
-- 明信片「走进」全屏层画布只是复画，没有三站间的镜头变化
+- `days.js` 的 26 个节点里 day66 / 77 / 84 的 title/text 属于推测口吻，出处还没逐条标来源
+- 明信片「走进」三站镜头推近已做（spots/zooms），每站还没有专属动效（水波、人流）
+- 音效 / 配乐仍没有
+- 高度很矮的视口（<900px 高）下第一幕可能还需要轻微滚动
 
 ## 这一轮做了什么（2026-12-16）
 
