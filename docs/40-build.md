@@ -4,6 +4,18 @@
 
 # 构建与本地预览
 
+> **现状（2026-12-16）**：线上是纯 WebGL2，没有编译步骤。改完 `web/` 下文件直接部署：`python C:/lm/ship_site.py`。
+> 下面从「装 MoonBit」到「工程结构」是 2026-12-10 到 12-11 MoonBit 阶段留下的记录，已不用于当前线上；**当前有效的内容在文末「WebGL2 阶段的坑（2026-12-14 补）」一节**。
+
+## 当前构建（WebGL2）
+
+没有编译。`web/index.html` 直接加载 `web/app/main.js`，所有模块原生 ES module。
+唯一要记的是版本号：改完代码把 `index.html` 里的 `?v=` 和模块 import 的 `?v=` 一起加一（当前是 84），否则 Ego 的 space 缓存会给旧文件。
+
+本地预览：`python tools/serve.py web 8780`；部署：`python C:/lm/ship_site.py`（只上传从 main.js 沿 import 可达的模块）。
+
+## MoonBit 阶段（已废弃）
+
 ## 装 MoonBit
 
 工具链需要 git，本机 git 2.56.1 已装。

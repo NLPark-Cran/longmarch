@@ -3,357 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>四渡赤水 · 一九三五</title>
-<meta name="description" content="以真实地形还原一九三五年红军四渡赤水的行军路线，逐日推进，可暂停、可回看。">
+<title>四渡赤水</title>
+<meta name="description" content="以真实地形还原一九三五年红军四渡赤水的行军路线。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #f2ece0;
-    --dim: #9a9284;
-    --faint: #6a6458;
-    --rule: rgba(214, 204, 186, 0.16);
-    --blood: #c14a2c;
-    --panel: rgba(8, 12, 14, 0.62);
-  }
-
-  * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    height: 100%;
-    background: #04070a;
-    color: var(--ink);
-    overflow: hidden;
-    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  canvas {
-    position: fixed;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  #overlay { pointer-events: none; }
-
-  /* ---------------------------------------------------------- 加载 */
-
-  #loader {
-    position: fixed;
-    inset: 0;
-    background: #04070a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 90;
-    transition: opacity 0.7s ease;
-  }
-
-  #loader span {
-    font-size: 11px;
-    letter-spacing: 0.7em;
-    color: var(--faint);
-    text-indent: 0.7em;
-  }
-
-  /* ---------------------------------------------------------- 顶部 */
-
-  #masthead {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 42px 56px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    pointer-events: none;
-    z-index: 20;
-  }
-
-  #masthead .name {
-    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
-    font-weight: 700;
-    font-size: 40px;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
-  }
-
-  #masthead .lede {
-    margin-top: 12px;
-    font-size: 12px;
-    letter-spacing: 0;
-    color: var(--dim);
-    font-weight: 500;
-  }
-
-  #masthead .meta {
-    text-align: right;
-    font-size: 10.5px;
-    letter-spacing: 0.22em;
-    color: var(--faint);
-    line-height: 2.1;
-    padding-top: 48px;
-  }
-
-  #masthead .meta b {
-    display: block;
-    color: var(--dim);
-    font-weight: 500;
-  }
-
-  /* ---------------------------------------------------------- 左侧战况 */
-
-  /* 文字区垫一层暗角：左边压暗，向右淡出，地形在字后面自然退下去。 */
-  #scrim {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    background:
-      linear-gradient(90deg, rgba(4,7,10,0.90) 0%, rgba(4,7,10,0.72) 24%, rgba(4,7,10,0.28) 46%, rgba(4,7,10,0) 62%),
-      linear-gradient(0deg, rgba(4,7,10,0.86) 0%, rgba(4,7,10,0.40) 14%, rgba(4,7,10,0) 30%),
-      linear-gradient(180deg, rgba(4,7,10,0.62) 0%, rgba(4,7,10,0) 22%),
-      radial-gradient(ellipse 340px 190px at 100% 0%, rgba(4,7,10,0.88) 0%, rgba(4,7,10,0.55) 55%, rgba(4,7,10,0) 100%);
-  }
-
-  #brief {
-    position: fixed;
-    left: 56px;
-    bottom: 132px;
-    width: 400px;
-    z-index: 20;
-    pointer-events: none;
-  }
-
-  #hud-phase {
-    font-size: 10.5px;
-    letter-spacing: 0.44em;
-    color: var(--blood);
-    font-weight: 700;
-    margin-bottom: 14px;
-  }
-
-  #hud-title {
-    font-family: "Noto Sans SC", "PingFang SC", sans-serif;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 1.62;
-    letter-spacing: 0.02em;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
-  }
-
-  #hud-note {
-    font-size: 13.5px;
-    line-height: 2.05;
-    color: #b3aa9a;
-    font-weight: 300;
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
-  }
-
-  /* ---------------------------------------------------------- 底部时间轴 */
-
-  #timeline {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 0 56px 34px;
-    z-index: 30;
-  }
-
-  #timeline .row {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 12px;
-  }
-
-  #hud-progress { margin-left: auto; }
-
-  #hud-date {
-    font-family: "Noto Serif SC", serif;
-    font-size: 15px;
-    letter-spacing: 0.14em;
-    font-weight: 700;
-    color: #ded5c4;
-  }
-
-  #hud-progress {
-    font-size: 10.5px;
-    letter-spacing: 0.3em;
-    color: var(--faint);
-    font-variant-numeric: tabular-nums;
-  }
-
-  #hud-marks {
-    position: relative;
-    height: 34px;
-    cursor: ew-resize;
-    pointer-events: auto;
-  }
-
-  #hud-marks::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 13px;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  #hud-fill {
-    position: absolute;
-    left: 0;
-    top: 12px;
-    height: 3px;
-    background: var(--blood);
-  }
-
-  .tick {
-    position: absolute;
-    top: 10px;
-    width: 1px;
-    height: 7px;
-    background: rgba(214, 204, 186, 0.24);
-  }
-
-  .tick-major {
-    top: 7px;
-    height: 13px;
-    background: rgba(214, 204, 186, 0.52);
-  }
-
-  .tick::after {
-    content: attr(data-label);
-    position: absolute;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 9.5px;
-    letter-spacing: 0.16em;
-    color: var(--faint);
-    white-space: nowrap;
-  }
-
-  #hud-play {
-    pointer-events: auto;
-    width: 34px;
-    height: 34px;
-    margin-right: 20px;
-    flex: none;
-    border-radius: 50%;
-    border: 1px solid var(--rule);
-    background: var(--panel);
-    color: var(--dim);
-    font-size: 8.5px;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  #hud-play:hover { color: var(--ink); border-color: rgba(214, 204, 186, 0.4); }
-
-  /* ---------------------------------------------------------- 失败态 */
-
-  #fail {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: #04070a;
-    color: #c08a6a;
-    font-size: 14px;
-    padding: 48px;
-    text-align: center;
-    z-index: 100;
-    line-height: 2;
-  }
-
-  /* ---------------------------------------------------------- 窄屏 */
-
-  @media (max-width: 900px) {
-    #masthead { padding: 26px 22px 0; }
-    #masthead .name { font-size: 30px; }
-    #masthead .lede { margin-top: 10px; font-size: 9.5px; letter-spacing: 0.3em; }
-    #masthead .meta { display: none; }
-    #brief { left: 22px; right: 22px; width: auto; bottom: 128px; }
-    #hud-title { font-size: 16px; }
-    #hud-note { font-size: 12px; line-height: 1.9; }
-    #timeline { padding: 0 22px 26px; }
-    .tick::after { display: none; }
-    #hud-play { right: 22px; bottom: 60px; }
-  }
-</style>
-<link rel="stylesheet" href="./app/play.css?v=74">
-<style>
-#explore {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  background: rgba(3, 5, 8, 0.55);
-  backdrop-filter: blur(6px);
-  z-index: 50;
-}
-
-#explore.open { display: flex; }
-
-#explore-card {
-  position: relative;
-  width: 480px;
-  max-width: calc(100vw - 48px);
-  padding: 32px 36px;
-  background: rgba(10, 14, 17, 0.94);
-  border: 1px solid rgba(214, 204, 186, 0.18);
-  border-radius: 3px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
-}
-
-#explore-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  width: 28px;
-  height: 28px;
-  background: none;
-  border: none;
-  color: #9a9284;
-  font-size: 22px;
-  cursor: pointer;
-  line-height: 1;
-}
-
-#explore-close:hover { color: #f2ece0; }
-
-#explore-title {
-  font-family: "Noto Serif SC", serif;
-  font-size: 26px;
-  font-weight: 700;
-  color: #f2ece0;
-  margin-bottom: 16px;
-}
-
-#explore-body {
-  font-size: 14px;
-  line-height: 2.0;
-  color: #b8b0a0;
-  font-weight: 300;
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app/play.css?v=84">
 </head>
 <body>
 
@@ -361,82 +16,62 @@
 <canvas id="overlay"></canvas>
 <div id="scrim"></div>
 
-<button id="mode-toggle" aria-label="切换模式">自由探索</button>
-
 <div id="masthead">
-  <div>
-    <div class="name">四渡赤水</div>
-    <div class="lede">一九三五年一月至三月 · 川黔滇边</div>
-  </div>
-  <div class="meta">
-    <span id="meta-elev"></span><br>
-    <span id="meta-span"></span>
-  </div>
+  <span class="name">四渡赤水</span>
+</div>
+
+<div id="stamps" aria-hidden="true">
+  <span class="stamp" data-mark="一">一</span>
+  <span class="stamp" data-mark="二">二</span>
+  <span class="stamp" data-mark="三">三</span>
+  <span class="stamp" data-mark="四">四</span>
 </div>
 
 <div id="play">
-  <div id="pressure">
-  <div id="pressure-track">
-    <div id="pressure-bar"></div>
-  </div>
-  <div id="pressure-text"></div>
-</div>
-
-<div id="play-eyebrow"></div>
+  <div id="play-eyebrow"></div>
   <div id="play-title"></div>
   <div id="play-body"></div>
-  <div id="view-bar"></div>
   <div id="play-choices"></div>
-  <div id="resources">
-  <div class="res-item">
-    <span class="res-label">兵力</span>
-    <span id="res-troops" class="res-value"></span>
-  </div>
-  <div class="res-item">
-    <span class="res-label">补给</span>
-    <span id="res-supply" class="res-value"></span>
-  </div>
-  <div class="res-item">
-    <span class="res-label">士气</span>
-    <span id="res-morale" class="res-value"></span>
-  </div>
-</div>
-<div id="res-log"></div>
-
-<div id="play-foot">
-    <div id="play-progress"></div>
-    <div id="play-hint"></div>
+  <div id="play-foot">
+    <span id="play-progress"></span>
   </div>
 </div>
 
-<div id="timeline">
-  <div id="hud-marks">
-    <div id="hud-fill"></div>
+<div id="cover">
+  <div class="cover-inner">
+    <h1>四渡赤水</h1>
+    <p class="cover-lede">一九三五年 · 川黔滇边</p>
+    <p class="cover-line">三万余人，四十万敌军，四次渡过同一条河。</p>
+    <button id="cover-start" type="button">开始</button>
   </div>
 </div>
 
-<div id="ending">
-  <div id="ending-card">
-    <div id="ending-grade"></div>
-    <div id="ending-text"></div>
-    <div id="ending-stats"></div>
-    <button id="ending-restart" class="choice next">再走一遍</button>
+<div id="landing">
+  <div class="landing-inner">
+    <p class="landing-kicker">一九三五年十月 · 陕北吴起镇</p>
+    <h2>四渡之后</h2>
+
+    <div class="figures">
+      <div class="fig"><b>8.6万</b><span>1934 年 10 月 · 出发</span></div>
+      <div class="fig"><b>3万余</b><span>1935 年 1 月 · 遵义</span></div>
+      <div class="fig"><b>7000</b><span>1935 年 10 月 · 吴起镇</span></div>
+    </div>
+
+    <p>四渡赤水不是一场打赢了的仗。它是打不赢的时候，靠一次次改路线、换方向，把三万人带出来的三个月。</p>
+    <p>这张图的每一道山脊、每一条河谷，都来自真实高程数据。八十多年过去，山没变，河没变。</p>
+    <p>钱壮飞，浙江湖州人，与李克农、胡底并称「龙潭三杰」。1935 年 4 月，牺牲在贵州金沙。他没有走到终点。</p>
+    <p>今天要过的河不叫赤水了。堵住我们的东西还是那些：一条线、一道门槛、一个别人说死了的结论。</p>
+    <p>走法也一样。硬撞不行，就换方向；前头堵上了，就找那个还没堵的渡口。</p>
+    <p>每一代人有每一代人的长征路。</p>
+
+    <button id="landing-again" type="button">再走一遍</button>
   </div>
 </div>
 
-<div id="explore">
-  <div id="explore-card">
-    <button id="explore-close" aria-label="关闭">×</button>
-    <div id="explore-title"></div>
-    <div id="explore-body"></div>
-  </div>
-</div>
-
-<div id="loader"><span>加载地形</span></div>
+<div id="loader"><span></span></div>
 <div id="fail"></div>
 
 <script>
-// 探针靠这个读回页面内部的失败原因。生产环境里它什么也不做。
 window.__errors = [];
 addEventListener('error', (event) => {
   window.__errors.push((event.message || String(event.error)).slice(0, 400));
@@ -446,6 +81,6 @@ addEventListener('unhandledrejection', (event) => {
   window.__errors.push((reason && (reason.stack || reason.message) || String(reason)).slice(0, 800));
 });
 </script>
-<script type="module" src="./app/main.js?v=74"></script>
+<script type="module" src="./app/main.js?v=84"></script>
 </body>
 </html>

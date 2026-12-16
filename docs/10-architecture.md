@@ -4,7 +4,15 @@
 
 # 架构与技术选型
 
-## 结论
+> **现状（2026-12-16）**：线上是纯 WebGL2 手写渲染，不用 MoonBit，也不用 three.mbt。
+> 入口 `web/index.html` → `web/app/main.js`，只加载 7 个模块：main / shaders / mat / history / script / play / journey，加一份 play.css。
+> 下面「全 MoonBit」的结论是 2026-12-10 到 12-11 的选型记录。12-11 晚因 MoonBit 引擎画面出不来，整体换到 WebGL2，过程见 [log/2026-12-11-webgl.md](log/2026-12-11-webgl.md) 与 [40-build.md](40-build.md) 的「WebGL2 阶段的坑」。
+
+## 结论（2026-12-11 起）
+
+全 WebGL2，不依赖任何框架。地形一个网格加三张 RGBA8 贴图（16 位高程存 RG、法线、AO），投影矩阵自写；文字、标注、行军带、渡口章走一层 2D 画布。
+
+## 早期结论（2026-12-10，已废弃）
 
 全 MoonBit，编译到 JS 后端，3D 用 moonbit-community/three（three.js r187 的 MoonBit 移植）。页面只有一个 canvas 加一段启动壳。
 

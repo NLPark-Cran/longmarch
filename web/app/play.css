@@ -1,82 +1,210 @@
-﻿/* 剧本面板。取代原来那条自动播放的时间轴。
-   玩家在这里读场景、做选择、看历史。 */
+/* 四渡赤水 · 界面样式。只做三件事：覆盖在文字上的暗角、读场景的面板、结尾的落点页。 */
+
+:root {
+  --ink: #efe8db;
+  --dim: #a69e8f;
+  --faint: #6d675c;
+  --rule: rgba(214, 204, 186, 0.14);
+  --blood: #c14a2c;
+  --panel: rgba(8, 12, 14, 0.62);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #04070a;
+  color: var(--ink);
+  overflow: hidden;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas#gl, canvas#overlay {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#overlay { pointer-events: none; }
+
+#scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background:
+    linear-gradient(90deg, rgba(4,7,10,0.90) 0%, rgba(4,7,10,0.84) 30%, rgba(4,7,10,0.72) 48%, rgba(4,7,10,0.34) 66%, rgba(4,7,10,0) 84%),
+    linear-gradient(0deg, rgba(4,7,10,0.82) 0%, rgba(4,7,10,0.30) 18%, rgba(4,7,10,0) 38%),
+    linear-gradient(180deg, rgba(4,7,10,0.56) 0%, rgba(4,7,10,0) 20%);
+}
+
+/* 左上角小标题，开始之后才出现。 */
+
+#masthead {
+  position: fixed;
+  top: 40px;
+  left: 56px;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.started #masthead { opacity: 1; }
+
+#masthead .name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+/* 右上角四枚渡口章。走过一次，点亮一枚。 */
+
+#stamps {
+  position: fixed;
+  top: 38px;
+  right: 56px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.started #stamps { opacity: 1; }
+
+#stamps .stamp {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(214, 204, 186, 0.28);
+  border: 1px solid rgba(214, 204, 186, 0.18);
+  border-radius: 2px;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+#stamps .stamp.got {
+  background: var(--blood);
+  border-color: var(--blood);
+  color: #f8efe2;
+}
+
+/* 读场景的面板。 */
 
 #play {
   position: fixed;
   left: 56px;
-  bottom: 132px;
-  width: 460px;
+  bottom: 56px;
+  width: 520px;
   max-width: calc(100vw - 112px);
-  z-index: 20;
-  pointer-events: auto;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  z-index: 25;
+  display: none;
 }
 
-#play.fading {
-  animation: playIn 0.55s ease-out;
-}
+#play.on { display: block; }
+
+#play::-webkit-scrollbar,
+#landing::-webkit-scrollbar { width: 4px; }
+
+#play::-webkit-scrollbar-thumb,
+#landing::-webkit-scrollbar-thumb { background: rgba(214, 204, 186, 0.22); }
+
+#play::-webkit-scrollbar-track,
+#landing::-webkit-scrollbar-track { background: transparent; }
+
+#play,
+#landing { scrollbar-width: thin; scrollbar-color: rgba(214, 204, 186, 0.22) transparent; }
+
+#play.fading { animation: playIn 0.5s ease-out; }
 
 @keyframes playIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 #play-eyebrow {
-  font-size: 10.5px;
-  letter-spacing: 0.36em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--blood);
-  font-weight: 700;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 #play-title {
-  font-family: "Noto Serif SC", serif;
+  font-size: 22px;
   font-weight: 700;
-  font-size: 26px;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  margin-bottom: 18px;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin-bottom: 12px;
+  text-wrap: balance;
 }
 
 #play-body p {
-  font-size: 14px;
-  line-height: 2.0;
-  color: #c4bcab;
-  font-weight: 300;
-  margin: 0 0 12px;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  color: #c3bbab;
+  margin: 0 0 10px;
+  line-break: strict;
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
 }
 
 #play-body p:last-child { margin-bottom: 0; }
 
+#play-body .alternative {
+  color: #9c9382;
+  padding-left: 14px;
+  border-left: 2px solid rgba(193, 74, 44, 0.45);
+}
+
+#play-body .divider {
+  color: var(--faint);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  margin: 16px 0;
+}
+
 #play-choices {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .choice {
+  width: 100%;
   text-align: left;
-  padding: 13px 18px;
-  background: rgba(12, 16, 19, 0.72);
-  border: 1px solid rgba(214, 204, 186, 0.20);
+  padding: 10px 14px;
+  background: rgba(10, 14, 17, 0.42);
+  border: 1px solid rgba(214, 204, 186, 0.14);
   border-radius: 2px;
   color: #e6ddcb;
   font-family: inherit;
-  font-size: 13px;
-  line-height: 1.75;
+  font-size: 14px;
+  line-height: 1.6;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: border-color 0.18s, background 0.18s, color 0.18s, transform 0.18s;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .choice:hover:not(:disabled) {
   border-color: rgba(193, 74, 44, 0.72);
-  background: rgba(30, 18, 14, 0.82);
+  background: rgba(30, 18, 14, 0.72);
   color: #fbf4e6;
-  transform: translateX(3px);
 }
 
 .choice:focus-visible {
@@ -84,1410 +212,226 @@
   outline-offset: 3px;
 }
 
-.choice:disabled {
-  cursor: default;
-}
+.choice:disabled { cursor: default; }
 
 .choice.picked {
   border-color: rgba(193, 74, 44, 0.85);
-  background: rgba(40, 20, 14, 0.80);
+  background: rgba(40, 20, 14, 0.72);
   color: #f8ede0;
 }
 
-.choice.dim {
-  opacity: 0.28;
-}
+.choice.dim { opacity: 0.28; }
 
 .choice.next {
   border-color: rgba(193, 74, 44, 0.55);
   color: #f0d6b8;
   text-align: center;
-  margin-top: 6px;
 }
 
 .choice.next:hover:not(:disabled) {
-  background: rgba(52, 22, 14, 0.88);
+  background: rgba(52, 22, 14, 0.8);
 }
 
 #play-foot {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(214, 204, 186, 0.12);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
 }
 
 #play-progress {
-  font-size: 10.5px;
-  letter-spacing: 0.24em;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
 
-#play-hint {
-  font-size: 10.5px;
-  letter-spacing: 0.22em;
-  color: var(--faint);
-}
+/* 封面。 */
 
-@media (max-width: 900px) {
-  #play {
-    left: 22px;
-    right: 22px;
-    width: auto;
-    bottom: 96px;
-    max-width: none;
-  }
-
-  #play-title { font-size: 20px; }
-  #play-body p { font-size: 13px; line-height: 1.85; }
-  .choice { font-size: 12.5px; padding: 12px 14px; }
-}
-
-
-/* 资源条。兵力、补给、士气，让选择有代价。 */
-
-#resources {
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   display: flex;
-  gap: 24px;
-  margin-top: 20px;
-  padding: 12px 0;
-  border-top: 1px solid rgba(214, 204, 186, 0.12);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 56px 88px;
+  background: linear-gradient(180deg, rgba(4,7,10,0.60) 0%, rgba(4,7,10,0.08) 40%, rgba(4,7,10,0.82) 100%);
+  transition: opacity 0.7s ease, visibility 0.7s;
 }
 
-.res-item {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+#cover.gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.res-label {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--faint);
-}
-
-.res-value {
-  font-size: 16px;
+#cover h1 {
+  margin: 0;
+  font-size: 68px;
   font-weight: 700;
-  color: #c4bcab;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.6);
+}
+
+#cover .cover-lede {
+  margin: 18px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+#cover .cover-line {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--dim);
+}
+
+#cover #cover-start {
+  margin-top: 32px;
+  align-self: flex-start;
+  padding: 12px 30px;
+  background: rgba(193, 74, 44, 0.88);
+  border: 1px solid rgba(193, 74, 44, 0.9);
+  border-radius: 2px;
+  color: #fbf4e6;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+#cover #cover-start:hover,
+#cover #cover-start:focus-visible {
+  background: #d2573a;
+  outline: none;
+}
+
+/* 落点页。 */
+
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 56px;
+  overflow-y: auto;
+  background: rgba(4, 7, 10, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+#landing.open { display: flex; }
+
+.landing-inner {
+  width: 100%;
+  max-width: 640px;
+  padding: 0 0 8px;
+}
+
+.landing-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--blood);
+  letter-spacing: 0.04em;
+}
+
+#landing h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.figures {
+  display: flex;
+  gap: 40px;
+  padding: 12px 0;
+  margin-bottom: 18px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.fig b {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
-#res-log {
-  margin-top: 8px;
-  min-height: 18px;
+.fig span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--faint);
 }
 
-.res-log-line {
-  font-size: 10.5px;
-  color: #8a8274;
-  letter-spacing: 0.1em;
-  line-height: 1.6;
-  animation: resLogIn 0.4s ease-out;
+#landing p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c3bbab;
+  margin: 0 0 10px;
+  text-wrap: pretty;
 }
 
-@keyframes resLogIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+#landing #landing-again {
+  margin-top: 14px;
+  padding: 9px 20px;
+  background: none;
+  border: 1px solid rgba(214, 204, 186, 0.24);
+  border-radius: 2px;
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-/* 结局面板。走完九十八天之后，给玩家一份总结。 */
+#landing #landing-again:hover {
+  color: var(--ink);
+  border-color: rgba(214, 204, 186, 0.5);
+}
 
-#ending {
+/* 载入与失败。 */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #04070a;
+  z-index: 90;
+  transition: opacity 0.7s ease;
+}
+
+#fail {
   position: fixed;
   inset: 0;
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(3, 5, 8, 0.72);
-  backdrop-filter: blur(10px);
-  z-index: 60;
-}
-
-#ending.open { display: flex; }
-
-#ending-card {
-  width: 520px;
-  max-width: calc(100vw - 48px);
-  padding: 48px 44px;
-  background: rgba(10, 14, 17, 0.96);
-  border: 1px solid rgba(193, 74, 44, 0.35);
-  border-radius: 3px;
+  background: #04070a;
+  color: #c08a6a;
+  font-size: 14px;
+  padding: 48px;
   text-align: center;
-}
-
-#ending-grade {
-  font-family: "Noto Serif SC", serif;
-  font-size: 72px;
-  font-weight: 900;
-  color: #c14a2c;
-  line-height: 1;
-  margin-bottom: 20px;
-}
-
-#ending-text {
-  font-size: 15px;
-  line-height: 2.0;
-  color: #c4bcab;
-  font-weight: 300;
-  margin-bottom: 28px;
-}
-
-#ending-stats {
-  display: flex;
-  justify-content: center;
-  gap: 36px;
-  margin-bottom: 32px;
-  padding: 20px 0;
-  border-top: 1px solid rgba(214, 204, 186, 0.12);
-  border-bottom: 1px solid rgba(214, 204, 186, 0.12);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.stat-label {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--faint);
-}
-
-.stat-value {
-  font-size: 22px;
-  font-weight: 700;
-  color: #f2ece0;
-}
-
-
-/* 视角切换。士兵、指挥官、地图，三种方式讲同一段历史。 */
-
-#view-bar {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(214, 204, 186, 0.10);
-}
-
-.view-btn {
-  padding: 5px 12px;
-  background: rgba(12, 16, 19, 0.5);
-  border: 1px solid rgba(214, 204, 186, 0.16);
-  border-radius: 2px;
-  color: #9a9284;
-  font-family: inherit;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: all 0.18s;
-}
-
-.view-btn:hover {
-  border-color: rgba(193, 74, 44, 0.5);
-  color: #e6ddcb;
-}
-
-.view-btn.active {
-  border-color: rgba(193, 74, 44, 0.75);
-  background: rgba(40, 20, 14, 0.6);
-  color: #f0d6b8;
-}
-
-.view-extra {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-  color: #a89e8c !important;
-  font-style: italic;
-}
-
-/* 分支文本。选错的时候，先给一段「如果当时真这么选了，会怎样」。 */
-
-.alternative {
-  color: #a89070 !important;
-  font-style: italic;
-  padding-left: 14px;
-  border-left: 2px solid rgba(168, 144, 112, 0.4);
-}
-
-.divider {
-  text-align: center;
-  color: var(--faint) !important;
-  font-size: 11px !important;
-  letter-spacing: 0.2em;
-  margin: 16px 0 !important;
-}
-
-
-/* 时间压力。关键决策限时，超时自动选最差的那个。 */
-
-#pressure {
-  margin-bottom: 12px;
-}
-
-#pressure-track {
-  width: 100%;
-  height: 2px;
-  background: rgba(214, 204, 186, 0.12);
-  overflow: hidden;
-}
-
-#pressure-bar {
-  height: 100%;
-  width: 100%;
-  background: #8a8274;
-  transition: width 1s linear, background 0.3s;
-}
-
-#pressure-text {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--faint);
-  margin-top: 6px;
-}
-
-
-/* 模式切换。剧情模式和自由探索模式。 */
-
-#mode-toggle {
-  position: fixed;
-  top: 42px;
-  right: 56px;
-  z-index: 30;
-  padding: 8px 16px;
-  background: rgba(12, 16, 19, 0.72);
-  border: 1px solid rgba(214, 204, 186, 0.20);
-  border-radius: 2px;
-  color: #c4bcab;
-  font-family: inherit;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: all 0.18s;
-}
-
-#mode-toggle:hover {
-  border-color: rgba(193, 74, 44, 0.6);
-  color: #f0d6b8;
+  z-index: 100;
+  line-height: 2;
 }
 
 @media (max-width: 900px) {
-  #mode-toggle {
-    top: 26px;
-    right: 22px;
-    font-size: 10px;
-    padding: 6px 12px;
-  }
-}
-
-
-/* 支线剧情标题。选错的时候，先走一段「如果当时真这么选了」。 */
-
-.branch-title {
-  text-align: center;
-  color: #c14a2c !important;
-  font-size: 12px !important;
-  letter-spacing: 0.2em;
-  font-weight: 700;
-  margin: 16px 0 !important;
-}
-
-/* 移动端布局。窄屏适配、触控手势、字体大小适配。 */
-
-@media (max-width: 768px) {
-  /* 剧本面板全宽 */
-  #play {
-    left: 0;
-    right: 0;
-    top: auto;
-    bottom: 0;
-    width: 100%;
-    max-height: 60vh;
-    padding: 20px;
-    background: linear-gradient(to top, rgba(8, 11, 14, 0.95), rgba(8, 11, 14, 0.85));
-    border-top: 1px solid rgba(214, 204, 186, 0.15);
-    border-right: none;
-  }
-
-  /* 标题缩小 */
-  #play-title {
-    font-size: 20px;
-    margin-bottom: 12px;
-  }
-
-  /* 正文缩小 */
-  #play-body {
-    font-size: 13px;
-    line-height: 1.7;
-    max-height: 30vh;
-    overflow-y: auto;
-  }
-
-  /* 选项按钮全宽 */
-  .choice {
-    width: 100%;
-    padding: 14px 16px;
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-
-  /* 资源条横排 */
-  #resources {
-    flex-direction: row;
-    gap: 16px;
-    font-size: 12px;
-  }
-
-  /* 视角切换按钮横排 */
-  #view-bar {
-    flex-direction: row;
-    gap: 8px;
-  }
-
-  .view-btn {
-    padding: 6px 12px;
-    font-size: 11px;
-  }
-
-  /* 模式切换按钮缩小 */
-  #mode-toggle {
-    top: 16px;
-    right: 16px;
-    font-size: 10px;
-    padding: 6px 12px;
-  }
-
-  /* 标题区缩小 */
-  #masthead {
-    top: 16px;
-    left: 16px;
-  }
-
-  #masthead h1 {
-    font-size: 24px;
-  }
-
-  #masthead .sub {
-    font-size: 10px;
-  }
-
-  /* 数据区缩小 */
-  #meta {
-    top: 16px;
-    right: 16px;
-    font-size: 10px;
-  }
-
-  /* 时间轴缩小 */
-  #timeline {
-    height: 40px;
-    font-size: 10px;
-  }
-
-  /* 探索卡片全宽 */
-  #explore-card {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    max-height: 50vh;
-    border-radius: 0;
-  }
-
-  /* 结局面板全宽 */
-  #ending {
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    border-radius: 0;
-  }
-}
-
-/* 触控手势提示 */
-.touch-hint {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #8a8375;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  pointer-events: none;
-  opacity: 0.6;
-}
-
-@media (min-width: 769px) {
-  .touch-hint {
-    display: none;
-  }
-}
-/* 历史细节。每一天都有具体的事件、位置、人物。 */
-
-.daily-detail {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 8px 0 !important;
-  padding: 12px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-
-.daily-people {
-  color: #8a8375 !important;
-  font-size: 11px !important;
-  margin: 0 0 12px 0 !important;
-  padding: 0 12px;
-}
-/* 交互反馈。点击选项时按钮高亮，选择错误时震动效果，选择正确时闪光效果。 */
-
-/* 按钮高亮 */
-.choice.picked {
-  animation: pickedFlash 0.5s ease-out;
-}
-
-@keyframes pickedFlash {
-  0% {
-    background: rgba(193, 74, 44, 0.3);
-    box-shadow: 0 0 20px rgba(193, 74, 44, 0.5);
-  }
-  100% {
-    background: rgba(193, 74, 44, 0.1);
-    box-shadow: none;
-  }
-}
-
-/* 选择错误时的震动效果 */
-.choice.wrong {
-  animation: wrongShake 0.5s ease-out;
-}
-
-@keyframes wrongShake {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  75% {
-    transform: translateX(5px);
-  }
-}
-
-/* 选择正确时的闪光效果 */
-.choice.correct {
-  animation: correctGlow 0.8s ease-out;
-}
-
-@keyframes correctGlow {
-  0% {
-    background: rgba(100, 200, 100, 0.3);
-    box-shadow: 0 0 30px rgba(100, 200, 100, 0.6);
-  }
-  100% {
-    background: rgba(100, 200, 100, 0.1);
-    box-shadow: none;
-  }
-}
-
-/* 选项按钮的过渡效果 */
-.choice {
-  transition: all 0.2s ease;
-}
-
-.choice:hover:not(:disabled) {
-  transform: translateX(4px);
-  border-color: rgba(193, 74, 44, 0.6);
-}
-/* 历史背景。每一天都有具体的背景、影响、意义。 */
-
-.historical-background {
-  color: #b8ae9a !important;
-  font-size: 13px !important;
-  line-height: 1.7 !important;
-  margin: 16px 0 8px 0 !important;
-  padding: 16px;
-  background: rgba(193, 74, 44, 0.08);
-  border-left: 3px solid rgba(193, 74, 44, 0.5);
-}
-
-.historical-impact {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 8px 0 !important;
-  padding: 0 16px;
-}
-
-.historical-significance {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 8px 0 16px 0 !important;
-  padding: 0 16px;
-  font-weight: 600;
-}
-/* 历史引用。每一天都有具体的文献引用、出处、证据。 */
-
-.citation {
-  color: #8a8375 !important;
-  font-size: 11px !important;
-  line-height: 1.5 !important;
-  margin: 8px 0 !important;
-  padding: 0 16px;
-  font-style: italic;
-}
-/* 历史文献。每一天都有具体的档案、文献、记录。 */
-
-.document {
-  color: #9a8f7d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 8px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.03);
-  border: 1px solid rgba(214, 204, 186, 0.1);
-  border-radius: 2px;
-}
-/* 历史人物。每一天都有具体的人物、角色、故事。 */
-
-.person {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.3);
-}
-/* 历史评价。每一天都有具体的评价、影响、意义。 */
-
-.evaluation {
-  color: #d4b896 !important;
-  font-size: 13px !important;
-  line-height: 1.6 !important;
-  margin: 16px 0 !important;
-  padding: 16px;
-  background: rgba(193, 74, 44, 0.1);
-  border: 1px solid rgba(193, 74, 44, 0.2);
-  border-radius: 2px;
-  font-weight: 600;
-}
-/* 历史总结。整个四渡赤水的总结、整个长征的总结、整个历史的意义。 */
-
-.summary {
-  margin-top: 24px;
-  padding: 20px;
-  background: rgba(193, 74, 44, 0.05);
-  border: 1px solid rgba(193, 74, 44, 0.2);
-  border-radius: 4px;
-}
-
-.summary h3 {
-  color: #d4b896;
-  font-size: 18px;
-  margin: 0 0 12px 0;
-}
-
-.summary p {
-  color: #b8ae9a;
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 8px 0;
-}
-
-.summary .significance {
-  color: #c4a882;
-  font-weight: 600;
-  margin-top: 12px;
-}
-/* 历史统计。每一天都有具体的统计、数字、对比。 */
-
-.statistics {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border: 1px solid rgba(214, 204, 186, 0.1);
-  border-radius: 2px;
-  font-family: 'Courier New', monospace;
-}
-/* 历史对比。红军和敌军的对比。 */
-
-.comparison {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.08);
-  border: 1px solid rgba(193, 74, 44, 0.2);
-  border-radius: 2px;
-  font-weight: 600;
-}
-/* 历史影响。每一天都有具体的影响、意义、后果。 */
-
-.impact {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史意义。每一天都有具体的意义、价值、地位。 */
-
-.significance {
-  color: #d4b896 !important;
-  font-size: 13px !important;
-  line-height: 1.6 !important;
-  margin: 16px 0 !important;
-  padding: 16px;
-  background: rgba(193, 74, 44, 0.1);
-  border: 1px solid rgba(193, 74, 44, 0.3);
-  border-radius: 2px;
-  font-weight: 700;
-}
-/* 历史教训。每一天都有具体的教训、经验、启示。 */
-
-.lesson {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-  font-style: italic;
-}
-/* 历史启示。每一天都有具体的启示、启发、思考。 */
-
-.inspiration {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.3);
-  font-style: italic;
-}
-/* 历史思考。每一天都有具体的思考、反思、启示。 */
-
-.reflection {
-  color: #d4b896 !important;
-  font-size: 13px !important;
-  line-height: 1.6 !important;
-  margin: 16px 0 !important;
-  padding: 16px;
-  background: rgba(193, 74, 44, 0.08);
-  border: 1px solid rgba(193, 74, 44, 0.2);
-  border-radius: 2px;
-  font-weight: 600;
-  font-style: italic;
-}
-/* 历史对话。每一天都有具体的对话、讨论、交流。 */
-
-.dialogue {
-  color: #c4a882 !important;
-  font-size: 13px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 3px solid rgba(193, 74, 44, 0.4);
-  font-style: italic;
-}
-/* 历史场景。每一天都有具体的场景、环境、氛围。 */
-
-.scene {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史氛围。每一天都有具体的氛围、情绪、感觉。 */
-
-.atmosphere {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-  font-style: italic;
-}
-/* 历史情绪。每一天都有具体的情绪、感觉、心理。 */
-
-.emotion {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.3);
-  font-style: italic;
-}
-/* 历史心理。每一天都有具体的心理、心态、思想。 */
-
-.psychology {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-  font-style: italic;
-}
-/* 历史社会。每一天都有具体的社会背景、社会环境、社会影响。 */
-
-.society {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史政治。每一天都有具体的政治背景、政治环境、政治影响。 */
-
-.politics {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.3);
-}
-/* 历史经济。每一天都有具体的经济背景、经济环境、经济影响。 */
-
-.economy {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史文化。每一天都有具体的文化背景、文化环境、文化影响。 */
-
-.culture {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.3);
-}
-/* 历史军事。每一天都有具体的军事背景、军事环境、军事影响。 */
-
-.military {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史地理。每一天都有具体的地理背景、地理环境、地理影响。 */
-
-.geography {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史气候。每一天都有具体的气候背景、气候环境、气候影响。 */
-
-.climate {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史地形。每一天都有具体的地形背景、地形环境、地形影响。 */
-
-.terrain {
-  color: #c4a882 !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(193, 74, 44, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.3);
-}
-/* 历史道路。每一天都有具体的道路背景、道路环境、道路影响。 */
-
-.roads {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史桥梁。每一天都有具体的桥梁背景、桥梁环境、桥梁影响。 */
-
-.bridges {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史村庄。每一天都有具体的村庄背景、村庄环境、村庄影响。 */
-
-.villages {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史人口。每一天都有具体的人口背景、人口环境、人口影响。 */
-
-.population {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史民族。每一天都有具体的民族背景、民族环境、民族影响。 */
-
-.ethnic {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史宗教。每一天都有具体的宗教背景、宗教环境、宗教影响。 */
-
-.religion {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史语言。每一天都有具体的语言背景、语言环境、语言影响。 */
-
-.language {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史教育。每一天都有具体的教育背景、教育环境、教育影响。 */
-
-.education {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史医疗。每一天都有具体的医疗背景、医疗环境、医疗影响。 */
-
-.medical {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史交通。每一天都有具体的交通背景、交通环境、交通影响。 */
-
-.transport {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史通信。每一天都有具体的通信背景、通信环境、通信影响。 */
-
-.communication {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史媒体。每一天都有具体的媒体背景、媒体环境、媒体影响。 */
-
-.media {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史艺术。每一天都有具体的艺术背景、艺术环境、艺术影响。 */
-
-.art {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史文学。每一天都有具体的文学背景、文学环境、文学影响。 */
-
-.literature {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史音乐。每一天都有具体的音乐背景、音乐环境、音乐影响。 */
-
-.music {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史舞蹈。每一天都有具体的舞蹈背景、舞蹈环境、舞蹈影响。 */
-
-.dance {
-  color: #b8ae9a !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-/* 历史戏剧。每一天都有具体的戏剧背景、戏剧环境、戏剧影响。 */
-
-.drama {
-  color: #a89f8d !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  margin: 12px 0 !important;
-  padding: 12px 16px;
-  background: rgba(214, 204, 186, 0.05);
-  border-left: 2px solid rgba(193, 74, 44, 0.4);
-}
-
-/* 史料抽屉。正文之外的内容默认收起，条目不再用竖条和底色。 */
-
-.archive {
-  margin-top: 30px;
-  border-top: 1px solid rgba(214, 204, 186, 0.14);
-  padding-top: 14px;
-}
-
-.archive > summary {
-  cursor: pointer;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: rgba(214, 204, 186, 0.48);
-  list-style: none;
-  user-select: none;
-}
-
-.archive > summary::-webkit-details-marker {
-  display: none;
-}
-
-.archive > summary::before {
-  content: "+  ";
-}
-
-.archive[open] > summary::before {
-  content: "\2212  ";
-}
-
-.archive > summary:hover {
-  color: rgba(214, 204, 186, 0.8);
-}
-
-.archive-inner {
-  margin-top: 18px;
-  max-height: 340px;
-  overflow-y: auto;
-  padding-right: 8px;
-}
-
-.archive-inner p[class] {
-  background: none !important;
-  border-left: none !important;
-  padding: 0 !important;
-  margin: 0 0 10px !important;
-  font-size: 12px !important;
-  line-height: 1.75 !important;
-  color: rgba(214, 204, 186, 0.6) !important;
-}
-
-
-/* 布局修正。桌面端面板原来只有 bottom 没有高度上限，
-   抽屉一展开就往上长，正文直接压住「四渡赤水」。
-   现在给它一个固定区间，正文区自己滚动，标题和选项不动。 */
-
-@media (min-width: 901px) {
-  #play {
-    top: 198px;
-    bottom: 112px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  #play > #pressure,
-  #play > #play-eyebrow,
-  #play > #play-title,
-  #play > #view-bar,
-  #play > #play-choices,
-  #play > #resources,
-  #play > #res-log,
-  #play > #play-foot {
-    flex: none;
-  }
-
-  #play-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 14px;
-  }
-}
-
-#play-body::-webkit-scrollbar,
-.archive-inner::-webkit-scrollbar {
-  width: 3px;
-}
-
-#play-body::-webkit-scrollbar-thumb,
-.archive-inner::-webkit-scrollbar-thumb {
-  background: rgba(214, 204, 186, 0.22);
-}
-
-#play-body::-webkit-scrollbar-track,
-.archive-inner::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-#play-body,
-.archive-inner {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 204, 186, 0.22) transparent;
-}
-
-
-/* 抽屉改成面板的固定区块，不再跟着正文滚动。 */
-
-#play > .archive {
-  flex: none;
-  margin-top: 18px;
-}
-
-.archive-inner {
-  max-height: 190px;
-}
-
-
-/* 抽屉展开时正文不能被挤没。至少留住四行，抽屉自己让出高度。 */
-
-@media (min-width: 901px) {
-  #play-body {
-    min-height: 132px;
-  }
-}
-
-.archive-inner {
-  max-height: 148px;
-}
-
-
-/* 给正文腾地方。
-   首屏原来塞了十个区块，每个都带上边框和内边距，正文被挤到要滚动，
-   最后一段直接切在半路。现在：面板加宽，视角切换去掉盒子，
-   资源条和提示去掉边框，正文区因此多出一百多像素。 */
-
-@media (min-width: 901px) {
-  #play {
-    width: 520px;
-    top: 176px;
-    bottom: 104px;
-  }
-}
-
-#play-body p {
-  font-size: 15px;
-  line-height: 1.85;
-  margin-bottom: 14px;
-}
-
-#view-bar {
-  border-top: none;
-  padding-top: 0;
-  margin-top: 16px;
-  gap: 20px;
-}
-
-.view-btn {
-  background: none;
-  border: none;
-  border-bottom: 1px solid transparent;
-  border-radius: 0;
-  padding: 0 0 4px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--faint);
-}
-
-.view-btn:hover {
-  color: #e6ddcb;
-  border-bottom-color: rgba(193, 74, 44, 0.45);
-}
-
-.view-btn.active {
-  background: none;
-  border-bottom-color: var(--blood);
-  color: #e6ddcb;
-}
-
-#resources {
-  border-top: none;
-  padding: 0;
-  margin-top: 18px;
-  gap: 22px;
-}
-
-/* 「按空格继续」和选项按钮说的是同一件事，去掉。 */
-#play-hint {
-  display: none;
-}
-
-/* 选项也不再用一个深色盒子装着，只留一条细线边界。 */
-.choice {
-  background: rgba(10, 14, 17, 0.32);
-  border-color: rgba(214, 204, 186, 0.14);
-}
-
-
-/* 字体与字距。
-   场景标题原来也是宋体，和主标题一起换成非衬线，层级靠字重和字号拉开。
-   中文辅助文字的字距统一收紧，不再处处 0.2em 以上。 */
-
-#play-title {
-  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1.45;
-}
-
-#play-eyebrow {
-  letter-spacing: 0.1em;
-  font-size: 11px;
-}
-
-.res-label {
-  letter-spacing: 0.08em;
-  font-size: 11px;
-}
-
-.archive > summary {
-  letter-spacing: 0.08em;
-  font-size: 12px;
-}
-
-.view-btn {
-  letter-spacing: 0.06em;
-  font-size: 12px;
-}
-
-#play-progress,
-#play-foot {
-  letter-spacing: 0.08em;
-}
-
-#explore-title {
-  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
-}
-
-
-/* ---- 排版与留白系统重整 ----
-   依据 github.com/heydamir/unslop 的 signs.md 与 cjk.md 逐条对照修改：
-   CJK 标题 600-700，字重收敛到 400/500/700，正文行高 1.7，
-   小字字距归零，文本只留三个灰阶角色，间距统一到 4px 阶梯，
-   去掉斜体、发光和脉冲。 */
-
-:root {
-  --text-strong: #ece5d8;
-  --text-mid: #a39b8b;
-  --text-weak: #6f6a5f;
-  --accent: #c14a2c;
-}
-
-#play-body p {
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.7;
-  letter-spacing: 0;
-  margin-bottom: 16px;
-  color: var(--text-mid);
-  line-break: strict;
-}
-
-#play-title {
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1.4;
-  letter-spacing: 0;
-  margin-bottom: 16px;
-  color: var(--text-strong);
-  text-wrap: balance;
-}
-
-#play-eyebrow {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0;
-  margin-bottom: 12px;
-}
-
-#play-choices {
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.choice {
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0;
-  padding: 12px 16px;
-  border-color: rgba(214, 204, 186, 0.09);
-  background: rgba(10, 14, 17, 0.28);
-  transition: border-color 0.18s, color 0.18s, background-color 0.18s;
-}
-
-#resources {
-  margin-top: 20px;
-  gap: 24px;
-}
-
-.res-label {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-weak);
-}
-
-.res-value {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text-strong);
-}
-
-.res-log-line {
-  font-size: 12px;
-  letter-spacing: 0;
-}
-
-#view-bar {
-  margin-top: 20px;
-  gap: 20px;
-}
-
-.view-btn {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-weak);
-  transition: color 0.18s, border-bottom-color 0.18s;
-}
-
-/* 斜体在中文里只是被浏览器掰歪的字，改用颜色表达。 */
-.view-extra {
-  font-style: normal;
-  border-left: none;
-  padding-left: 0;
-  color: var(--text-mid) !important;
-}
-
-.archive {
-  margin-top: 24px;
-  border-top-color: rgba(214, 204, 186, 0.08);
-}
-
-.archive > summary {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-weak);
-}
-
-.archive-inner p[class] {
-  letter-spacing: 0 !important;
-  line-height: 1.7 !important;
-  color: var(--text-weak) !important;
-}
-
-#play-progress {
-  font-size: 12px;
-  letter-spacing: 0;
-  color: var(--text-weak);
+  #masthead { top: 20px; left: 22px; }
+  #stamps { top: 18px; right: 22px; }
+  #play { left: 22px; right: 22px; bottom: 26px; width: auto; max-width: none; }
+  #cover { padding: 0 22px 56px; }
+  #cover h1 { font-size: 42px; }
+  #cover .cover-line { font-size: 14px; }
+  #landing { padding: 28px 22px; }
+  #landing h2 { font-size: 26px; }
+  .figures { gap: 20px; flex-wrap: wrap; }
+  .fig b { font-size: 26px; }
 }
