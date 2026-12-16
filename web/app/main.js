@@ -1,15 +1,15 @@
 // 地形渲染的主入口。WebGL2 只画地形，所有文字标注走一层 2D 画布叠在上面。
 // 覆盖层只保留四样东西：河道、行军路线、地名、渡口章。
 
-import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=92';
-import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=92';
+import { TERRAIN_VS, TERRAIN_FS } from './shaders.js?v=96';
+import { perspective, lookAt, multiply, invert, transformPoint } from './mat.js?v=96';
 import {
   CHISHUI, WUJIANG, MARCH, PLACES, CROSSINGS,
   DAY_MIN, DAY_MAX,
-} from './history.js?v=92';
-import { initPlay, setMarchLookup } from './play.js?v=92';
-import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=92';
-import { initTimeline, syncTimeline } from './timeline.js?v=92';
+} from './history.js?v=96';
+import { initPlay, setMarchLookup } from './play.js?v=96';
+import { startJourney, updateJourney, currentPosition, isMoving } from './journey.js?v=96';
+import { initTimeline, syncTimeline } from './timeline.js?v=96';
 
 const canvas = document.getElementById('gl');
 const overlay = document.getElementById('overlay');
@@ -30,7 +30,7 @@ if (!gl) {
 
 // ------------------------------------------------------------ 数据
 
-const frame = await fetch('./data/relief.json?v=92').then((r) => r.json());
+const frame = await fetch('./data/relief.json?v=96').then((r) => r.json());
 
 const GW = frame.width;
 const GH = frame.height;
@@ -39,9 +39,9 @@ async function loadBitmap(url) {
   return createImageBitmap(await fetch(url).then((r) => r.blob()));
 }
 
-const heightImage = await loadBitmap('./data/relief-hi-height.png?v=92');
-const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=92');
-const aoImage = await loadBitmap('./data/relief-ao.png?v=92');
+const heightImage = await loadBitmap('./data/relief-hi-height.png?v=96');
+const normalImage = await loadBitmap('./data/relief-hi-normal.png?v=96');
+const aoImage = await loadBitmap('./data/relief-ao.png?v=96');
 
 const heights = (() => {
   const offscreen = new OffscreenCanvas(GW, GH);
@@ -203,6 +203,14 @@ const state = {
   day: DAY_MIN,
 };
 
+// 当前这一幕的事件点（由 play.js 传进来）；时间轴拨动时清掉，回到 MARCH 自带的 focus。
+let sceneFocus = null;
+
+// 聚光灯要打在屏幕右上的空场里（面板在左下），所以相机要让 focus 投到这个 NDC 点。
+const FOCUS_NDC_X = 0.38;
+const FOCUS_NDC_Y = 0.36;
+const focusOffset = [0, 0, 0];
+
 const viewMatrix = new Float32Array(16);
 const projMatrix = new Float32Array(16);
 const viewProj = new Float32Array(16);
@@ -270,7 +278,7 @@ function cameraForDay(day) {
     lastPhaseIndex = activeIndex;
   }
 
-  const focus = active.focus;
+  const focus = sceneFocus || active.focus;
   const targetWorld = worldFromLonLat(focus[0], focus[1], 0);
 
   const halfX = frame.spanXKm * 0.5 * WORLD_SCALE;
@@ -299,9 +307,9 @@ function cameraForDay(day) {
   const dropZ = -Math.cos(camera.yaw) * pushZ;
 
   camera.targetGoal = [
-    targetWorld[0] + sideX + dropX,
-    targetWorld[1] + 4,
-    targetWorld[2] + sideZ + dropZ,
+    targetWorld[0] + sideX + dropX + focusOffset[0],
+    targetWorld[1] + 4 + focusOffset[1],
+    targetWorld[2] + sideZ + dropZ + focusOffset[2],
   ];
   camera.distanceGoal = baseDistance() * active.zoom;
 
@@ -679,31 +687,54 @@ function drawVignette() {
   const W = overlay.width;
   const H = overlay.height;
 
-  const top = ctx.createLinearGradient(0, 0, 0, H * 0.26);
-  top.addColorStop(0, 'rgba(3,5,8,0.96)');
-  top.addColorStop(0.55, 'rgba(3,5,8,0.5)');
+  const top = ctx.createLinearGradient(0, 0, 0, H * 0.22);
+  top.addColorStop(0, 'rgba(3,5,8,0.82)');
+  top.addColorStop(0.55, 'rgba(3,5,8,0.30)');
   top.addColorStop(1, 'rgba(3,5,8,0)');
   ctx.fillStyle = top;
-  ctx.fillRect(0, 0, W, H * 0.26);
+  ctx.fillRect(0, 0, W, H * 0.22);
 
-  const bottom = ctx.createLinearGradient(0, H, 0, H * 0.64);
-  bottom.addColorStop(0, 'rgba(3,5,8,0.94)');
-  bottom.addColorStop(0.5, 'rgba(3,5,8,0.40)');
+  const bottom = ctx.createLinearGradient(0, H, 0, H * 0.62);
+  bottom.addColorStop(0, 'rgba(3,5,8,0.86)');
+  bottom.addColorStop(0.5, 'rgba(3,5,8,0.42)');
   bottom.addColorStop(1, 'rgba(3,5,8,0)');
   ctx.fillStyle = bottom;
-  ctx.fillRect(0, H * 0.64, W, H * 0.36);
+  ctx.fillRect(0, H * 0.62, W, H * 0.38);
+}
 
-  const left = ctx.createLinearGradient(0, 0, W * 0.22, 0);
-  left.addColorStop(0, 'rgba(3,5,8,0.86)');
-  left.addColorStop(1, 'rgba(3,5,8,0)');
-  ctx.fillStyle = left;
-  ctx.fillRect(0, 0, W * 0.22, H);
+// 聚光灯：这一趟戏的当事地点亮，周围一圈圈暗下去。
+function activeFocus() {
+  if (sceneFocus) return sceneFocus;
+  const step = activeStep(state.day);
+  return step.focus;
+}
 
-  const right = ctx.createLinearGradient(W, 0, W * 0.80, 0);
-  right.addColorStop(0, 'rgba(3,5,8,0.88)');
-  right.addColorStop(1, 'rgba(3,5,8,0)');
-  ctx.fillStyle = right;
-  ctx.fillRect(W * 0.80, 0, W * 0.20, H);
+function drawSpotlight() {
+  const W = overlay.width;
+  const H = overlay.height;
+  const focus = activeFocus();
+  if (!focus) return;
+  const p = project(focus[0], focus[1], 0);
+  if (!p) return;
+
+  const R = Math.min(W, H) * 0.30;
+  const g = ctx.createRadialGradient(p.x, p.y, R * 0.42, p.x, p.y, R * 2.3);
+  g.addColorStop(0, 'rgba(3,5,8,0)');
+  g.addColorStop(0.42, 'rgba(3,5,8,0.12)');
+  g.addColorStop(0.72, 'rgba(3,5,8,0.52)');
+  g.addColorStop(1, 'rgba(3,5,8,0.86)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 光圈边：一圈很淡的暖线，让「聚光」有界
+  const ring = ctx.createRadialGradient(p.x, p.y, R * 0.94, p.x, p.y, R * 1.05);
+  ring.addColorStop(0, 'rgba(255, 228, 186, 0)');
+  ring.addColorStop(0.5, 'rgba(255, 228, 186, 0.16)');
+  ring.addColorStop(1, 'rgba(255, 228, 186, 0)');
+  ctx.fillStyle = ring;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, R * 1.05, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function drawOverlay() {
@@ -711,6 +742,7 @@ function drawOverlay() {
   const scale = overlay.width / 1800;
 
   drawVignette();
+  drawSpotlight();
 
   drawRiver(CHISHUI, 'rgba(92,144,164,0.14)', 8.0 * scale);
   drawRiver(CHISHUI, 'rgba(120,180,200,0.46)', 3.6 * scale);
@@ -800,14 +832,72 @@ resize();
 
 setMarchLookup(MARCH);
 let journeyDay = MARCH[0].day;
-initTimeline((day) => showDay(day));
+initTimeline((day) => { sceneFocus = null; showDay(day); });
 initPlay(
-  (day) => { showDay(day); syncTimeline(day); },
+  (day, focus) => { sceneFocus = focus || null; showDay(day); syncTimeline(day); },
   (stepIndex, callback) => {
     journeyDay = MARCH[stepIndex].day;
     startJourney(stepIndex, callback);
   },
 );
+
+function cross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+function norm(v) {
+  const l = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+}
+
+// 让 focus 落在 FOCUS_NDC 指定的屏幕位置：每帧量一次投影误差，
+// 沿相机的 right / up 方向挪 targetGoal（换算成世界位移）。
+let lastFocusKey = '';
+function steerFocus() {
+  const focus = sceneFocus || activeStep(state.day).focus;
+  if (!focus) return;
+  const key = focus[0] + ',' + focus[1];
+  if (key !== lastFocusKey) {
+    lastFocusKey = key;
+    focusOffset[0] = focusOffset[1] = focusOffset[2] = 0;
+  }
+  const w = worldFromLonLat(focus[0], focus[1], 0);
+  const out = [0, 0, 0, 0];
+  transformPoint(out, viewProj, w[0], w[1], w[2]);
+  if (out[3] <= 0) return;
+  const nx = out[0];
+  const ny = out[1];
+  const ex = FOCUS_NDC_X - nx;
+  const ey = FOCUS_NDC_Y - ny;
+  if (Math.abs(ex) < 0.004 && Math.abs(ey) < 0.004) return;
+
+  const cy = Math.cos(camera.yaw), sy = Math.sin(camera.yaw);
+  const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
+  const fwd = [sy * cp, -sp, -cy * cp];
+  const right = norm(cross(fwd, [0, 1, 0]));
+  const up = norm(cross(right, fwd));
+
+  const aspect = overlay.width / Math.max(1, overlay.height);
+  const halfW = camera.distance * Math.tan(0.62 / 2) * aspect;
+  const halfH = camera.distance * Math.tan(0.62 / 2);
+
+  const k = 0.05;
+  let dx = -ex * halfW * k;
+  let dy = -ey * halfH * k;
+  const step = Math.hypot(dx, dy);
+  const cap = camera.distance * 0.25;
+  if (step > cap) { dx *= cap / step; dy *= cap / step; }
+  focusOffset[0] += right[0] * dx + up[0] * dy;
+  focusOffset[1] += right[1] * dx + up[1] * dy;
+  focusOffset[2] += right[2] * dx + up[2] * dy;
+
+  const len = Math.hypot(focusOffset[0], focusOffset[1], focusOffset[2]);
+  const maxLen = camera.distance * 0.8;
+  if (len > maxLen) {
+    focusOffset[0] *= maxLen / len;
+    focusOffset[1] *= maxLen / len;
+    focusOffset[2] *= maxLen / len;
+  }
+}
 
 let last = performance.now();
 function frameLoop(now) {
@@ -821,6 +911,8 @@ function frameLoop(now) {
   }
   cameraForDay(state.day);
   updateCamera(dt);
+  steerFocus();
+  updateCamera(0.016);
   render();
   drawOverlay();
 

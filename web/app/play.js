@@ -2,7 +2,7 @@
 //
 // 选择不改变历史。它只是让玩家停在那一刻，替自己判断一次。
 
-import { SCRIPT } from './script.js?v=92';
+import { SCRIPT } from './script.js?v=96';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');
@@ -83,7 +83,7 @@ function show() {
   picked = null;
   phase = 'scene';
 
-  eyebrow.textContent = step.mark + '渡 · ' + step.date + ' · ' + step.place;
+  eyebrow.textContent = (step.mark ? step.mark + '渡 · ' : '') + step.date + ' · ' + step.place;
   title.textContent = step.title;
 
   body.innerHTML = '';
@@ -100,7 +100,19 @@ function show() {
     const button = document.createElement('button');
     button.className = 'choice';
     button.type = 'button';
-    button.textContent = choice.label;
+
+    const label = document.createElement('span');
+    label.className = 'choice-label';
+    label.textContent = choice.label;
+    button.appendChild(label);
+
+    if (choice.outcome) {
+      const outcome = document.createElement('span');
+      outcome.className = 'choice-outcome';
+      outcome.textContent = choice.outcome;
+      button.appendChild(outcome);
+    }
+
     button.addEventListener('click', () => choose(i));
     choices.appendChild(button);
   });
@@ -109,7 +121,7 @@ function show() {
   void root.offsetWidth;
   root.classList.add('fading');
 
-  onAdvance(step.day);
+  onAdvance(step.day, step.focus || null);
 }
 
 function choose(i) {
