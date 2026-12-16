@@ -2,10 +2,13 @@
 
 :root {
   --ink: #efe8db;
+  --ink-body: #ddd5c5;
   --dim: #a69e8f;
-  --faint: #6d675c;
+  --faint: #857e70;
   --rule: rgba(214, 204, 186, 0.14);
   --blood: #c14a2c;
+  --blood-bright: #e8633d;
+  --gold: #d8b36a;
   --panel: rgba(8, 12, 14, 0.62);
 }
 
@@ -143,24 +146,41 @@ body.started #stamps { opacity: 1; }
 }
 
 #play-title {
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.45;
   letter-spacing: 0;
   margin-bottom: 12px;
   text-wrap: balance;
 }
 
 #play-body p {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.75;
   letter-spacing: 0;
-  color: #c3bbab;
+  color: var(--ink-body);
   margin: 0 0 10px;
   line-break: strict;
   text-wrap: pretty;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+}
+
+#play-body strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#play-body em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+#play-body .fig {
+  color: var(--gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 #play-body p:last-child { margin-bottom: 0; }

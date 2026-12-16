@@ -2,7 +2,7 @@
 //
 // 选择不改变历史。它只是让玩家停在那一刻，替自己判断一次。
 
-import { SCRIPT } from './script.js?v=84';
+import { SCRIPT } from './script.js?v=86';
 
 const root = document.getElementById('play');
 const eyebrow = document.getElementById('play-eyebrow');
@@ -52,6 +52,32 @@ export function initPlay(advance, journey) {
   });
 }
 
+function rich(text) {
+  const span = document.createElement('span');
+  // **bold** → strong, *gold* → em；先拆 bold 再拆 gold
+  const parts = text.split('\*\*');
+  parts.forEach((chunk, i) => {
+    if (!chunk) return;
+    if (i % 2 === 1) {
+      const strong = document.createElement('strong');
+      strong.textContent = chunk;
+      span.appendChild(strong);
+    } else {
+      chunk.split(/\*([^*]+)\*/g).forEach((piece, j) => {
+        if (!piece) return;
+        if (j % 2 === 1) {
+          const em = document.createElement('em');
+          em.textContent = piece;
+          span.appendChild(em);
+        } else {
+          span.appendChild(document.createTextNode(piece));
+        }
+      });
+    }
+  });
+  return span;
+}
+
 function show() {
   const step = SCRIPT[index];
   picked = null;
@@ -63,7 +89,7 @@ function show() {
   body.innerHTML = '';
   for (const line of step.scene) {
     const p = document.createElement('p');
-    p.textContent = line;
+    p.appendChild(rich(line));
     body.appendChild(p);
   }
 
@@ -120,7 +146,7 @@ function reveal() {
   if (choice.correct === false && choice.alternative) {
     const alt = document.createElement('p');
     alt.className = 'alternative';
-    alt.textContent = choice.alternative;
+    alt.appendChild(rich(choice.alternative));
     body.appendChild(alt);
 
     const divider = document.createElement('p');
@@ -131,7 +157,7 @@ function reveal() {
 
   for (const line of choice.result) {
     const p = document.createElement('p');
-    p.textContent = line;
+    p.appendChild(rich(line));
     body.appendChild(p);
   }
 
