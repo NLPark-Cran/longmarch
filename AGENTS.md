@@ -61,6 +61,7 @@ docs/
   70-agents.md       Agent 分工
   80-workflow.md     从需求到上线
   materials.md       外部材料（watcha 23387 明信片、DESIGN.md 等）索引
+  archive/legacy-web-app/  早期 61 个实验模块(不再加载,只留档)
   log/               过程记录，按天
   evidence/          截图证据
 ```
@@ -73,7 +74,7 @@ docs/
 - 命名有业务感，不追求对称
 - 界面上任何元素有 10% 概率没用就不出现
 - **网页当前是四幕剧本版**：`script.js` 只有 4 幕（一渡到四渡），`play.js` 只认 `SCRIPT`。
-  `web/app/` 里其余约 60 个 explore/resources/audio 等模块是早期实验残留，不再被 import。
+  `web/app/` 现在只放线上用的 10 个文件；早期 61 个实验模块（explore/resources/audio 等）已移到 `docs/archive/legacy-web-app/`
 - **界面要有层级**：重点用字重、字号、颜色拉出高光，正文对比度要够，不能糊一片。细则见 DESIGN.md
 
 ## 改完代码必做
