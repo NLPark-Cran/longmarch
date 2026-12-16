@@ -39,7 +39,10 @@ web/
   app/play.css       界面样式
   postcards.html     微缩明信片页（四张水彩卡 + 三站旅程 + 集章册）
   postcards/         四张水彩明信片图 01-04.jpg
-  data/              烘焙好的地形贴图 + relief.json
+  march.html         长征全景（43 站 · 瑞金 → 吴起镇）
+  zhejiang.html      浙江人（钱壮飞、张琴秋、江南红村、南湖）
+  today.html         今天的长征路（1935 ↔ 2026 古今双时间轴）
+  data/              烘焙好的地形贴图 + relief.json + march-relief.jpg + march-waypoints.json
   data/source/       源高程（不进 git，用 tools/fetch_terrain.py 重抓）
 tools/
   fetch_terrain.py   抓源高程
